@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDLC: From Idea to Done – Keynote sample</title>
+<style>
+:root{
+  --bg:#060a13;--ink:#e9edf6;--muted:#8b95aa;--faint:#4a5468;
+  --a1:#7c9cff;--a2:#4fe3c1;--warn:#ff7a7a;
+  --card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);
+  --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);overflow:hidden}
+body{display:grid;place-items:center}
+.bgfx{position:fixed;inset:0;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 12% 10%,rgba(124,156,255,.16),transparent 60%),
+   radial-gradient(800px 600px at 92% 95%,rgba(79,227,193,.11),transparent 60%);}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:center}
+.slide{position:absolute;inset:0;padding:84px 104px 96px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.slide.active{opacity:1;visibility:visible}
+.label{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--a2);font-weight:600}
+.label span{color:var(--faint);margin:0 10px}
+h1{font-size:112px;line-height:.98;font-weight:700;letter-spacing:-.035em}
+h2{font-size:58px;line-height:1.05;font-weight:650;letter-spacing:-.025em;margin-top:18px}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:26px;color:var(--muted);margin-top:28px;max-width:900px;line-height:1.45}
+footer.f{position:absolute;left:104px;right:104px;bottom:40px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+
+/* title flow */
+.flow{position:absolute;left:104px;right:104px;bottom:150px;display:flex;align-items:center;gap:0}
+.chip{flex:1;position:relative;padding:22px 0 0}
+.chip .dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--a1);position:relative;z-index:2;box-shadow:0 0 0 6px rgba(124,156,255,.08)}
+.chip:last-child .dot{border-color:var(--a2);background:var(--a2);box-shadow:0 0 24px var(--a2)}
+.chip::before{content:"";position:absolute;top:28px;left:14px;right:0;height:2px;background:linear-gradient(90deg,rgba(124,156,255,.6),rgba(79,227,193,.35))}
+.chip:last-child::before{display:none}
+.chip b{display:block;font-size:22px;font-weight:600;margin-top:18px}
+.chip small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.chip.gate small{color:var(--a2)}
+
+/* two-column concept */
+.cols{display:grid;grid-template-columns:520px 1fr;gap:64px;margin-top:44px;height:620px}
+.anchor{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:26px 28px;position:relative;overflow:hidden}
+.anchor::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--a1),var(--a2))}
+.anchor .k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.anchor b{display:block;font-size:24px;margin-top:10px;font-weight:600}
+.anchor p{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.5}
+.pk{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:34px 0 14px}
+ul.pr{list-style:none}
+ul.pr li{font-size:21px;line-height:1.45;padding:12px 0 12px 30px;position:relative;border-top:1px solid var(--line)}
+ul.pr li::before{content:"";position:absolute;left:4px;top:23px;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.stat{display:flex;align-items:baseline;gap:14px;margin-top:26px}
+.stat .n{font-size:64px;font-weight:700;letter-spacing:-.03em}
+.stat .n.bad{color:var(--warn)} .stat .n.good{color:var(--a2)}
+.stat .t{font-size:17px;color:var(--muted);line-height:1.35}
+.dia{position:relative}
+.dia .cap{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;margin-bottom:6px}
+svg{width:100%;height:auto;overflow:visible}
+
+/* svg theme */
+.node rect{fill:rgba(255,255,255,.04);stroke:rgba(124,156,255,.42);stroke-width:1.4}
+.node.end rect{stroke:rgba(79,227,193,.6)}
+.node .t{fill:var(--ink);font:600 17px var(--font)}
+.node .s{fill:var(--muted);font:400 13px var(--font)}
+.node .no{fill:var(--a1);font:700 12px var(--font);letter-spacing:.1em}
+.conn{stroke:#56627c;stroke-width:1.6;fill:none}
+.gate{fill:var(--a2)}
+.warn{stroke:var(--warn);stroke-width:2;fill:none;stroke-dasharray:7 7}
+.warnt{fill:var(--warn);font:600 15px var(--font)}
+.mut{fill:var(--muted);font:400 14px var(--font)}
+.ring{stroke:rgba(124,156,255,.35);stroke-width:2;fill:none;stroke-dasharray:4 10;animation:spin 40s linear infinite;transform-origin:380px 270px}
+.arrowhead{fill:var(--a1)}
+.ctr1{fill:var(--ink);font:700 40px var(--font);letter-spacing:-.02em}
+.ctr2{fill:var(--a2);font:600 15px var(--font);letter-spacing:.2em}
+.ctr3{fill:var(--muted);font:400 15px var(--font)}
+.inc rect{fill:rgba(79,227,193,.1);stroke:var(--a2);stroke-width:1.4}
+.inc text{fill:var(--a2);font:600 15px var(--font)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* step reveal */
+.step{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.step.on{opacity:1;transform:none}
+
+/* chrome */
+.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .4s}
+.hint{position:fixed;right:22px;bottom:16px;font-size:12px;color:var(--faint);letter-spacing:.08em}
+.hint kbd{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:inherit;color:var(--muted)}
+.panel{position:fixed;top:0;bottom:0;width:380px;background:rgba(10,14,24,.96);border-left:1px solid var(--line);padding:30px;transform:translateX(100%);transition:transform .35s;right:0;overflow:auto;z-index:5}
+.panel.open{transform:none}
+.panel h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a2);margin-bottom:16px}
+.panel p{font-size:16px;line-height:1.6;color:var(--ink)}
+.menu{left:0;right:auto;border-left:0;border-right:1px solid var(--line);transform:translateX(-100%)}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);font:500 16px var(--font);padding:12px 10px;border-radius:8px;cursor:pointer}
+.menu button:hover,.menu button:focus-visible,.menu button.cur{background:rgba(124,156,255,.1);color:var(--ink);outline:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div><div class="grid"></div>
+<div class="progress" id="prog"></div>
+
+<div class="stage" id="stage">
+
+  <!-- 1 Title -->
+  <section class="slide" data-title="From Idea to Done" data-notes="Today we walk one real product idea from a rough idea all the way to reviewed code. First we learn the classic SDLC vocabulary, then we do it hands-on with AI skills – but the thinking stays ours.">
+    <div class="label">AI-enabled SDLC <span>/</span> Trainer deck</div>
+    <h1 style="margin-top:34px">SDLC:<br><span class="grad">From Idea to Done</span></h1>
+    <p class="sub">Traditional foundations, Agile in practice, AI-enabled delivery. One running example: the LoDA archival chatbot.</p>
+    <div class="flow">
+      <div class="chip step"><div class="dot"></div><b>Idea</b><small>Vision</small></div>
+      <div class="chip step"><div class="dot"></div><b>Epic</b><small>Outcome</small></div>
+      <div class="chip step"><div class="dot"></div><b>Story</b><small>INVEST</small></div>
+      <div class="chip step"><div class="dot"></div><b>Plan</b><small>Design</small></div>
+      <div class="chip step"><div class="dot"></div><b>Code</b><small>Small diffs</small></div>
+      <div class="chip step gate"><div class="dot"></div><b>Review</b><small>Human gate</small></div>
+      <div class="chip step"><div class="dot"></div><b>Test</b><small>From criteria</small></div>
+      <div class="chip step"><div class="dot"></div><b>Done</b><small>Accepted</small></div>
+    </div>
+    <footer class="f"><span>Next Iteration</span><span class="pg"></span></footer>
+  </section>
+
+  <!-- 2 Waterfall -->
+  <section class="slide" data-title="Waterfall" data-notes="Waterfall assumes requirements are known and stable. It's like building a bridge: you don't change the design once concrete is poured. For the LoDA chatbot, Priya sees it for the first time after about seven months. If we misunderstood her main question, we find out at UAT – the most expensive moment.">
+    <div class="label">SDLC types <span>/</span> Waterfall</div>
+    <h2>One phase at a time. <span class="grad">Feedback at the end.</span></h2>
+    <div class="cols">
+      <div>
+        <div class="anchor"><div class="k">Real world anchor</div><b>Building a bridge</b><p>The design is fixed before the concrete is poured. Changing it later is expensive.</p></div>
+        <div class="pk">Principles</div>
+        <ul class="pr">
+          <li>Each phase is signed off before the next starts</li>
+          <li>Heavy upfront documentation</li>
+          <li>Change after sign-off becomes a change request</li>
+        </ul>
+        <div class="stat"><div class="n bad">~28</div><div class="t">week of first user feedback<br>for the LoDA chatbot (Illustrative)</div></div>
+      </div>
+      <div class="dia">
+        <div class="cap">Each phase hands off – no skipping ahead</div>
+        <svg viewBox="0 0 760 520" role="img" aria-label="Waterfall: seven phases cascading from Requirements to Maintenance with sign-off gates and a late feedback loop">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#56627c"/></marker>
+          <marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7a7a"/></marker></defs>
+          <g class="step"><g class="node"><rect x="20" y="20" width="230" height="50" rx="12"/><text class="no" x="36" y="40">01</text><text class="t" x="64" y="41">Requirements</text><text class="s" x="64" y="59">BRD · 4 weeks</text></g></g>
+          <g class="step"><path class="conn" d="M200,70 V92" marker-end="url(#ah)"/><circle class="gate" cx="200" cy="81" r="4"/><g class="node"><rect x="105" y="94" width="230" height="50" rx="12"/><text class="no" x="121" y="114">02</text><text class="t" x="149" y="115">Analysis</text><text class="s" x="149" y="133">Feasibility &amp; risks</text></g></g>
+          <g class="step"><path class="conn" d="M285,144 V166" marker-end="url(#ah)"/><circle class="gate" cx="285" cy="155" r="4"/><g class="node"><rect x="190" y="168" width="230" height="50" rx="12"/><text class="no" x="206" y="188">03</text><text class="t" x="234" y="189">Design</text><text class="s" x="234" y="207">Architecture &amp; specs</text></g></g>
+          <g class="step"><path class="conn" d="M370,218 V240" marker-end="url(#ah)"/><circle class="gate" cx="370" cy="229" r="4"/><g class="node"><rect x="275" y="242" width="230" height="50" rx="12"/><text class="no" x="291" y="262">04</text><text class="t" x="319" y="263">Implementation</text><text class="s" x="319" y="281">Whole product · 12 weeks</text></g></g>
+          <g class="step"><path class="conn" d="M455,292 V314" marker-end="url(#ah)"/><circle class="gate" cx="455" cy="303" r="4"/><g class="node"><rect x="360" y="316" width="230" height="50" rx="12"/><text class="no" x="376" y="336">05</text><text class="t" x="404" y="337">Testing</text><text class="s" x="404" y="355">SIT &amp; UAT · 6 weeks</text></g></g>
+          <g class="step"><path class="conn" d="M540,366 V388" marker-end="url(#ah)"/><circle class="gate" cx="540" cy="377" r="4"/><g class="node"><rect x="445" y="390" width="230" height="50" rx="12"/><text class="no" x="461" y="410">06</text><text class="t" x="489" y="411">Deployment</text><text class="s" x="489" y="429">Big-bang go-live · 2 weeks</text></g></g>
+          <g class="step"><path class="conn" d="M625,440 V462" marker-end="url(#ah)"/><circle class="gate" cx="625" cy="451" r="4"/><g class="node end"><rect x="530" y="464" width="230" height="50" rx="12"/><text class="no" x="546" y="484">07</text><text class="t" x="574" y="485">Maintenance</text><text class="s" x="574" y="503">Fixes &amp; incidents</text></g></g>
+          <g class="step"><path class="warn" d="M360,352 H60 V74" marker-end="url(#ahw)"/><text class="warnt" x="76" y="384">Misunderstanding found at UAT</text><text class="mut" x="76" y="406">back to Requirements – most expensive moment</text>
+            <circle class="gate" cx="36" cy="500" r="4"/><text class="mut" x="48" y="505">sign-off gate</text></g>
+        </svg>
+      </div>
+    </div>
+    <footer class="f"><span>Next Iteration</span><span class="pg"></span></footer>
+  </section>
+
+  <!-- 3 Agile -->
+  <section class="slide" data-title="Agile" data-notes="Same product, roughly the same total effort – but value and learning arrive early, and we can change priorities every sprint. The sprint review is where Priya sees the chatbot – every two weeks, not after seven months.">
+    <div class="label">SDLC types <span>/</span> Agile</div>
+    <h2>Short loops. <span class="grad">Learn every two weeks.</span></h2>
+    <div class="cols">
+      <div>
+        <div class="anchor"><div class="k">Real world anchor</div><b>Priya sees it every sprint</b><p>At each sprint review the Finance user tries the working chatbot and the team adjusts priorities.</p></div>
+        <div class="pk">Principles</div>
+        <ul class="pr">
+          <li>Working software in short iterations, typically 2 weeks</li>
+          <li>Responding to change over following a plan</li>
+          <li>Scrum: sprints and ceremonies · Kanban: flow and WIP limits</li>
+        </ul>
+        <div class="stat"><div class="n good">~4</div><div class="t">week of first user feedback<br>instead of week ~28 (Illustrative)</div></div>
+      </div>
+      <div class="dia">
+        <div class="cap">The sprint loop – repeat until Done</div>
+        <svg viewBox="0 0 760 520" role="img" aria-label="Scrum sprint loop: Product backlog, Sprint planning, Sprint, Sprint review, Retrospective, then back to backlog. Each sprint delivers a working increment.">
+          <defs><marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4fe3c1"/></marker></defs>
+          <circle class="ring" cx="380" cy="270" r="175"/>
+          <g><path class="arrowhead" d="M-7,-6 L7,0 L-7,6 Z" transform="translate(483,128) rotate(36)"/>
+             <path class="arrowhead" d="M-7,-6 L7,0 L-7,6 Z" transform="translate(546,324) rotate(108)"/>
+             <path class="arrowhead" d="M-7,-6 L7,0 L-7,6 Z" transform="translate(380,445) rotate(180)"/>
+             <path class="arrowhead" d="M-7,-6 L7,0 L-7,6 Z" transform="translate(214,324) rotate(252)"/>
+             <path class="arrowhead" d="M-7,-6 L7,0 L-7,6 Z" transform="translate(277,128) rotate(-36)"/></g>
+          <text class="ctr2" x="380" y="238" text-anchor="middle">SPRINT</text>
+          <text class="ctr1" x="380" y="284" text-anchor="middle">2 weeks</text>
+          <text class="ctr3" x="380" y="312" text-anchor="middle">Daily stand-up inside</text>
+          <g class="step"><g class="node"><rect x="129" y="188" width="170" height="56" rx="14"/><text class="t" x="214" y="212" text-anchor="middle">Product backlog</text><text class="s" x="214" y="231" text-anchor="middle">Ordered by value</text></g></g>
+          <g class="step"><g class="node"><rect x="295" y="67" width="170" height="56" rx="14"/><text class="t" x="380" y="91" text-anchor="middle">Sprint planning</text><text class="s" x="380" y="110" text-anchor="middle">Pick stories, set goal</text></g></g>
+          <g class="step"><g class="node"><rect x="461" y="188" width="170" height="56" rx="14"/><text class="t" x="546" y="212" text-anchor="middle">Build</text><text class="s" x="546" y="231" text-anchor="middle">Plan · Code · Review · Test</text></g></g>
+          <g class="step"><g class="node end"><rect x="398" y="384" width="170" height="56" rx="14"/><text class="t" x="483" y="408" text-anchor="middle">Sprint review</text><text class="s" x="483" y="427" text-anchor="middle">Demo to Priya</text></g>
+             <path class="conn" d="M568,420 C610,420 610,488 640,488" marker-end="url(#ahg)" style="stroke:#4fe3c1"/>
+             <g class="inc"><rect x="642" y="468" width="118" height="40" rx="20"/><text x="701" y="493" text-anchor="middle">Increment</text></g></g>
+          <g class="step"><g class="node"><rect x="192" y="384" width="170" height="56" rx="14"/><text class="t" x="277" y="408" text-anchor="middle">Retrospective</text><text class="s" x="277" y="427" text-anchor="middle">Improve the process</text></g></g>
+        </svg>
+      </div>
+    </div>
+    <footer class="f"><span>Next Iteration</span><span class="pg"></span></footer>
+  </section>
+</div>
+
+<aside class="panel" id="notes" aria-label="Speaker notes"><h3>Speaker notes</h3><p id="notesText"></p></aside>
+<aside class="panel menu" id="menu" aria-label="Slide menu"><h3>Slides</h3><div id="menuList"></div></aside>
+<div class="hint"><kbd>→</kbd> next &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>M</kbd> menu &nbsp; <kbd>F</kbd> fullscreen</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=0;
+  function fit(){var s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  function steps(i){return [].slice.call(slides[i].querySelectorAll('.step'));}
+  function show(i,revealAll){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===cur);});
+    steps(cur).forEach(function(e){e.classList.toggle('on',!!revealAll);});
+    slides[cur].querySelectorAll('.pg').forEach(function(p){p.textContent=(cur+1)+' / '+slides.length;});
+    document.getElementById('notesText').textContent=slides[cur].dataset.notes||'';
+    document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+    [].forEach.call(document.querySelectorAll('#menuList button'),function(b,k){b.classList.toggle('cur',k===cur);});
+  }
+  function next(){var h=steps(cur).filter(function(e){return !e.classList.contains('on');});
+    if(h.length){h[0].classList.add('on');}else if(cur<slides.length-1){show(cur+1,false);}}
+  function prev(){var v=steps(cur).filter(function(e){return e.classList.contains('on');});
+    if(v.length){v[v.length-1].classList.remove('on');}else if(cur>0){show(cur-1,true);}}
+  var list=document.getElementById('menuList');
+  slides.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.textContent=(k+1)+'. '+s.dataset.title;
+    b.addEventListener('click',function(){show(k,true);document.getElementById('menu').classList.remove('open');});list.appendChild(b);});
+  addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
+    var k=e.key.toLowerCase();
+    if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();next();}
+    else if(k==='arrowleft'||k==='pageup'){e.preventDefault();prev();}
+    else if(k==='n'){document.getElementById('notes').classList.toggle('open');}
+    else if(k==='m'){var m=document.getElementById('menu');m.classList.toggle('open');if(m.classList.contains('open'))m.querySelector('button').focus();}
+    else if(k==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(k==='home'){show(0,false);}
+  });
+  stage.addEventListener('click',next);
+  var h=parseInt(location.hash.slice(1),10);
+  if(h>0)show(h-1,true);else show(0,false);
+})();
+</script>
+</body>
+</html>
