@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDLC: From Idea to Done – decks</title>
+<style>
+:root{--font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:#060a13;color:#e9edf6;min-height:100vh;padding:80px 7vw;
+  background-image:radial-gradient(900px 600px at 12% 10%,rgba(124,156,255,.16),transparent 60%),
+                   radial-gradient(800px 600px at 92% 95%,rgba(79,227,193,.11),transparent 60%)}
+.k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#4fe3c1;font-weight:600}
+h1{font-size:54px;letter-spacing:-.03em;margin:14px 0 12px}
+p.lead{color:#8b95aa;font-size:19px;max-width:820px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;margin-top:52px;max-width:1200px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,.09);border-radius:22px;
+  overflow:hidden;background:rgba(255,255,255,.035);transition:transform .25s,border-color .25s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:rgba(124,156,255,.6);outline:none}
+.sw{height:150px;position:relative;background:radial-gradient(400px 200px at 20% 0%,rgba(124,156,255,.3),transparent),
+  radial-gradient(400px 200px at 100% 100%,rgba(79,227,193,.22),transparent),#060a13}
+.sw.b{background:radial-gradient(400px 200px at 20% 0%,rgba(245,194,107,.26),transparent),
+  radial-gradient(400px 200px at 100% 100%,rgba(79,227,193,.22),transparent),#060a13}
+.sw b{position:absolute;left:26px;bottom:22px;font-size:26px;letter-spacing:-.02em}
+.body{padding:22px 26px 26px}
+.body h2{font-size:19px;font-weight:600}
+.body p{color:#8b95aa;font-size:15px;margin-top:9px;line-height:1.5}
+.tag{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#4fe3c1}
+.foot{margin-top:56px;color:#4a5468;font-size:14px;line-height:1.7;max-width:900px}
+.foot a{color:#8b95aa}
+</style>
+</head>
+<body>
+<div class="k">AI-enabled SDLC &middot; Trainer decks</div>
+<h1>SDLC: From Idea to Done</h1>
+<p class="lead">Same 63 slides, same concepts and the same four hands-on labs. Only the running example differs — pick the one that fits your audience.</p>
+<div class="cards">
+  <a class="card" href="sdlc-keynote-dark.html"><div class="sw"><b>LoDA Chatbot</b></div><div class="body">
+    <h2>Running example: the archival chatbot</h2>
+    <p>Priya asks the archive in plain language. Twelve epics from chat foundation to edge layer; worked epic E2, worked story S2.1 (find a document by ID).</p>
+    <span class="tag">General audience</span></div></a>
+  <a class="card" href="sdlc-keynote-dark-dcflow.html"><div class="sw b"><b>DC Flow</b></div><div class="body">
+    <h2>Running example: the Demand Assistant</h2>
+    <p>Sabine raises a demand; the assistant prepares the evidence and people decide. Twelve epics from connectors to handoff; worked epic E5, worked story S5.3 (flag questionnaire gaps).</p>
+    <span class="tag">LoDA delivery teams</span></div></a>
+</div>
+<div class="foot">
+  Controls in both decks: <b>&rarr;</b> next step &middot; <b>&darr;</b> next slide &middot; <b>N</b> speaker notes &middot; <b>M</b> slide menu &middot; <b>F</b> fullscreen. Add <code>#42</code> to the address to open a slide directly.<br>
+  Source content: <code>SDLC/sdlc-deck-content.md</code>. Generators: <code>_gen/</code> (chatbot) and <code>_gen_dc/</code> (DC Flow) — run <code>python build.py</code> in either folder to rebuild.
+</div>
+</body>
+</html>
