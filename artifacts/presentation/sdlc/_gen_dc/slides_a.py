@@ -287,6 +287,48 @@ def build():
         label="Section 3|Inception", heading="Start with the change you want to see"))
 
     S.append(slide(
+        "The inception week", G3,
+        "This is the Lean Inception, designed by Paulo Caroli at Thoughtworks - the same lineage as the Agile "
+        "Inception Deck. The point to land: every activity has a deliverable. Nothing is a discussion that ends "
+        "in nothing. Each box on the left produces the box on its right, and each outcome feeds the next day. "
+        "Note what is deliberately absent - architecture, team charters and estimates. Lean Inception strips "
+        "those out to fit a week; a classic inception adds them back.",
+        wide(D.lean_inception_week(), cap="Lean Inception \u00b7 activity \u2192 outcome",
+             foot="The week is <b>timeboxed</b>: five days, not five weeks. The output is not a document set - "
+                  "it is a room full of people who agree on the same MVP."),
+        label="Section 3|Inception", heading="Nine activities, nine outcomes, one week"))
+
+    S.append(slide(
+        "What the week produced", G3,
+        "Walk down the right-hand column. Everything in the rest of section 3 came out of this week: the vision "
+        "slide next is row 1, the scope line is row 2, the personas are row 3, and the epic map is rows 7 to 9. "
+        "That is the message - the epic map is not invented, it is the Sequencer plus the MVP Canvas. Ask the "
+        "room which row they think is hardest. It is usually row 5, the technical review, because that is where "
+        "the constraints bite.",
+        table(["Activity", "Outcome", "DC Flow result"],
+              [["Write the vision", "Product Vision",
+                "Run the demand process end to end, evidence ready at every step"],
+               ["Is / Is not, Does / Does not", "Scope boundary",
+                "<b>Is</b> an assistant across the five DC stages &nbsp;\u00b7&nbsp; "
+                "<b>Is not</b> a replacement for the Demand Owner"],
+               ["Describe the personas", "Personas",
+                "Sabine (Business Partner), Demand Owner, Demand Manager, Technical Reviewer"],
+               ["Discover the features", "Feature list",
+                "Classify mail, register demand, chase gaps, draft minutes, check BRD / DDS, track SA and PO"],
+               ["Technical, UX &amp; business review", "Effort, value, confidence",
+                "Local models only, JIRA is the source of truth, Windows on-prem, no Docker"],
+               ["Show the user journeys", "Journey per persona",
+                "Intake \u2192 Alignment &amp; Triage \u2192 Requirements \u2192 Commercials \u2192 Start"],
+               ["Display features in journeys", "Features on the journey",
+                "Every feature pinned to one of the five stages - gaps become obvious"],
+               ["Sequence the features", "Sequencer",
+                "The three lines you will see on the epic map: MVP \u00b7 Pilot \u00b7 GA"],
+               ["Build the MVP Canvas", "MVP Canvas",
+                "MVP = E1 Connectors + E2 Model router + E3 Intake, proving 25\u201330 days \u2192 \u2264 5 days"]],
+              size="sm", colcls=["", "m", ""]),
+        label="Section 3|Inception", heading="The same nine activities, run for DC Flow"))
+
+    S.append(slide(
         "The vision", G3,
         "The baseline is estimated and must be validated against JIRA timestamps in the first four weeks - that is "
         "risk R4 in the epic. Note the 100% JIRA completeness outcome: it drives a whole set of epics later.",

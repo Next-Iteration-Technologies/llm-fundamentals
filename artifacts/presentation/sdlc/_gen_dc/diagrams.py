@@ -216,6 +216,40 @@ def outcomes_vs_outputs():
     return svg("".join(b), W, 470, "Outputs versus outcomes, and the artifacts inception produces")
 
 
+def lean_inception_week():
+    rows = [
+        ("MON", ("Kick-off & write the vision", "Product Vision statement", ""),
+                ("Is / Is not, Does / Does not", "Scope boundary board", "")),
+        ("TUE", ("Describe the personas", "Personas and their needs", ""),
+                ("Discover the features", "Raw feature list", "")),
+        ("WED", ("Technical, UX & business review", "Effort, value, confidence", ""),
+                ("Show the user journeys", "A journey per persona", "")),
+        ("THU", ("Display features in journeys", "Features on the journey", ""),
+                ("Sequence the features", "Sequencer: MVP and waves", "")),
+        ("FRI", ("Build the MVP Canvas", "MVP Canvas", "end"),
+                ("Showcase", "Alignment and a go decision", "gold")),
+    ]
+    xa, wa, xoa, woa = 86, 272, 378, 300
+    xb, wb, xob, wob = 716, 272, 1008, 320
+    b = [step(txt(0, 16, "DAY", "kick") + txt(xa, 16, "MORNING", "kick")
+              + txt(xb, 16, "AFTERNOON", "kick"))]
+    for i, (day, am, pm) in enumerate(rows):
+        y = 30 + i * 66
+        g = txt(0, y + 33, day, "kick")
+        for x, w, xo, wo, (act, out, cls) in ((xa, wa, xoa, woa, am), (xb, wb, xob, wob, pm)):
+            g += box(x, y, w, 54, act, "", small=True)
+            g += path("M%g,%g H%g" % (x + w + 2, y + 27, xo - 8))
+            g += box(xo, y, wo, 54, out, "", cls=cls or "fill", small=True)
+        b.append(step(g))
+    y = 30 + 5 * 66 + 12
+    b.append(step('<rect x="0" y="%g" width="%g" height="44" rx="16" fill="rgba(79,227,193,.08)"'
+                  ' stroke="rgba(79,227,193,.35)"/>' % (y, WW)
+                  + txt(WW / 2.0, y + 28,
+                        "ONE WEEK \u00b7 NINE ACTIVITIES \u00b7 ONE SHARED MVP CANVAS", "kick", "middle")))
+    return svg("".join(b), WW, y + 50,
+               "The Lean Inception week: each activity and the outcome it produces")
+
+
 def epic_map_concept():
     b = [step(txt(10, 24, "CAPABILITIES \u2192", "kick"))]
     b.append(step('<text class="kick" transform="translate(16,300) rotate(-90)">RELEASES \u2193</text>'))
