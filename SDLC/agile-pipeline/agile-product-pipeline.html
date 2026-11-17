@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agile Product Pipeline</title>
+<style>
+:root{
+  --bg:#060a13;--ink:#e9edf6;--muted:#8b95aa;--faint:#4a5468;
+  --a1:#7c9cff;--a2:#4fe3c1;--warn:#ff7a7a;--gold:#f5c26b;
+  --card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--tint:rgba(79,227,193,.07);--tintl:rgba(79,227,193,.35);
+  --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f6f7fb;--ink:#141a28;--muted:#5a6478;--faint:#98a1b3;--a1:#3d5bd9;--a2:#0e8f74;--warn:#c43d3d;--gold:#a8700f;
+  --card:#ffffff;--line:rgba(20,26,40,.1);--tint:rgba(14,143,116,.07);--tintl:rgba(14,143,116,.35)}}
+:root[data-theme="light"]{
+  --bg:#f6f7fb;--ink:#141a28;--muted:#5a6478;--faint:#98a1b3;--a1:#3d5bd9;--a2:#0e8f74;--warn:#c43d3d;--gold:#a8700f;
+  --card:#ffffff;--line:rgba(20,26,40,.1);--tint:rgba(14,143,116,.07);--tintl:rgba(14,143,116,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:hidden;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 8px}
+.label{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--a2);font-weight:600}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.06;font-weight:650;letter-spacing:-.025em;margin-top:10px}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:18px;max-width:820px;margin-top:16px}
+.lede a,.note a{color:var(--a1)}
+section{padding-top:44px;scroll-margin-top:70px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:650;letter-spacing:-.015em}
+h2 small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px}
+.kk{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:650}
+code{font-family:Consolas,ui-monospace,monospace;font-size:.88em;background:var(--line);padding:1px 5px;border-radius:5px}
+a.g{color:inherit;text-decoration:none;border-bottom:1px dotted var(--a1)}
+a.g:hover{color:var(--a1)}
+
+/* top nav */
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-top:28px}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+nav.toc a:hover{color:var(--ink);border-color:var(--a1)}
+nav.toc a.gl{border-color:var(--tintl);color:var(--a2)}
+
+/* pipeline flow */
+.flow{display:grid;grid-template-columns:110px repeat(4,1fr);gap:12px;margin-top:20px;position:relative}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.st h3{font-size:18px;font-weight:650;margin-top:4px}
+.st p{font-size:14px;color:var(--muted);margin-top:4px}
+.st .pr{font-size:13px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.st .pr a{display:block}
+.st.idea{display:flex;flex-direction:column;justify-content:center;text-align:center;border-style:dashed}
+.st:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--a1)}
+.st:nth-child(2){border-color:rgba(124,156,255,.35)}
+.st:nth-child(3){border-color:rgba(124,156,255,.45)}
+.st:nth-child(4){border-color:rgba(79,227,193,.4)}
+.st:nth-child(5){border-color:rgba(79,227,193,.5)}
+.loop{margin-top:10px;margin-left:122px;border:2px solid var(--a1);border-top:none;border-radius:0 0 16px 16px;height:22px;position:relative;opacity:.6}
+.loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--bg);padding:0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a1);font-weight:650;white-space:nowrap}
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr}
+  .st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;width:2px;height:12px}
+  .loop{margin-left:0;height:16px}
+}
+
+/* spine */
+.spine{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.spine a{font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--tint);border:1px solid var(--tintl);border-radius:12px;padding:8px 14px}
+.spine a:hover{border-color:var(--a2)}
+.spine i{color:var(--a2);font-style:normal}
+.note{color:var(--muted);font-size:15px;margin-top:10px}
+
+/* stage tables */
+.tw{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:650;padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:none}
+td:first-child{color:var(--muted);width:24%}
+td:last-child{color:var(--muted);width:24%}
+.gate{display:flex;gap:12px;align-items:center;margin-top:12px;background:rgba(245,194,107,.08);border:1px solid rgba(245,194,107,.35);border-radius:12px;padding:10px 14px;font-size:15px}
+.gate b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips a{font-size:15px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.chips a:hover{border-color:var(--a1)}
+
+/* splitting */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.step .n{font-size:30px;font-weight:700;color:var(--a2);line-height:1}
+.step h3{font-size:17px;font-weight:650;margin-top:8px}
+.step p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.warn{margin-top:12px;border:1px solid rgba(255,122,122,.35);background:rgba(255,122,122,.07);border-radius:12px;padding:12px 16px;font-size:15px}
+.warn b{color:var(--warn)}
+.warn a{color:var(--a1)}
+
+/* ids */
+.ids{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin-top:16px}
+.id{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:92px}
+.id code{background:none;padding:0;font-size:16px;font-weight:700;color:var(--a1)}
+.id div{font-size:12.5px;color:var(--muted);margin-top:2px}
+.id small{display:block;font-size:11px;color:var(--faint);margin-top:4px;font-family:Consolas,ui-monospace,monospace}
+.ids i{align-self:center;color:var(--faint);font-style:normal}
+.todo{margin-top:22px;font-size:15px;color:var(--muted)}
+.todo span{display:inline-block;border:1px dashed var(--line);border-radius:999px;padding:3px 10px;margin:4px 4px 0 0;font-size:13px}
+footer{color:var(--faint);font-size:13px;padding:56px 0 40px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="label">SDLC <span style="color:var(--faint)">/</span> Agile pipeline</div>
+  <h1>Agile product pipeline: <span class="grad">from idea to delivery</span></h1>
+  <p class="lede">Agile has no single official list of inception artifacts. The accepted process is a sequence of established practices, each owning one stage. Every underlined term links to its definition, a DC example and its origin in the <a href="agile-pipeline-glossary.html">glossary</a>.</p>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#pipeline">Pipeline</a><a href="#idea">0 · Idea</a><a href="#discovery">1 · Discovery</a><a href="#inception">2 · Inception</a><a href="#backlog">3 · Backlog</a><a href="#delivery">4 · Delivery</a><a href="#throughout">Throughout</a><a href="#splitting">Splitting</a><a href="#skills">Skills &amp; IDs</a><a class="gl" href="agile-pipeline-glossary.html">Glossary →</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="pipeline">
+  <h2>1. The pipeline</h2>
+  <div class="flow">
+    <div class="st idea"><div class="kk">Stage 0</div><h3>Idea</h3></div>
+    <div class="st"><div class="kk">Stage 1</div><h3>Discovery</h3><p>Problem &amp; users</p>
+      <div class="pr"><a class="g" href="agile-pipeline-glossary.html#design-thinking">Design Thinking</a><a class="g" href="agile-pipeline-glossary.html#lean-ux">Lean UX</a></div></div>
+    <div class="st"><div class="kk">Stage 2</div><h3>Inception</h3><p>Solution &amp; plan</p>
+      <div class="pr"><a class="g" href="agile-pipeline-glossary.html#agile-inception-deck">Agile Inception Deck</a> (Rasmusson)<a class="g" href="agile-pipeline-glossary.html#disciplined-agile-da">Disciplined Agile</a></div></div>
+    <div class="st"><div class="kk">Stage 3</div><h3>Backlog definition</h3><p>Story map → epics → stories</p>
+      <div class="pr"><a class="g" href="agile-pipeline-glossary.html#user-story-mapping">User Story Mapping</a> (Patton)</div></div>
+    <div class="st"><div class="kk">Stage 4</div><h3>Delivery</h3><p>Sprints</p>
+      <div class="pr"><a class="g" href="agile-pipeline-glossary.html#scrum">Scrum</a></div></div>
+  </div>
+  <div class="loop"><span>Feedback &amp; learning</span></div>
+
+  <div class="spine" style="margin-top:40px">
+    <span class="kk" style="margin-right:6px">The spine</span>
+    <a href="agile-pipeline-glossary.html#persona">Personas</a><i>→</i>
+    <a href="agile-pipeline-glossary.html#as-is-journey-map">As-Is Journey</a><i>→</i>
+    <a href="agile-pipeline-glossary.html#to-be-journey-map">To-Be Journey</a><i>→</i>
+    <a href="agile-pipeline-glossary.html#user-story-mapping">Story Map</a><i>→</i>
+    <a href="agile-pipeline-glossary.html#epic">Epics</a><i>→</i>
+    <a href="agile-pipeline-glossary.html#user-story">Stories</a>
+  </div>
+  <p class="note">Every other artifact either feeds this chain or constrains it.</p>
+</section>
+
+<section id="idea">
+  <h2>2. Stage 0 – Idea</h2>
+  <div class="tw"><table>
+    <tr><th>Activity</th><th>Artifact</th><th>Feeds</th></tr>
+    <tr><td>Opportunity assessment</td><td><a class="g" href="agile-pipeline-glossary.html#opportunity-canvas"><b>Opportunity Canvas</b></a> or <a class="g" href="agile-pipeline-glossary.html#lean-canvas"><b>Lean Canvas</b></a></td><td>Decision to start discovery</td></tr>
+  </table></div>
+</section>
+
+<section id="discovery">
+  <h2>3. Stage 1 – Discovery <small>understand the problem and the users</small></h2>
+  <div class="tw"><table>
+    <tr><th>Activity</th><th>Artifact</th><th>Feeds</th></tr>
+    <tr><td>Stakeholder identification</td><td><a class="g" href="agile-pipeline-glossary.html#stakeholder-map"><b>Stakeholder Map</b></a></td><td>Research plan, governance</td></tr>
+    <tr><td>User research (interviews, observation)</td><td><a class="g" href="agile-pipeline-glossary.html#research-findings"><b>Research Findings</b></a></td><td>Personas, journeys</td></tr>
+    <tr><td>Persona creation</td><td><a class="g" href="agile-pipeline-glossary.html#persona"><b>Personas</b></a> (+ <a class="g" href="agile-pipeline-glossary.html#empathy-map">Empathy Map</a>)</td><td>Journeys</td></tr>
+    <tr><td>Current-state mapping</td><td><a class="g" href="agile-pipeline-glossary.html#as-is-journey-map"><b>As-Is Journey Map</b></a>: steps, touchpoints, <a class="g" href="agile-pipeline-glossary.html#pain-point">pain points</a></td><td>Problem statement, to-be journey</td></tr>
+    <tr><td>Problem definition</td><td><a class="g" href="agile-pipeline-glossary.html#problem-statement"><b>Problem Statement</b></a> / <a class="g" href="agile-pipeline-glossary.html#how-might-we-hmw">"How Might We"</a> questions</td><td>Vision</td></tr>
+  </table></div>
+  <div class="gate"><b>Gate</b><span>The problem is confirmed as worth solving.</span></div>
+</section>
+
+<section id="inception">
+  <h2>4. Stage 2 – Inception <small>agree on the solution and the plan</small></h2>
+  <div class="tw"><table>
+    <tr><th>Activity</th><th>Artifact</th><th>Feeds</th></tr>
+    <tr><td>Visioning</td><td><a class="g" href="agile-pipeline-glossary.html#product-vision"><b>Product Vision</b></a> (<a class="g" href="agile-pipeline-glossary.html#elevator-pitch">elevator pitch</a>, <a class="g" href="agile-pipeline-glossary.html#product-box">product box</a>)</td><td>Everything after it</td></tr>
+    <tr><td>Goal setting</td><td><a class="g" href="agile-pipeline-glossary.html#product-goals-success-metrics"><b>Product Goals &amp; Success Metrics</b></a> (<a class="g" href="agile-pipeline-glossary.html#okrs-objectives-key-results">OKRs</a>)</td><td>Business case, MVP</td></tr>
+    <tr><td>Scope boundaries</td><td><a class="g" href="agile-pipeline-glossary.html#in-out-of-scope-not-list"><b>In / Out of Scope</b></a> ("NOT list")</td><td>Story map</td></tr>
+    <tr><td>Future-state design</td><td><a class="g" href="agile-pipeline-glossary.html#to-be-journey-map"><b>To-Be Journey Map</b></a></td><td>Story map</td></tr>
+    <tr><td>Backstage design</td><td><a class="g" href="agile-pipeline-glossary.html#service-blueprint"><b>Service Blueprint</b></a>: people, systems, handoffs behind each journey step</td><td>Story map, architecture</td></tr>
+    <tr><td>Prototyping</td><td><a class="g" href="agile-pipeline-glossary.html#prototype-wireframe"><b>Prototype / Wireframes</b></a></td><td>Validation</td></tr>
+    <tr><td>Assumption testing</td><td><a class="g" href="agile-pipeline-glossary.html#hypothesis-experiment"><b>Hypotheses &amp; Experiment Results</b></a></td><td>Scope, MVP</td></tr>
+    <tr><td>Technical strategy</td><td><a class="g" href="agile-pipeline-glossary.html#architecture-vision"><b>Architecture Vision</b></a> + <a class="g" href="agile-pipeline-glossary.html#non-functional-requirements-nfrs"><b>Non-Functional Requirements (NFRs)</b></a></td><td>Definition of Done, <a class="g" href="agile-pipeline-glossary.html#enabler">enabler</a> epics</td></tr>
+    <tr><td>Prioritisation</td><td><a class="g" href="agile-pipeline-glossary.html#trade-off-sliders"><b>Trade-off Sliders</b></a> (scope, time, cost, quality)</td><td>Release plan</td></tr>
+    <tr><td>Sizing and funding</td><td><a class="g" href="agile-pipeline-glossary.html#lean-business-case"><b>Lean Business Case</b></a> (value, rough size, team, cost)</td><td>Go decision</td></tr>
+    <tr><td>Risk identification</td><td><a class="g" href="agile-pipeline-glossary.html#raid-log"><b>RAID Log</b></a> (Risks, Assumptions, Issues, Dependencies)</td><td>Ongoing governance</td></tr>
+    <tr><td>Team set-up</td><td><a class="g" href="agile-pipeline-glossary.html#team-charter-working-agreement"><b>Team Charter</b></a> + <a class="g" href="agile-pipeline-glossary.html#definition-of-ready-dor"><b>Definition of Ready (DoR)</b></a> / <a class="g" href="agile-pipeline-glossary.html#definition-of-done-dod"><b>Definition of Done (DoD)</b></a></td><td>Delivery</td></tr>
+  </table></div>
+  <div class="gate"><b>Gate</b><span>The go / funding decision.</span></div>
+</section>
+
+<section id="backlog">
+  <h2>5. Stage 3 – Backlog definition</h2>
+  <div class="tw"><table>
+    <tr><th>Activity</th><th>Artifact</th><th>Feeds</th></tr>
+    <tr><td>Story mapping (built from the to-be journey)</td><td><a class="g" href="agile-pipeline-glossary.html#user-story-mapping"><b>User Story Map</b></a></td><td>Release plan, epics</td></tr>
+    <tr><td>Release slicing</td><td><a class="g" href="agile-pipeline-glossary.html#mvp-minimum-viable-product"><b>MVP Definition</b></a> + <a class="g" href="agile-pipeline-glossary.html#release-plan-roadmap"><b>Release Plan / Roadmap</b></a></td><td>Epics</td></tr>
+    <tr><td>Epic definition</td><td><a class="g" href="agile-pipeline-glossary.html#epic"><b>Epics</b></a>, cut from the map's release slices, so vertical by design</td><td>Stories</td></tr>
+    <tr><td>Story writing and splitting</td><td><a class="g" href="agile-pipeline-glossary.html#product-backlog"><b>Initial Product Backlog</b></a>: <a class="g" href="agile-pipeline-glossary.html#user-story">user stories</a> (<a class="g" href="agile-pipeline-glossary.html#invest">INVEST</a>) with <a class="g" href="agile-pipeline-glossary.html#acceptance-criteria-given-when-then">acceptance criteria</a></td><td>Sprint planning</td></tr>
+  </table></div>
+</section>
+
+<section id="delivery">
+  <h2>6. Stage 4 – Delivery <small>Scrum, repeated every sprint</small></h2>
+  <div class="tw"><table>
+    <tr><th>Event</th><th>Artifact</th><th>Feeds</th></tr>
+    <tr><td><a class="g" href="agile-pipeline-glossary.html#backlog-refinement">Backlog refinement</a></td><td>Ready stories (meet the <a class="g" href="agile-pipeline-glossary.html#definition-of-ready-dor">DoR</a>)</td><td>Sprint planning</td></tr>
+    <tr><td><a class="g" href="agile-pipeline-glossary.html#sprint-planning">Sprint planning</a></td><td><a class="g" href="agile-pipeline-glossary.html#sprint-goal"><b>Sprint Goal</b></a> + <a class="g" href="agile-pipeline-glossary.html#sprint-backlog"><b>Sprint Backlog</b></a></td><td>Sprint</td></tr>
+    <tr><td><a class="g" href="agile-pipeline-glossary.html#sprint">Sprint</a></td><td><a class="g" href="agile-pipeline-glossary.html#increment"><b>Increment</b></a> (meets the <a class="g" href="agile-pipeline-glossary.html#definition-of-done-dod">DoD</a>)</td><td>Sprint review</td></tr>
+    <tr><td><a class="g" href="agile-pipeline-glossary.html#sprint-review">Sprint review</a></td><td>Updated backlog / roadmap</td><td>Next refinement</td></tr>
+    <tr><td><a class="g" href="agile-pipeline-glossary.html#sprint-retrospective">Retrospective</a></td><td>Improvement actions</td><td>Next sprint</td></tr>
+  </table></div>
+</section>
+
+<section id="throughout">
+  <h2>7. Kept up to date throughout</h2>
+  <div class="chips">
+    <a href="agile-pipeline-glossary.html#decision-log">Decision Log</a>
+    <a href="agile-pipeline-glossary.html#raid-log">RAID Log</a>
+    <a href="agile-pipeline-glossary.html#success-metrics-tracking">Success Metrics tracking</a>
+    <a href="agile-pipeline-glossary.html#roadmap">Roadmap</a>
+  </div>
+</section>
+
+<section id="splitting">
+  <h2>8. Where splitting happens</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>On the story map</h3><p><a class="g" href="agile-pipeline-glossary.html#vertical-slice">Vertical slicing</a> is decided here, not when epics are written. Each horizontal release line cuts through every journey step and becomes an MVP or a release.</p></div>
+    <div class="step"><div class="n">2</div><h3>Into epics</h3><p><a class="g" href="agile-pipeline-glossary.html#epic">Epics</a> are cut from those slices.</p></div>
+    <div class="step"><div class="n">3</div><h3>Inside each epic</h3><p>Stories are split again using the <a class="g" href="agile-pipeline-glossary.html#spidr">SPIDR</a> patterns: <a class="g" href="agile-pipeline-glossary.html#spike">Spike</a>, Path, Interface, Data, Rules.</p></div>
+  </div>
+  <div class="warn"><b>Never split by technical layer</b> (for example "database", "API", "UI"). Every epic and story must deliver something a user can see working. See the <a href="agile-pipeline-glossary.html#horizontal-layer-split">layer-split anti-pattern</a> and the DC comparison in <a href="dc-inception/epic-cut-comparison.html">epic-cut-comparison.html</a>.</div>
+</section>
+
+<section id="skills">
+  <h2>9. Skill per stage</h2>
+  <p class="note">Skills live in <code>skills/&lt;skill-name&gt;/</code>. Each skill reads the files of the step before it from the output folder (default <code>./inception/</code>) and writes its own.</p>
+  <div class="tw"><table>
+    <tr><th>Stage</th><th>Artifacts</th><th>Skill</th><th>Reads</th></tr>
+    <tr><td>Discovery</td><td>Stakeholder Map, Personas</td><td><code>discovery-users</code></td><td>Idea, research material</td></tr>
+    <tr><td>Discovery</td><td>As-Is Journey Map, Problem Statement</td><td><code>as-is-journey</code></td><td><code>personas.md</code></td></tr>
+    <tr><td>Inception</td><td>Product Vision (statement, goals &amp; metrics, in / out of scope)</td><td><code>product-vision</code></td><td><code>problem-statement.md</code>, <code>personas.md</code></td></tr>
+    <tr><td>Inception</td><td>To-Be Journey Map, Service Blueprint</td><td><code>to-be-journey</code></td><td><code>as-is-journey.md</code>, <code>product-vision.md</code>, <code>personas.md</code></td></tr>
+    <tr><td>Backlog definition</td><td>User Story Map, MVP + Release Plan</td><td><code>story-map</code></td><td><code>to-be-journey.md</code>, <code>service-blueprint.md</code>, <code>product-vision.md</code></td></tr>
+    <tr><td>Backlog definition</td><td>Epics (one release slice per run)</td><td><code>epics</code></td><td><code>story-map.md</code>, <code>release-plan.md</code>, <code>product-vision.md</code></td></tr>
+    <tr><td>Backlog definition</td><td>User Stories (one epic per run)</td><td><code>user-stories</code></td><td><code>epics/&lt;epic&gt;.md</code>, <code>story-map.md</code></td></tr>
+  </table></div>
+
+  <h3 class="kk" style="margin-top:28px">Traceability IDs, carried from one artifact to the next</h3>
+  <div class="ids">
+    <div class="id"><code>SH-</code><div>Stakeholder group</div><small>discovery-users</small></div><i>→</i>
+    <div class="id"><code>P-</code><div>Persona</div><small>discovery-users</small></div><i>→</i>
+    <div class="id"><code>PP-</code><div>Pain point</div><small>discovery-users, as-is-journey</small></div><i>→</i>
+    <div class="id"><code>A-</code><div>As-is step</div><small>as-is-journey</small></div><i>→</i>
+    <div class="id"><code>G- / C-</code><div>Goal / capability</div><small>product-vision</small></div><i>→</i>
+    <div class="id"><code>T-</code><div>To-be step (backbone)</div><small>to-be-journey</small></div><i>→</i>
+    <div class="id"><code>S-</code><div>Story map card</div><small>story-map</small></div><i>→</i>
+    <div class="id"><code>E-</code><div>Epic</div><small>epics</small></div><i>→</i>
+    <div class="id"><code>US-</code><div>User story</div><small>user-stories</small></div>
+  </div>
+
+  <p class="todo">Not yet covered by a skill:<br>
+    <span>Opportunity Canvas</span><span>Prototype / Hypotheses &amp; Experiments</span><span>Architecture Vision &amp; NFRs</span><span>Trade-off Sliders &amp; Lean Business Case</span><span>Team Charter &amp; DoR / DoD</span><span>RAID Log</span><span>Decision Log</span>
+  </p>
+</section>
+
+</main>
+<footer class="wrap">Same content as <code>agile-product-pipeline.md</code>, the source of truth.</footer>
+</body>
+</html>

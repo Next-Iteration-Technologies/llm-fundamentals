@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epic Cut Comparison</title>
+<style>
+:root{
+  --bg:#060a13;--ink:#e9edf6;--muted:#8b95aa;--faint:#4a5468;
+  --a1:#7c9cff;--a2:#4fe3c1;--warn:#ff7a7a;--gold:#f5c26b;
+  --card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);
+  --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);overflow:hidden}
+.bgfx{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(900px 600px at 12% 10%,rgba(124,156,255,.16),transparent 60%),
+             radial-gradient(800px 600px at 92% 95%,rgba(79,227,193,.11),transparent 60%)}
+.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:center}
+.slide{position:absolute;inset:0;padding:60px 96px 84px}
+.label{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--a2);font-weight:600}
+.label span{color:var(--faint);margin:0 10px}
+h2{font-size:50px;line-height:1.06;font-weight:650;letter-spacing:-.025em;margin-top:12px}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer.f{position:absolute;left:96px;right:96px;bottom:32px;display:flex;justify-content:space-between;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
+.cmp .pane{border:1px solid var(--line);border-radius:20px;padding:22px 26px;background:var(--card)}
+.cmp .pane.bad{border-color:rgba(255,122,122,.3)}
+.cmp .pane.good{border-color:rgba(79,227,193,.35)}
+.cmp .pane h3{font-size:26px;font-weight:650;margin-top:2px}
+.cmp .pane .kk{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cmp ul{list-style:none;margin-top:14px}
+.cmp li{font-size:18px;padding:9px 0 9px 24px;position:relative;border-top:1px solid var(--line);line-height:1.35}
+.cmp li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.cmp .bad li::before{background:var(--warn)}
+.cmp .good li::before{background:var(--a2)}
+
+/* mini map: releases down, journey or stack across */
+.map{display:grid;grid-template-columns:62px repeat(4,1fr);gap:6px;margin-top:16px;font-size:13px}
+.map .hd{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:0 2px 2px}
+.map .rl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;align-self:center}
+.map .c{border-radius:10px;padding:8px 9px;min-height:50px;line-height:1.25;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted)}
+.map .c b{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink);font-weight:650}
+.map .c.empty{border-style:dashed;background:none}
+.map .c.plat{border-color:rgba(255,122,122,.45);background:rgba(255,122,122,.08)}
+.map .c.plat b{color:var(--warn)}
+.map .c.flow{border-color:rgba(79,227,193,.5);background:rgba(79,227,193,.09)}
+.map .c.flow b{color:var(--a2)}
+.map .c.later{opacity:.55}
+.map .note{grid-column:2 / span 4;font-size:13px;margin-top:2px}
+.bad .note{color:var(--warn)}
+.good .note{color:var(--a2)}
+
+.take{margin-top:24px;font-size:24px;line-height:1.4;color:var(--muted)}
+.take b{color:var(--ink);font-weight:650}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="stage" id="stage">
+<section class="slide" data-title="Two ways to cut the epics" data-group="Backlog definition" data-notes="Yesterday's DC epic map (keynote, 'Twelve epics, three milestones') put E1 Connectors, E2 Model router &amp; masking and E3 Intake in the MVP: plumbing first, so the first usable demand flow only arrives at GA. The meeting critique (12-11-2026, T 2:25:46 and 2:30:30): would you hold back an e-commerce launch until every payment method works? Start with the shared mailbox only. Today's run (dc-inception/epics/mvp-index.md) cuts the MVP as one thin slice through the whole to-be journey: 4 epics, 27 cards, mailbox + JIRA Cloud, no login, no AI. A pilot demand can run end to end in the MVP. Sources: dc-context.md section 7; release-plan.md.">
+  <div class="label">Backlog definition <span>/</span> Epic cut</div>
+  <h2>Same product, <span class="grad">two ways to cut it</span></h2>
+
+  <div class="cmp">
+    <div class="pane bad">
+      <div class="kk">Yesterday · cut by layer</div>
+      <h3>Build the stack first</h3>
+      <div class="map">
+        <div></div><div class="hd">Platform</div><div class="hd">Intake &amp; req.</div><div class="hd">Decisions</div><div class="hd">Commercials</div>
+        <div class="rl">MVP</div>
+        <div class="c plat"><b>E1 · E2</b>Connectors, model router</div>
+        <div class="c plat"><b>E3</b>Intake &amp; registration</div>
+        <div class="c empty"></div>
+        <div class="c empty"></div>
+        <div class="rl">Pilot</div>
+        <div class="c plat"><b>E4</b>State &amp; coordinator</div>
+        <div class="c"><b>E5 · E6 · E8</b>Questionnaire, BRD/DDS</div>
+        <div class="c"><b>E7 · E9</b>Reviewer, triage &amp; approval</div>
+        <div class="c empty"></div>
+        <div class="rl">GA</div>
+        <div class="c empty"></div>
+        <div class="c empty"></div>
+        <div class="c empty"></div>
+        <div class="c"><b>E10 · E11 · E12</b>Feasibility, cost, handoff, SA/PO</div>
+        <div class="note">A demand can only run end to end once the GA row is done.</div>
+      </div>
+      <ul>
+        <li>The MVP is plumbing, with no outcome a user can feel</li>
+        <li>Every layer has to finish before anything reaches production</li>
+        <li>The first usable demand flow arrives only at GA</li>
+      </ul>
+    </div>
+
+    <div class="pane good">
+      <div class="kk">Today · cut by slice</div>
+      <h3>Walk one demand end to end</h3>
+      <div class="map">
+        <div></div><div class="hd">Intake</div><div class="hd">Questionnaire</div><div class="hd">Follow-ups</div><div class="hd">Overview</div>
+        <div class="rl">MVP</div>
+        <div class="c flow"><b>E-MVP-01</b>Demand in, registered, owned</div>
+        <div class="c flow"><b>E-MVP-02</b>Questionnaire without chasing</div>
+        <div class="c flow"><b>E-MVP-03</b>Follow-ups to handover</div>
+        <div class="c flow"><b>E-MVP-04</b>What is stuck or closed</div>
+        <div class="rl">R2</div>
+        <div class="c later" style="grid-column:2 / span 4"><b>Less re-typing</b>Prepared drafts and pre-filled fields across the same steps</div>
+        <div class="rl">R3+</div>
+        <div class="c later" style="grid-column:2 / span 4"><b>Clear ownership &amp; consults · Evidence</b>Deepens each step and adds platform only as a slice needs it</div>
+        <div class="note">A pilot demand runs end to end in the MVP.</div>
+      </div>
+      <ul>
+        <li>Shared mailbox only, JIRA Cloud, no login, no AI yet</li>
+        <li>4 epics and 27 cards, each tied to a to-be step</li>
+        <li>Release goal: nothing waits unseen</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="take"><b>Slice through the journey, not across the stack.</b> Platform grows only as each slice needs it.</p>
+  <footer class="f"><span>AI-enabled SDLC · DC inception</span><span>Agile pipeline</span></footer>
+</section>
+</div>
+<script>
+function fit(){var s=document.getElementById('stage'),k=Math.min(innerWidth/1600,innerHeight/900);s.style.transform='translate(-50%,-50%) scale('+k+')';}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

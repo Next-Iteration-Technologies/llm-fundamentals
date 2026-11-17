@@ -1,5 +1,7 @@
 # Agile Product Pipeline – From Idea to Delivery
 
+> Every term below is defined, with a DC example and its origin, in `agile-pipeline-glossary.md`.
+
 Agile has no single official list of inception artifacts. The accepted process is a sequence of established practices, each owning one stage:
 
 | Stage | Standard practice |
