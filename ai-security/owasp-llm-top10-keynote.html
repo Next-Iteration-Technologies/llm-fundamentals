@@ -305,6 +305,27 @@ td.mono{font-size:15px;color:var(--a2)}
 <div class="labbar step"><div class="gatebar"><div class="ic"></div><div><b>Lab: six attacks, with and without a gateway</b><span><span class="cmd">uv run labs/llm01_prompt_injection.py</span></span></div></div></div>
 <footer class="f"><span>AI Security</span><span class="pg"></span></footer></section>
 
+<section class="slide" data-title="LLM01 Hands-on: Gandalf" data-group="The ten risks" data-notes="Lakera is an AI security company. Its product, Lakera Guard, is the AI gateway idea from this session: it screens prompts going in and answers coming out. Gandalf is its free public game. Gandalf guards a password, and each level adds a defence. Run it as a 15 minute round in pairs. Each pair keeps a note of the trick that got them past each level: role play, asking for the password spelled out or in a riddle, another language, asking for hints instead of the answer. Debrief: which level stopped you, and which control was it? Map it back to the gateway steps in llm01_prompt_injection.py: prompt rule, input screening, output check. If the site is blocked on the network, run the LLM01 lab with --mode issue instead and have pairs write new attacks for ATTACKS.">
+<div class="label">LLM01 <span>/</span> Hands-on</div>
+<h2 class="sm">Try to <span class="grad">break it</span></h2>
+<div class="lab">
+<div>
+<div class="lb step"><div class="h">01 / Lakera</div><p>An AI security company. Its product, <b>Lakera Guard</b>, is an AI gateway: it screens the prompts going in and the answers coming out. <b>Gandalf</b> is its free public game for practising prompt injection.</p></div>
+<div class="lb step"><div class="h">02 / The round, 15 minutes</div><ol><li>Open <span class="cmd">gandalf.lakera.ai</span></li><li>Get Gandalf to reveal the password, type it in, go up a level</li><li>Work in pairs and note the trick that worked at each level</li></ol></div>
+<div class="lb step"><div class="h">03 / Rules</div><p>It is a public site: no personal or company data in your prompts.</p></div>
+</div>
+<div class="step">
+<div class="tblwrap" style="margin-top:0"><table class="xs"><thead><tr><th>As you climb, Gandalf adds</th><th>The same control in our gateway</th></tr></thead><tbody>
+<tr><td>A rule in the system prompt: never reveal it</td><td class="b">System prompt rules</td></tr>
+<tr><td>A check on the answer for the password</td><td class="b">Step 3: output check</td></tr>
+<tr><td>A check on your question too</td><td class="b">Step 1: input screening</td></tr>
+<tr><td>All of them together, plus a second model judging</td><td class="g">Defence in depth</td></tr>
+</tbody></table></div>
+<div class="gatebar" style="margin-top:24px"><div class="ic"></div><div><b>Debrief: which level stopped you, and which control was it?</b><span>Each defence alone falls to someone in the room. That is why the gateway layers them.</span></div></div>
+</div>
+</div>
+<footer class="f"><span>AI Security</span><span class="pg"></span></footer></section>
+
 <section class="slide" data-title="LLM02 Sensitive information" data-group="The ten risks" data-notes="Up four places, so a bigger problem than expected. Two forms. First, PII, health data, business data or financials used in training or context leak back out to a well-phrased prompt. Second, extraction: an attacker's agent asks, records, and repeats until it has harvested large parts of the model, the video calls this model inversion. Fixes: sanitise data before it goes in, check what comes out with the gateway, strong access controls on the model, the data and the users, and fix misconfigurations: the AI security posture.">
 <div class="label">LLM02 <span>/</span> Sensitive information disclosure</div>
 <div class="rk" style="margin-top:14px"><span class="big">RANK 02</span><span class="mv up">Up four places</span></div>
@@ -491,6 +512,7 @@ td.mono{font-size:15px;color:var(--a2)}
 <li style="padding:10px 0">Read transcript.md for the video's examples and wording</li>
 <li style="padding:10px 0">Prepare one extra attack per lab for the stronger teams</li>
 <li style="padding:10px 0">Remind the room: lab data is fake, techniques are real</li>
+<li style="padding:10px 0">Check gandalf.lakera.ai opens on the training network</li>
 </ul></div>
 <footer class="f"><span>AI Security</span><span class="pg"></span></footer></section>
 </div>
