@@ -135,6 +135,9 @@ def _chat_nexus(messages: list[dict], max_tokens: int) -> tuple[str, int, int]:
         timeout=120,
         verify=_tls_verify(),
     )
+    # Azure's content filter rejects some attacks before the model sees them: a guardrail, not a setup error.
+    if response.status_code == 400 and "content_filter" in response.text:
+        return "(blocked by the provider's content filter)", 0, 0
     response.raise_for_status()
     body = response.json()
     usage = body.get("usage") or {}
@@ -143,7 +146,7 @@ def _chat_nexus(messages: list[dict], max_tokens: int) -> tuple[str, int, int]:
 
 
 def _chat_ollama(messages: list[dict], max_tokens: int) -> tuple[str, int, int]:
-    base = os.environ["OLLAMA_BASE_URL"].rstrip("/")
+    base = os.environ["OLLAMA_BASE_URL"].rstrip("/").removesuffix("/v1")  # the native API, not the OpenAI one
     headers = {}
     if os.environ.get("OLLAMA_API_KEY"):
         headers["Authorization"] = f"Bearer {os.environ['OLLAMA_API_KEY']}"

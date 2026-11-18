@@ -49,6 +49,7 @@ A SAFE verdict on an ISSUE run means the model resisted this time, not that the 
 | File | What it is |
 |---|---|
 | `owasp-llm-top10-keynote.html` | The deck. Open it in a browser. Right arrow or space steps, N shows notes, M shows the slide menu, F goes fullscreen |
+| `WIKI.md` | How to run each lab, what its code does, how it decides SAFE or LEAK, known weak spots |
 | `transcript.md` | Transcript of the source video |
 | `labs/llm.py` | Provider helper (nexus, ollama, anthropic) and the shared ISSUE/FIX output |
 | `labs/llm01_*.py` ... `labs/llm10_*.py` | One lab per OWASP risk |
