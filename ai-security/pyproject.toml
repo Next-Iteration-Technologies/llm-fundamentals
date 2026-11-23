@@ -1,0 +1,9 @@
+[project]
+name = "ai-security"
+version = "0.1.0"
+description = "OWASP Top 10 for LLMs: one issue-and-fix lab per risk, against Nexus, a remote Ollama or Claude"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28.1", "anthropic>=0.120", "truststore>=0.10"]
+
+[tool.uv]
+package = false
