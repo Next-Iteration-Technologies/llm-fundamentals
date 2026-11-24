@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM03 · Vet once, verify everywhere</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM03 &middot; WHO DOES THE VETTING</p>
+  <h1>Vet once, verify everywhere</h1>
+  <p class="sub">Build trust once upstream, verify it cheaply downstream.</p>
+
+  <svg class="dia" viewBox="0 0 1760 560" role="img" aria-label="Vet once upstream, verify everywhere downstream: producer, platform, company registry, supplier, teams">
+    <defs>
+      <marker id="voa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="voah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="60" width="380" height="240" rx="14"/></g>
+    <text class="k" x="30" y="105">01 &middot; PRODUCER</text>
+    <text class="t" x="30" y="165">Signs once</text>
+    <text class="s" x="30" y="210">signature, provenance</text>
+    <text class="s" x="30" y="245">AI-BOM, model card</text>
+    <g class="box"><rect x="460" y="60" width="380" height="240" rx="14"/></g>
+    <text class="k" x="490" y="105">02 &middot; PLATFORM</text>
+    <text class="t" x="490" y="165">Scans for all</text>
+    <text class="s" x="490" y="210">hubs scan every upload</text>
+    <text class="s" x="490" y="245">malware, unsafe pickles</text>
+    <g class="box gw"><rect x="920" y="60" width="400" height="240" rx="14"/></g>
+    <text class="k" x="950" y="105">03 &middot; COMPANY</text>
+    <text class="t" x="950" y="165">One registry</text>
+    <text class="s" x="950" y="210">security vets once</text>
+    <text class="s" x="950" y="245">every team pulls here</text>
+    <path class="conn" d="M380 180 H450" marker-end="url(#voa)"/>
+    <path class="conn" d="M840 180 H910" marker-end="url(#voa)"/>
+    <g class="box"><rect x="920" y="380" width="400" height="170" rx="14"/></g>
+    <text class="k" x="950" y="425">04 &middot; SUPPLIER</text>
+    <text class="t" x="950" y="482">Certify once</text>
+    <text class="s" x="950" y="522">ISO 42001 / SOC 2 for all</text>
+    <path class="conn" d="M1120 380 V308" marker-end="url(#voa)"/>
+    <text class="km" x="0" y="380">UPSTREAM: HEAVY WORK, DONE ONCE</text>
+    <text class="k" x="1440" y="490">VERIFY IN SECONDS</text>
+    <path class="conn" d="M1320 180 C1380 180 1380 65 1430 65" marker-end="url(#voa)"/>
+    <g class="box"><rect x="1440" y="20" width="320" height="90" rx="14"/></g>
+    <text class="t" x="1470" y="77">Team A</text>
+    <text class="s" x="1740" y="77" text-anchor="end">verify only</text>
+    <path class="conn" d="M1320 180 C1380 180 1380 175 1430 175" marker-end="url(#voa)"/>
+    <g class="box"><rect x="1440" y="130" width="320" height="90" rx="14"/></g>
+    <text class="t" x="1470" y="187">Team B</text>
+    <text class="s" x="1740" y="187" text-anchor="end">verify only</text>
+    <path class="conn" d="M1320 180 C1380 180 1380 285 1430 285" marker-end="url(#voa)"/>
+    <g class="box"><rect x="1440" y="240" width="320" height="90" rx="14"/></g>
+    <text class="t" x="1470" y="297">Team C</text>
+    <text class="s" x="1740" y="297" text-anchor="end">verify only</text>
+    <path class="conn" d="M1320 180 C1380 180 1380 395 1430 395" marker-end="url(#voa)"/>
+    <g class="box"><rect x="1440" y="350" width="320" height="90" rx="14"/></g>
+    <text class="t" x="1470" y="407">Team D</text>
+    <text class="s" x="1740" y="407" text-anchor="end">verify only</text>
+  </svg>
+
+  <p class="takeaway">What stays local: fitness for your context<span>Your data, prompts, permissions and risk appetite. A model safe for a chatbot may not be safe for an agent with tools.</span></p>
+</div>
+</body>
+</html>

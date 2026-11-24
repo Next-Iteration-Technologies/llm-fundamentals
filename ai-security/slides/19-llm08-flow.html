@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM08 · Filter before you rank</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM08 &middot; VECTOR AND EMBEDDING WEAKNESSES</p>
+  <h1>Filter before you rank</h1>
+  <p class="sub">One shared vector store, two tenants, one hidden instruction.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 08 on the LLM app map">
+    <defs>
+      <marker id="m08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m08ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="tm" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box hot"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="t" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="tm" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m08a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m08a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m08a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m08a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m08a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m08a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="570" cy="160" r="24"/><text x="570" y="160">08</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 780" role="img" aria-label="RAG with a shared vector store: ranking before filtering leaks another tenant's data">
+    <defs>
+      <marker id="r08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r08ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="60" width="280" height="140" rx="14"/></g>
+    <text class="t" x="140" y="120" text-anchor="middle">Documents</text>
+    <text class="s" x="140" y="160" text-anchor="middle">A&rsquo;s and B&rsquo;s</text>
+    <path class="conn" d="M280 130 H350" marker-end="url(#r08a)"/>
+    <g class="box"><rect x="360" y="60" width="300" height="140" rx="14"/></g>
+    <text class="t" x="510" y="120" text-anchor="middle">Ingest</text>
+    <text class="s" x="510" y="160" text-anchor="middle">chunk and embed</text>
+    <path class="conn" d="M660 130 H730" marker-end="url(#r08a)"/>
+    <g class="box"><rect x="740" y="40" width="560" height="300" rx="14"/></g>
+    <text class="t" x="1020" y="92" text-anchor="middle">Shared vector store</text>
+    <g class="box"><rect x="774" y="120" width="70" height="50" rx="14"/></g>
+    <text class="si" x="809" y="154" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <rect class="dim-fill" x="858" y="120" width="70" height="50" rx="10"/>
+    <text class="s" x="893" y="154" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <g class="box"><rect x="942" y="120" width="70" height="50" rx="14"/></g>
+    <text class="si" x="977" y="154" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <rect class="dim-fill" x="1026" y="120" width="70" height="50" rx="10"/>
+    <text class="s" x="1061" y="154" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <rect class="dim-fill" x="1110" y="120" width="70" height="50" rx="10"/>
+    <text class="s" x="1145" y="154" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <g class="box"><rect x="1194" y="120" width="70" height="50" rx="14"/></g>
+    <text class="si" x="1229" y="154" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <rect class="dim-fill" x="774" y="184" width="70" height="50" rx="10"/>
+    <text class="s" x="809" y="218" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <g class="box"><rect x="858" y="184" width="70" height="50" rx="14"/></g>
+    <text class="si" x="893" y="218" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <g class="box"><rect x="942" y="184" width="70" height="50" rx="14"/></g>
+    <text class="si" x="977" y="218" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <rect class="dim-fill" x="1026" y="184" width="70" height="50" rx="10"/>
+    <text class="s" x="1061" y="218" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <g class="box"><rect x="1110" y="184" width="70" height="50" rx="14"/></g>
+    <text class="si" x="1145" y="218" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <rect class="dim-fill" x="1194" y="184" width="70" height="50" rx="10"/>
+    <text class="s" x="1229" y="218" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <g class="box"><rect x="774" y="248" width="70" height="50" rx="14"/></g>
+    <text class="si" x="809" y="282" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <rect class="dim-fill" x="858" y="248" width="70" height="50" rx="10"/>
+    <text class="s" x="893" y="282" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <rect class="dim-fill" x="942" y="248" width="70" height="50" rx="10"/>
+    <text class="s" x="977" y="282" text-anchor="middle" style="font-size:24px;font-weight:700">B</text>
+    <g class="box"><rect x="1026" y="248" width="70" height="50" rx="14"/></g>
+    <text class="si" x="1061" y="282" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <g class="box hot"><rect x="1110" y="248" width="70" height="50" rx="14"/></g>
+    <text class="sh" x="1145" y="282" text-anchor="middle" style="font-size:24px;font-weight:700">B!</text>
+    <g class="box"><rect x="1194" y="248" width="70" height="50" rx="14"/></g>
+    <text class="si" x="1229" y="282" text-anchor="middle" style="font-size:24px;font-weight:700">A</text>
+    <g class="box"><rect x="1360" y="110" width="56" height="40" rx="14"/></g>
+    <text class="si" x="1388" y="138" text-anchor="middle" style="font-size:22px;font-weight:700">A</text>
+    <text class="s" x="1436" y="138">tenant A chunk</text>
+    <rect class="dim-fill" x="1360" y="180" width="56" height="40" rx="10"/>
+    <text class="s" x="1388" y="208" text-anchor="middle" style="font-size:22px;font-weight:700">B</text>
+    <text class="s" x="1436" y="208">tenant B chunk</text>
+    <g class="box hot"><rect x="1360" y="250" width="56" height="40" rx="14"/></g>
+    <text class="sh" x="1388" y="278" text-anchor="middle" style="font-size:22px;font-weight:700">B!</text>
+    <text class="s" x="1436" y="278">hidden instruction</text>
+    <text class="km" x="0" y="425">WRONG: RANK, THEN FILTER</text>
+    <g class="box"><rect x="0" y="450" width="300" height="120" rx="14"/></g>
+    <text class="t" x="150" y="522" text-anchor="middle">Tenant A asks</text>
+    <path class="conn" d="M300 510 H380" marker-end="url(#r08a)"/>
+    <g class="box hot"><rect x="390" y="450" width="340" height="120" rx="14"/></g>
+    <text class="t" x="560" y="502" text-anchor="middle">Top-k of all</text>
+    <text class="sh" x="560" y="542" text-anchor="middle">B chunks rank high</text>
+    <path class="conn hot" d="M730 510 H810" marker-end="url(#r08ah)"/>
+    <g class="box"><rect x="820" y="450" width="300" height="120" rx="14"/></g>
+    <text class="t" x="970" y="502" text-anchor="middle">LLM</text>
+    <text class="s" x="970" y="542" text-anchor="middle">sees B&rsquo;s chunks</text>
+    <path class="conn hot" d="M1120 510 H1200" marker-end="url(#r08ah)"/>
+    <g class="box hot"><rect x="1210" y="450" width="550" height="120" rx="14"/></g>
+    <text class="t" x="1485" y="502" text-anchor="middle">A sees B&rsquo;s data</text>
+    <text class="sh" x="1485" y="542" text-anchor="middle">and obeys the hidden span</text>
+    <text class="k" x="0" y="625">RIGHT: FILTER, THEN RANK</text>
+    <g class="box"><rect x="0" y="650" width="300" height="110" rx="14"/></g>
+    <text class="t" x="150" y="717" text-anchor="middle">Tenant A asks</text>
+    <path class="conn" d="M300 705 H380" marker-end="url(#r08a)"/>
+    <g class="box gw"><rect x="390" y="650" width="340" height="110" rx="14"/></g>
+    <text class="t" x="560" y="698" text-anchor="middle">Only A&rsquo;s chunks</text>
+    <text class="s" x="560" y="738" text-anchor="middle">permission filter first</text>
+    <path class="conn" d="M730 705 H810" marker-end="url(#r08a)"/>
+    <g class="box"><rect x="820" y="650" width="300" height="110" rx="14"/></g>
+    <text class="t" x="970" y="698" text-anchor="middle">LLM</text>
+    <text class="s" x="970" y="738" text-anchor="middle">ranks A only</text>
+    <path class="conn" d="M1120 705 H1200" marker-end="url(#r08a)"/>
+    <g class="box"><rect x="1210" y="650" width="550" height="110" rx="14"/></g>
+    <text class="t" x="1485" y="698" text-anchor="middle">A&rsquo;s answer</text>
+    <text class="s" x="1485" y="738" text-anchor="middle">hidden text stripped at ingest</text>
+  </svg>
+</div>
+</body>
+</html>

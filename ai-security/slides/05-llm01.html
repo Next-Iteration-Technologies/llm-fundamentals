@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM01 · Prompt injection</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM01 &middot; RANK 01 &middot; SAME AS 2023</p>
+  <h1>Still number one. Still not solved.</h1>
+  <p class="sub">Prompt injection</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>The user takes control</h2>
+      <p class="ex">A refused request, rephrased as role play, a poem or Morse code, gets past rules written in the system prompt. A hidden line in a document does the same without the user knowing.</p>
+      <ul class="rows">
+        <li>Data breach: the model is talked into leaking</li>
+        <li>Unsafe output it was told never to give</li>
+        <li>Commands executed on connected systems</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Defend outside the model</h2>
+      <ul class="rows">
+        <li>System prompt rules: useful, never complete</li>
+        <li>AI gateway: screen the prompt going in, check the answer coming out, block or redact</li>
+        <li>Mark untrusted content as data, not instructions</li>
+        <li>Pen test with a growing list of injections</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>Six attacks, with and without a gateway</span><code>uv run labs/llm01_prompt_injection.py</code></div>
+</div>
+</body>
+</html>

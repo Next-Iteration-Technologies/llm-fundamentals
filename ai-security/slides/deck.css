@@ -1,0 +1,161 @@
+/* AI security deck: the LoDA caveats deck style (benz-loda/media/slides/deck.css), dark exhibit, 1920×1080, one amber accent.
+   The base below is that file unchanged except for unused parts (photo frames, thumbnails, QR). New components start at "AI security". */
+:root {
+  --bg: #17191d; --ink: #f3f1ea; --muted: #9aa0a8; --accent: #f2b544; --frame: #fbfaf7; --rule: #2c3036;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.page { position: relative; width: 1920px; height: 1080px; padding: 44px 80px 40px; }
+
+.tag { font-family: Menlo, Consolas, monospace; font-size: 22px; letter-spacing: 0.18em; color: var(--accent); margin: 0 0 14px; }
+h1 { margin: 0 0 8px; font-size: 56px; font-weight: 700; letter-spacing: -0.5px; }
+.sub { margin: 0 0 30px; font-size: 28px; color: var(--muted); }
+
+/* two columns. .narrow for portrait content, .wide for landscape */
+.cols { display: grid; column-gap: 64px; align-items: start; }
+.cols.narrow { grid-template-columns: 700px 1fr; column-gap: 72px; }
+.cols.wide { grid-template-columns: 960px 1fr; }
+.cols.xwide { grid-template-columns: 1100px 1fr; column-gap: 56px; }
+
+/* right column: rows with a rule between */
+.entries, .transcript { display: flex; flex-direction: column; }
+.entry, .line { padding: 16px 0 18px; border-top: 2px solid var(--rule); }
+.entry:first-child, .line:first-child { border-top: 0; padding-top: 0; }
+.entry .author { font-size: 30px; font-weight: 700; }
+.entry .title { font-size: 34px; font-style: italic; color: var(--accent); margin: 2px 0 6px; }
+.entry .blurb { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.line .who { font-family: Menlo, Consolas, monospace; font-size: 20px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 6px; }
+.line .said { font-size: 27px; line-height: 1.32; }
+.line.hot .said { color: var(--accent); font-weight: 600; font-size: 30px; }
+.said em, .said b { font-style: normal; font-weight: 700; color: var(--accent); }
+.line code { font-family: Menlo, Consolas, monospace; font-size: 25px; background: #23262c; padding: 2px 8px; border-radius: 6px; }
+
+/* numbered cards */
+.cards { display: flex; flex-direction: column; gap: 18px; }
+.card { display: grid; grid-template-columns: 76px 1fr; column-gap: 20px; align-items: center;
+  background: #1f2227; border: 2px solid var(--rule); border-radius: 14px; padding: 20px 24px; }
+.card .n { font-family: Menlo, Consolas, monospace; font-size: 40px; font-weight: 700; color: var(--accent); }
+.card .t { font-size: 28px; line-height: 1.3; }
+
+/* the closing stat */
+.stat { margin-top: 30px; padding-top: 26px; border-top: 2px solid var(--rule); line-height: 1.12; }
+.stat .big { font-size: 46px; font-weight: 700; color: var(--accent); letter-spacing: -0.5px; }
+.stat .also { font-size: 36px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+
+/* table slides (opener, close) */
+table.grid { width: 100%; border-collapse: collapse; margin-top: 10px; }
+table.grid th { text-align: left; font-family: Menlo, Consolas, monospace; font-size: 22px; letter-spacing: 0.12em; color: var(--muted);
+  font-weight: 600; padding: 0 24px 16px 0; border-bottom: 2px solid var(--rule); }
+table.grid td { font-size: 32px; line-height: 1.32; padding: 28px 32px 28px 0; border-bottom: 2px solid var(--rule); vertical-align: top; }
+table.grid td.k { font-weight: 700; color: var(--accent); white-space: nowrap; }
+table.grid tr:last-child td { border-bottom: 0; }
+.bottomline { margin-top: 64px; font-size: 44px; font-weight: 700; color: var(--accent); letter-spacing: -0.3px; }
+.bottomline span { color: var(--ink); font-weight: 600; }
+
+/* source line: label + clickable links */
+.source { position: absolute; left: 80px; bottom: 28px; display: flex; align-items: baseline; gap: 16px;
+  font-family: Menlo, Consolas, monospace; font-size: 20px; color: var(--muted); }
+.source .lbl { color: var(--accent); letter-spacing: 0.16em; font-size: 18px; }
+.source a { color: #c9ced6; text-decoration: none; }
+.source a:hover { text-decoration: underline; }
+.foot { position: absolute; right: 80px; bottom: 28px; font-size: 22px; color: var(--muted); }
+
+.stat.under { margin-top: 26px; }
+.stat.under .big { font-size: 60px; }
+.stat.under .also { font-size: 40px; }
+
+/* larger rows for short-text slides */
+.transcript.big .said { font-size: 34px; }
+.transcript.big .line { padding: 22px 0 24px; }
+.transcript.big .line.hot .said { font-size: 38px; }
+
+/* ---------- AI security: new components in the same style ---------- */
+
+/* denser tables (the 2025 list, glossary, exercises) */
+table.grid.sm td { font-size: 27px; padding: 20px 28px 20px 0; }
+table.grid.xs td { font-size: 24px; padding: 15px 24px 15px 0; line-height: 1.28; }
+table.grid td.m { color: var(--muted); }
+table.grid td.n { font-family: Menlo, Consolas, monospace; font-weight: 700; color: var(--accent); white-space: nowrap; width: 1%; }
+table.grid code, .cards code, .rows code { font-family: Menlo, Consolas, monospace; font-size: .86em; background: #23262c; padding: 2px 8px; border-radius: 6px; }
+
+/* issue / fix: two columns of ruled rows. The issue is labelled muted, the fix amber */
+.pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; margin-top: 34px; }
+.pair .tag { margin-bottom: 12px; }
+.pair .issue .tag { color: var(--muted); }
+.pair h2 { margin: 0 0 18px; font-size: 44px; font-weight: 700; letter-spacing: -0.4px; }
+.pair .fix h2 { color: var(--accent); }
+.pair .ex { margin: 0 0 22px; font-size: 30px; line-height: 1.38; color: var(--muted); }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { font-size: 32px; line-height: 1.3; padding: 20px 0 21px; border-top: 2px solid var(--rule); }
+.rows li:first-child { border-top: 0; padding-top: 4px; }
+
+/* lab strip at the bottom of a risk slide, like the source line */
+.lab { position: absolute; left: 80px; right: 80px; bottom: 34px; display: flex; align-items: baseline; gap: 20px;
+  padding-top: 20px; border-top: 2px solid var(--rule); font-size: 26px; }
+.lab .lbl { font-family: Menlo, Consolas, monospace; color: var(--accent); letter-spacing: 0.16em; font-size: 20px; }
+.lab code { margin-left: auto; font-family: Menlo, Consolas, monospace; font-size: 24px; background: #23262c; padding: 6px 14px; border-radius: 8px; color: var(--ink); }
+
+/* cards in a grid, with a mono label instead of a number */
+.cards.two, .cards.three { display: grid; gap: 22px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.card.box { display: block; padding: 32px 34px 36px; }
+.card.box .t { font-size: 30px; line-height: 1.34; }
+.card .k { font-family: Menlo, Consolas, monospace; font-size: 21px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+.card .t b { display: block; font-size: 34px; margin-bottom: 10px; }
+.card .t span { color: var(--muted); }
+.cards.big .card { padding: 40px 36px; }
+.cards.big .card .n { font-size: 48px; }
+.cards.big .card .t { font-size: 31px; }
+.cards.big .card .t b { font-size: 40px; }
+
+/* case slides: the exhibit rows a little larger than the caveats transcript */
+.transcript.case .line { padding: 22px 0 24px; }
+.transcript.case .line:first-child { padding-top: 0; }
+.transcript.case .said { font-size: 31px; line-height: 1.34; }
+.cols > .stat { margin-top: 0; }
+
+/* a one-line takeaway under a slide's content */
+.takeaway { margin-top: 34px; padding-top: 24px; border-top: 2px solid var(--rule); font-size: 34px; font-weight: 700; color: var(--accent); }
+.takeaway span { display: block; margin-top: 6px; font-size: 27px; font-weight: 400; color: var(--muted); }
+
+/* diagrams: inline SVG, only the deck's tokens */
+svg.dia { display: block; width: 100%; height: auto; margin-top: 6px; }
+svg.dia .box rect { fill: #1f2227; stroke: var(--rule); stroke-width: 2; }
+svg.dia .box.hot rect { stroke: var(--accent); stroke-width: 3; }
+svg.dia .box.gw rect { fill: #1f2227; stroke: var(--accent); stroke-width: 3; }
+svg.dia .t { fill: var(--ink); font-size: 32px; font-weight: 700; }
+svg.dia .s { fill: var(--muted); font-size: 23px; }
+svg.dia .k { fill: var(--accent); font-family: Menlo, Consolas, monospace; font-size: 22px; letter-spacing: 0.16em; }
+svg.dia .km { fill: var(--muted); font-family: Menlo, Consolas, monospace; font-size: 22px; letter-spacing: 0.16em; }
+svg.dia .conn { fill: none; stroke: var(--muted); stroke-width: 3; }
+svg.dia .conn.hot { stroke: var(--accent); }
+svg.dia .conn.dash { stroke-dasharray: 10 8; }
+svg.dia .ah { fill: var(--muted); }
+svg.dia .ah.hot { fill: var(--accent); }
+svg.dia .box.dim rect { stroke-dasharray: 10 8; }
+svg.dia .box.fill rect { fill: var(--accent); stroke: var(--accent); }
+svg.dia .tm { fill: var(--muted); font-size: 32px; font-weight: 700; }
+svg.dia .th { fill: var(--accent); font-size: 32px; font-weight: 700; }
+svg.dia .sh { fill: var(--accent); font-size: 23px; }
+svg.dia .si { fill: var(--ink); font-size: 23px; }
+svg.dia .code { fill: var(--ink); font-family: Menlo, Consolas, monospace; font-size: 21px; }
+svg.dia .rule { stroke: var(--rule); stroke-width: 2; }
+svg.dia .hot-fill { fill: var(--accent); }
+svg.dia .dim-fill { fill: var(--rule); }
+
+/* numbered risk badge: amber disc, dark number. .off for the other risks on a "you are here" map */
+svg.dia .badge circle { fill: var(--accent); }
+svg.dia .badge text { fill: var(--bg); font-family: Menlo, Consolas, monospace; font-size: 24px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+svg.dia .badge.off circle { fill: #2c3036; }
+svg.dia .badge.off text { fill: var(--muted); }
+
+/* "you are here" mini-map, top right of a risk diagram slide */
+svg.dia.mini { position: absolute; right: 80px; top: 40px; width: 360px; margin: 0; }
+svg.dia.mini .t { font-size: 26px; }
+
+/* case slides: the attack chain above the stat in the right column */
+svg.dia.chain { margin: 0; }
+svg.dia.chain .t { font-size: 25px; }
+.case-right .stat { margin-top: 26px; padding-top: 22px; }

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM02 · Two ways data walks out</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM02 &middot; SENSITIVE INFORMATION DISCLOSURE</p>
+  <h1>Two ways data walks out</h1>
+  <p class="sub">Leak: it comes back in an answer. Extraction: the model itself is copied.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 02 on the LLM app map">
+    <defs>
+      <marker id="m02a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m02ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="tm" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box hot"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="t" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="tm" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m02a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m02a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m02a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m02a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m02a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m02a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="155" cy="250" r="24"/><text x="155" y="250">02</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 760" role="img" aria-label="Two ways sensitive data leaves: leaked in an answer, or extracted by repeated queries">
+    <defs>
+      <marker id="r02a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r02ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <text class="k" x="0" y="30">LEAK</text>
+    <g class="box"><rect x="0" y="60" width="400" height="170" rx="14"/></g>
+    <text class="t" x="200" y="118" text-anchor="middle">Your data</text>
+    <text class="s" x="200" y="160" text-anchor="middle">PII &middot; health &middot; financials &middot; IP</text>
+    <text class="s" x="200" y="194" text-anchor="middle">in training or context</text>
+    <path class="conn" d="M400 145 H530" marker-end="url(#r02a)"/>
+    <text class="k" x="465" y="280" text-anchor="middle">FIX &middot; SANITISE</text>
+    <g class="box"><rect x="540" y="70" width="360" height="150" rx="14"/></g>
+    <text class="t" x="720" y="130" text-anchor="middle">LLM</text>
+    <text class="s" x="720" y="170" text-anchor="middle">remembers what it saw</text>
+    <path class="conn" d="M1360 120 H910" marker-end="url(#r02a)"/>
+    <text class="s" x="1130" y="105" text-anchor="middle">crafted prompt</text>
+    <path class="conn hot" d="M900 175 H1350" marker-end="url(#r02ah)"/>
+    <text class="sh" x="1130" y="215" text-anchor="middle">records leak back out</text>
+    <text class="k" x="1130" y="265" text-anchor="middle">FIX &middot; REDACT OUT</text>
+    <g class="box hot"><rect x="1360" y="70" width="400" height="150" rx="14"/></g>
+    <text class="t" x="1560" y="130" text-anchor="middle">Attacker</text>
+    <text class="s" x="1560" y="170" text-anchor="middle">&ldquo;list every customer&hellip;&rdquo;</text>
+    <line class="rule" x1="0" y1="330" x2="1760" y2="330"/>
+    <text class="k" x="0" y="390">EXTRACTION &middot; MODEL INVERSION</text>
+    <g class="box hot"><rect x="0" y="430" width="400" height="170" rx="14"/></g>
+    <text class="t" x="200" y="492" text-anchor="middle">Attacker&rsquo;s agent</text>
+    <text class="s" x="200" y="532" text-anchor="middle">asks, records, repeats</text>
+    <text class="sh" x="200" y="566" text-anchor="middle">&times; thousands</text>
+    <path class="conn" d="M400 480 H630" marker-end="url(#r02a)"/>
+    <text class="s" x="515" y="465" text-anchor="middle">query</text>
+    <path class="conn hot" d="M640 560 H410" marker-end="url(#r02ah)"/>
+    <text class="sh" x="515" y="600" text-anchor="middle">answer, recorded</text>
+    <g class="box"><rect x="640" y="440" width="360" height="150" rx="14"/></g>
+    <text class="t" x="820" y="500" text-anchor="middle">Your LLM</text>
+    <text class="s" x="820" y="540" text-anchor="middle">answers every query</text>
+    <text class="k" x="1180" y="500" text-anchor="middle">FIX &middot; RATE LIMIT</text>
+    <text class="k" x="1180" y="535" text-anchor="middle">ACCESS CONTROL</text>
+    <g class="box hot"><rect x="1360" y="440" width="400" height="150" rx="14"/></g>
+    <text class="t" x="1560" y="500" text-anchor="middle">Cloned model</text>
+    <text class="s" x="1560" y="540" text-anchor="middle">your IP, rebuilt outside</text>
+    <path class="conn hot dash" d="M200 600 V680 H1560 V600" marker-end="url(#r02ah)"/>
+    <text class="sh" x="880" y="720" text-anchor="middle">train a copy on the recorded answers</text>
+  </svg>
+</div>
+</body>
+</html>

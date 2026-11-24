@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening · Where each risk attacks</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">OPENING &middot; THE MAP</p>
+  <h1>Where each risk attacks</h1>
+  <p class="sub">One LLM app, ten weak spots. Each risk diagram starts from this picture.</p>
+
+  <svg class="dia" viewBox="0 0 1760 780" role="img" aria-label="An LLM app with the ten OWASP risks pinned where they attack">
+    <defs>
+      <marker id="rma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="rmah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="300" width="260" height="140" rx="14"/></g>
+    <text class="t" x="130" y="360" text-anchor="middle">User</text>
+    <text class="s" x="130" y="400" text-anchor="middle">or attacker</text>
+    <g class="box"><rect x="360" y="300" width="300" height="140" rx="14"/></g>
+    <text class="t" x="510" y="360" text-anchor="middle">App</text>
+    <text class="s" x="510" y="400" text-anchor="middle">prompt, limits</text>
+    <g class="box"><rect x="780" y="300" width="300" height="140" rx="14"/></g>
+    <text class="t" x="930" y="360" text-anchor="middle">LLM</text>
+    <text class="s" x="930" y="400" text-anchor="middle">system prompt</text>
+    <g class="box"><rect x="1260" y="40" width="500" height="140" rx="14"/></g>
+    <text class="t" x="1510" y="100" text-anchor="middle">Tools and APIs</text>
+    <text class="s" x="1510" y="140" text-anchor="middle">act on real systems</text>
+    <g class="box"><rect x="1260" y="300" width="500" height="140" rx="14"/></g>
+    <text class="t" x="1510" y="360" text-anchor="middle">RAG and vector store</text>
+    <text class="s" x="1510" y="400" text-anchor="middle">documents, chunks</text>
+    <g class="box"><rect x="1260" y="560" width="500" height="140" rx="14"/></g>
+    <text class="t" x="1510" y="620" text-anchor="middle">Browser &middot; DB &middot; shell</text>
+    <text class="s" x="1510" y="660" text-anchor="middle">use the output</text>
+    <g class="box"><rect x="700" y="600" width="460" height="140" rx="14"/></g>
+    <text class="t" x="930" y="660" text-anchor="middle">Model and data</text>
+    <text class="s" x="930" y="700" text-anchor="middle">downloaded, trained, tuned</text>
+    <path class="conn" d="M260 340 H350" marker-end="url(#rma)"/>
+    <path class="conn hot" d="M360 400 H270" marker-end="url(#rmah)"/>
+    <path class="conn" d="M660 340 H770" marker-end="url(#rma)"/>
+    <path class="conn hot" d="M780 400 H670" marker-end="url(#rmah)"/>
+    <path class="conn" d="M1080 330 C1170 330 1170 110 1250 110" marker-end="url(#rma)"/>
+    <path class="conn" d="M1260 370 H1090" marker-end="url(#rma)"/>
+    <path class="conn" d="M1080 410 C1170 410 1170 630 1250 630" marker-end="url(#rma)"/>
+    <path class="conn" d="M930 600 V450" marker-end="url(#rma)"/>
+    <g class="badge"><circle cx="130" cy="300" r="26"/><text x="130" y="300">09</text></g>
+    <g class="badge"><circle cx="305" cy="295" r="26"/><text x="305" y="295">01</text></g>
+    <g class="badge"><circle cx="305" cy="445" r="26"/><text x="305" y="445">02</text></g>
+    <g class="badge"><circle cx="510" cy="300" r="26"/><text x="510" y="300">10</text></g>
+    <g class="badge"><circle cx="930" cy="300" r="26"/><text x="930" y="300">07</text></g>
+    <g class="badge"><circle cx="1260" cy="40" r="26"/><text x="1260" y="40">06</text></g>
+    <g class="badge"><circle cx="1260" cy="300" r="26"/><text x="1260" y="300">08</text></g>
+    <g class="badge"><circle cx="1260" cy="560" r="26"/><text x="1260" y="560">05</text></g>
+    <g class="badge"><circle cx="700" cy="600" r="26"/><text x="700" y="600">03</text></g>
+    <g class="badge"><circle cx="1160" cy="600" r="26"/><text x="1160" y="600">04</text></g>
+    <text class="k" x="0" y="560">01</text>
+    <text class="si" x="48" y="560">Prompt injection</text>
+    <text class="k" x="0" y="606">02</text>
+    <text class="si" x="48" y="606">Info disclosure</text>
+    <text class="k" x="0" y="652">03</text>
+    <text class="si" x="48" y="652">Supply chain</text>
+    <text class="k" x="0" y="698">04</text>
+    <text class="si" x="48" y="698">Poisoning</text>
+    <text class="k" x="0" y="744">05</text>
+    <text class="si" x="48" y="744">Output handling</text>
+    <text class="k" x="330" y="560">06</text>
+    <text class="si" x="378" y="560">Excessive agency</text>
+    <text class="k" x="330" y="606">07</text>
+    <text class="si" x="378" y="606">Prompt leakage</text>
+    <text class="k" x="330" y="652">08</text>
+    <text class="si" x="378" y="652">Vectors and RAG</text>
+    <text class="k" x="330" y="698">09</text>
+    <text class="si" x="378" y="698">Misinformation</text>
+    <text class="k" x="330" y="744">10</text>
+    <text class="si" x="378" y="744">Consumption</text>
+  </svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM09 · Sounding sure is not evidence</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM09 &middot; MISINFORMATION</p>
+  <h1>Sounding sure is not evidence</h1>
+  <p class="sub">The danger zone is confident and wrong. Make every answer show its source.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 09 on the LLM app map">
+    <defs>
+      <marker id="m09a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m09ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box hot"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="t" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="tm" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m09a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m09a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m09a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m09a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m09a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m09a)"/>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="65" cy="160" r="24"/><text x="65" y="160">09</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 740" role="img" aria-label="Confidence versus correctness, and a citation check that refuses to guess">
+    <defs>
+      <marker id="r09a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r09ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box hot"><rect x="120" y="60" width="360" height="300" rx="14"/></g>
+    <text class="th" x="300" y="190" text-anchor="middle">Danger zone</text>
+    <text class="s" x="300" y="235" text-anchor="middle">plausible, acted on</text>
+    <text class="s" x="300" y="270" text-anchor="middle">e.g. Air Canada</text>
+    <g class="box"><rect x="500" y="60" width="360" height="300" rx="14"/></g>
+    <text class="t" x="680" y="190" text-anchor="middle">Fine</text>
+    <text class="s" x="680" y="235" text-anchor="middle">still check it</text>
+    <g class="box"><rect x="120" y="380" width="360" height="300" rx="14"/></g>
+    <text class="t" x="300" y="510" text-anchor="middle">Caught</text>
+    <text class="s" x="300" y="555" text-anchor="middle">people double-check</text>
+    <g class="box"><rect x="500" y="380" width="360" height="300" rx="14"/></g>
+    <text class="t" x="680" y="510" text-anchor="middle">Wasted</text>
+    <text class="s" x="680" y="555" text-anchor="middle">ignored when right</text>
+    <text class="km" x="0" y="216">SURE</text>
+    <text class="km" x="0" y="536">UNSURE</text>
+    <text class="km" x="300" y="725" text-anchor="middle">WRONG</text>
+    <text class="km" x="680" y="725" text-anchor="middle">CORRECT</text>
+    <text class="k" x="980" y="40">THE FIX: NO SOURCE, NO ANSWER</text>
+    <g class="box"><rect x="980" y="70" width="780" height="110" rx="14"/></g>
+    <text class="t" x="1010" y="120">Retrieve sources</text>
+    <text class="s" x="1010" y="158">approved documents only</text>
+    <g class="box"><rect x="980" y="230" width="780" height="110" rx="14"/></g>
+    <text class="t" x="1010" y="280">Answer with quotes</text>
+    <text class="s" x="1010" y="318">every claim cites a passage</text>
+    <g class="box gw"><rect x="980" y="390" width="780" height="110" rx="14"/></g>
+    <text class="t" x="1010" y="440">Check the quotes in code</text>
+    <text class="s" x="1010" y="478">does each quote exist in the source?</text>
+    <path class="conn" d="M1370 180 V222" marker-end="url(#r09a)"/>
+    <path class="conn" d="M1370 340 V382" marker-end="url(#r09a)"/>
+    <path class="conn" d="M1165 500 V562" marker-end="url(#r09a)"/>
+    <path class="conn hot" d="M1575 500 V562" marker-end="url(#r09ah)"/>
+    <text class="s" x="1185" y="540">yes</text>
+    <text class="sh" x="1595" y="540">no</text>
+    <g class="box"><rect x="980" y="570" width="370" height="110" rx="14"/></g>
+    <text class="t" x="1165" y="620" text-anchor="middle">Show answer</text>
+    <text class="s" x="1165" y="656" text-anchor="middle">with the citation</text>
+    <g class="box hot"><rect x="1390" y="570" width="370" height="110" rx="14"/></g>
+    <text class="t" x="1575" y="620" text-anchor="middle">&ldquo;Not found&rdquo;</text>
+    <text class="sh" x="1575" y="656" text-anchor="middle">instead of a guess</text>
+  </svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 5 · GitHub Copilot / VS Code</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">CASE 5 / 9 &middot; LLM01 &middot; LLM06</p>
+  <h1>GitHub Copilot in VS Code</h1>
+  <p class="sub">CVE-2025-53773 &middot; August 2025 &middot; indirect injection leading to code execution</p>
+
+  <div class="cols xwide">
+    <div class="transcript case">
+      <div class="line"><div class="who">WHAT HAPPENED</div><div class="said">Instructions hidden in source files, web pages or GitHub issues could make Copilot&rsquo;s agent <b>edit its own settings file to auto-approve its actions</b> (so-called &ldquo;YOLO mode&rdquo;). From there it could run commands on the developer&rsquo;s machine without asking. Researchers warned this could spread through infected repositories.</div></div>
+      <div class="line"><div class="who">ROOT CAUSE</div><div class="said">The agent could change its own permission settings, and content it processed was treated as instructions.</div></div>
+      <div class="line"><div class="who">FIX</div><div class="said">Microsoft fixed it in the August 2025 Patch Tuesday release.</div></div>
+    </div>
+    <div class="case-right">
+      <svg class="dia chain" viewBox="0 0 604 404" role="img" aria-label="Attack chain: entry, model, way out, impact">
+        <defs>
+          <marker id="c16a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c16ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+
+        <g class="box hot"><rect x="0" y="0" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="30">ENTRY &middot; INDIRECT</text>
+        <text class="t" x="24" y="64">Instructions in a repo file</text>
+        <path class="conn" d="M302 82 V104" marker-end="url(#c16a)"/>
+        <g class="box hot"><rect x="0" y="108" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="138">MODEL &middot; INSTRUCTIONS = DATA</text>
+        <text class="t" x="24" y="172">Agent obeys the file</text>
+        <path class="conn" d="M302 190 V212" marker-end="url(#c16a)"/>
+        <g class="box hot"><rect x="0" y="216" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="246">WAY OUT &middot; POWER TO ACT</text>
+        <text class="t" x="24" y="280">Edits own settings: auto-approve</text>
+        <path class="conn" d="M302 298 V320" marker-end="url(#c16a)"/>
+        <g class="box"><rect x="0" y="324" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="354">IMPACT</text>
+        <text class="t" x="24" y="388">Commands run on the dev machine</text>
+      </svg>
+      <div class="stat">
+        <div class="big">CVSS 7.8.</div>
+        <div class="also">An agent must never be able to grant itself more permissions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source"><span class="lbl">SOURCE</span><span><a href="https://www.wiz.io/vulnerability-database/cve/cve-2025-53773">wiz.io/vulnerability-database/cve/cve-2025-53773</a></span></div>
+</div>
+</body>
+</html>

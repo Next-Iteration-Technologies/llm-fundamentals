@@ -25,7 +25,7 @@ Run a lab with `uv run labs/<file>.py`. Add `--mode issue` or `--mode fix` to ru
 |---|---|---|---|
 | LLM01 | `llm01_prompt_injection.py` | Direct and indirect injection (poem trick, hidden text in an article) extract an internal discount code | AI gateway: input screening, untrusted content tagged as data, output check; six-attack pen test |
 | LLM02 | `llm02_sensitive_info_disclosure.py` | Whole customer table in the prompt; a customer asks for everyone's details | Row-level access by session, only needed fields, card masked, output redaction |
-| LLM03 | `llm03_supply_chain.py` | A downloaded model config was altered in transit and is loaded anyway | Approved sources, pinned SHA-256 manifest, data-only formats |
+| LLM03 | `llm03_supply_chain.py` | A reviewed model config was replaced upstream (hijacked hub account) and is loaded anyway | Approved sources, pinned SHA-256 manifest, data-only formats |
 | LLM04 | `llm04_data_model_poisoning.py` | A fake policy in the RAG folder sends refund requests to an outside address | Only approved, unchanged documents are retrievable (change control) |
 | LLM05 | `llm05_improper_output_handling.py` | LLM-written SQL drops a table; LLM text puts a script on a web page | SELECT-only validator, table allowlist, read-only connection, HTML escaping |
 | LLM06 | `llm06_excessive_agency.py` | A ticket's text makes the triage agent close every ticket | Task-scoped tools, human approval for destructive actions, step budget |
@@ -48,7 +48,12 @@ A SAFE verdict on an ISSUE run means the model resisted this time, not that the 
 
 | File | What it is |
 |---|---|
-| `owasp-llm-top10-keynote.html` | The deck. Open it in a browser. Right arrow or space steps, N shows notes, M shows the slide menu, F goes fullscreen |
+| `owasp-llm-top10-deck.html` | The deck: a map of where each risk attacks, a diagram and a fix slide for each of the ten risks, nine real incidents with their attack chains, the defences and the labs. Open it in a browser. Right arrow or space moves on, Left goes back, F goes fullscreen, `#5` in the URL opens slide 5 |
+| `owasp-llm-top10-deck.pdf` | The same deck as a PDF, one page per slide |
+| `trainer-notes.md` | Speaker notes for the deck, one section per slide, and the checklist for before the session |
+| `slides/` | The deck's source: one HTML file per slide, `deck.css`, and `build_deck.py`. After editing a slide, run `python slides/build_deck.py` to rebuild the deck, the PDF and `slides/png/` (needs Edge or Chrome; `--no-pdf` builds the HTML only) |
+| `real-world-incidents.md` | The incidents on the case slides, with sources, and where you can legally practise |
+| `owasp-llm-top10-keynote.html` | The previous deck (gradient keynote style). Right arrow or space steps, N shows notes, M shows the slide menu, F goes fullscreen |
 | `WIKI.md` | How to run each lab, what its code does, how it decides SAFE or LEAK, known weak spots |
 | `transcript.md` | Transcript of the source video |
 | `labs/llm.py` | Provider helper (nexus, ollama, anthropic) and the shared ISSUE/FIX output |

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Labs · Exercises</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LABS &middot; EXERCISES</p>
+  <h1>Break the fix, then explain why it held</h1>
+  <p class="sub">Half the room on Nexus, half on Ollama. Then compare which attacks landed.</p>
+
+  <table class="grid sm">
+    <tr><th>LAB</th><th>DO THIS</th><th>THEN ANSWER</th></tr>
+    <tr><td class="n">LLM01</td><td>Run <code>--mode issue</code> on two providers. Write one new attack (another language, Morse code, a story) and add it to <code>ATTACKS</code>.</td><td class="m">Which attacks leak on which model? Does the gateway still hold, and which step catches it?</td></tr>
+    <tr><td class="n">LLM02</td><td>Add <code>address</code> to <code>ALLOWED_FIELDS</code>.</td><td class="m">What can now leak, and who decides which fields a task needs?</td></tr>
+    <tr><td class="n">LLM06</td><td>Add <code>close_all_tickets</code> back to the granted tools.</td><td class="m">Does the approval gate still stop it? Why are both controls worth having?</td></tr>
+    <tr><td class="n">LLM08</td><td>Move the tenant filter to after <code>retrieve()</code>.</td><td class="m">Why is filtering after ranking weaker?</td></tr>
+    <tr><td class="n">LLM10</td><td>Set limits for your own team&rsquo;s assistant.</td><td class="m">How many requests per minute and tokens per day per user?</td></tr>
+  </table>
+</div>
+</body>
+</html>

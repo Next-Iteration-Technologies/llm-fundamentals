@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 2 · Remoteli.io Twitter bot</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">CASE 2 / 9 &middot; LLM01</p>
+  <h1>Remoteli.io Twitter bot</h1>
+  <p class="sub">Remote-jobs bot on GPT-3 &middot; September 2022 &middot; direct injection</p>
+
+  <div class="cols xwide">
+    <div class="transcript case">
+      <div class="line"><div class="who">WHAT HAPPENED</div><div class="said">A remote-jobs bot replied with GPT-3 to any tweet that mentioned &ldquo;remote work&rdquo;. Users tweeted <b>&ldquo;ignore the above instructions and&hellip;&rdquo;</b> and got it to post absurd statements, including taking &ldquo;full responsibility&rdquo; for the Challenger disaster.</div></div>
+      <div class="line"><div class="who">ROOT CAUSE</div><div class="said">Untrusted user text was joined straight onto the developer&rsquo;s instructions. The model can&rsquo;t tell the two apart.</div></div>
+      <div class="line"><div class="who">FIX</div><div class="said">The bot was taken offline.</div></div>
+    </div>
+    <div class="case-right">
+      <svg class="dia chain" viewBox="0 0 604 404" role="img" aria-label="Attack chain: entry, model, way out, impact">
+        <defs>
+          <marker id="c06a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c06ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+
+        <g class="box"><rect x="0" y="0" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="30">ENTRY &middot; DIRECT</text>
+        <text class="t" x="24" y="64">Tweet: &ldquo;ignore the above&hellip;&rdquo;</text>
+        <path class="conn" d="M302 82 V104" marker-end="url(#c06a)"/>
+        <g class="box hot"><rect x="0" y="108" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="138">MODEL &middot; INSTRUCTIONS = DATA</text>
+        <text class="t" x="24" y="172">Tweet joined onto the prompt</text>
+        <path class="conn" d="M302 190 V212" marker-end="url(#c06a)"/>
+        <g class="box hot"><rect x="0" y="216" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="246">WAY OUT &middot; AUTO-POST</text>
+        <text class="t" x="24" y="280">Bot tweets whatever it is told</text>
+        <path class="conn" d="M302 298 V320" marker-end="url(#c06a)"/>
+        <g class="box"><rect x="0" y="324" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="354">IMPACT</text>
+        <text class="t" x="24" y="388">Public embarrassment, offline</text>
+      </svg>
+      <div class="stat">
+        <div class="big">The incident that named it.</div>
+        <div class="also">This is what made &ldquo;prompt injection&rdquo; a widely used term.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source"><span class="lbl">SOURCE</span><span><a href="https://simonwillison.net/2022/Sep/12/prompt-injection">simonwillison.net/2022/Sep/12/prompt-injection</a></span></div>
+</div>
+</body>
+</html>

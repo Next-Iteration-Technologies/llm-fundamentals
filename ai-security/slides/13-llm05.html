@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM05 · Improper output handling</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM05 &middot; RANK 05 &middot; WAS 02</p>
+  <h1>Model output is untrusted input</h1>
+  <p class="sub">Improper output handling</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>Output flows downstream</h2>
+      <p class="ex">The model writes code, SQL or HTML, and the application runs or renders it as-is. If the model was steered or simply wrong, the next system pays.</p>
+      <ul class="rows">
+        <li>SQL injection</li>
+        <li>Cross-site scripting</li>
+        <li>Remote code execution</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Validate before use</h2>
+      <ul class="rows">
+        <li>Check output against what is allowed: one SELECT, known tables</li>
+        <li>Least privilege where it runs: read-only connections</li>
+        <li>Encode for the destination: escape HTML</li>
+        <li>Never pass model output straight to a shell</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>Generated SQL and HTML</span><code>uv run labs/llm05_improper_output_handling.py</code></div>
+</div>
+</body>
+</html>
