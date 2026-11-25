@@ -31,7 +31,7 @@ SLIDES = [
     "00-opener", "01-why", "02-case-chevy", "03-owasp-list", "03-owasp-moves", "03-risk-map",
     "04-llm01-direct-indirect", "05-llm01", "06-case-remoteli", "07-case-echoleak", "08-gandalf", "08-llm01-tools",
     "09-llm02-flow", "09-llm02", "09-llm02-tools", "10-llm03-flow", "10-llm03", "11-llm03-vet-once", "11-llm03-tools",
-    "12-llm04-flow", "12-llm04", "12-llm04-tools", "13-llm05-flow", "13-llm05", "14-case-chatgpt-images", "14-llm05-tools",
+    "12-llm04-flow", "12-llm04", "12-llm04-tools", "13-llm05-flow", "13-llm05", "14-case-chatgpt-images", "14-case-chatgpt-images-how", "14-llm05-tools",
     "15-llm06-flow", "15-llm06", "16-case-copilot-vscode", "16-llm06-tools",
     "17-llm07-flow", "17-llm07", "18-case-sydney", "18-llm07-tools",
     "19-llm08-flow", "19-llm08", "20-case-slack", "20-llm08-tools",
