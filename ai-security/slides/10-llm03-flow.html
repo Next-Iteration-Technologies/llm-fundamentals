@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM03 · The weakest link</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM03 &middot; SUPPLY CHAIN</p>
+  <h1>Every link is someone else&rsquo;s</h1>
+  <p class="sub">Data, model and app, on someone&rsquo;s infrastructure. Too big to inspect by hand.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 03 on the LLM app map">
+    <defs>
+      <marker id="m03a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m03ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="tm" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box hot"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="t" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m03a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m03a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m03a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m03a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m03a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m03a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="300" cy="300" r="24"/><text x="300" y="300">03</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 760" role="img" aria-label="The AI supply chain: data, model and application on shared infrastructure, with a fix per link">
+    <defs>
+      <marker id="r03a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r03ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="80" width="480" height="220" rx="14"/></g>
+    <text class="k" x="40" y="128">01 &middot; DATA</text>
+    <text class="t" x="240" y="196" text-anchor="middle">Datasets</text>
+    <text class="s" x="240" y="240" text-anchor="middle">scraped, bought, shared</text>
+    <path class="conn" d="M480 190 H630" marker-end="url(#r03a)"/>
+    <text class="s" x="555" y="172" text-anchor="middle">train</text>
+    <g class="box hot"><rect x="640" y="80" width="480" height="220" rx="14"/></g>
+    <text class="k" x="680" y="128">02 &middot; MODEL</text>
+    <text class="t" x="880" y="196" text-anchor="middle">Hugging Face</text>
+    <text class="s" x="880" y="240" text-anchor="middle">2M+ models, many &gt;1B params</text>
+    <text class="sh" x="880" y="274" text-anchor="middle">too big to inspect by hand</text>
+    <path class="conn" d="M1120 190 H1270" marker-end="url(#r03a)"/>
+    <text class="s" x="1195" y="172" text-anchor="middle">deploy</text>
+    <g class="box"><rect x="1280" y="80" width="480" height="220" rx="14"/></g>
+    <text class="k" x="1320" y="128">03 &middot; APPLICATION</text>
+    <text class="t" x="1520" y="196" text-anchor="middle">Your app</text>
+    <text class="s" x="1520" y="240" text-anchor="middle">libraries, plug-ins</text>
+    <line class="rule" x1="240" y1="300" x2="240" y2="360"/>
+    <line class="rule" x1="880" y1="300" x2="880" y2="360"/>
+    <line class="rule" x1="1520" y1="300" x2="1520" y2="360"/>
+    <g class="box"><rect x="0" y="360" width="1760" height="110" rx="14"/></g>
+    <text class="k" x="40" y="405">04 &middot; INFRASTRUCTURE</text>
+    <text class="s" x="40" y="445">servers, GPUs, cloud, containers: also part of the chain</text>
+    <text class="k" x="0" y="550">THE FIX, LINK BY LINK</text>
+    <g class="box"><rect x="0" y="580" width="410" height="160" rx="14"/></g>
+    <text class="th" x="205" y="648" text-anchor="middle">Vet</text>
+    <text class="s" x="205" y="692" text-anchor="middle">data, models, suppliers</text>
+    <g class="box"><rect x="450" y="580" width="410" height="160" rx="14"/></g>
+    <text class="th" x="655" y="648" text-anchor="middle">Provenance</text>
+    <text class="s" x="655" y="692" text-anchor="middle">chain of custody to prod</text>
+    <g class="box"><rect x="900" y="580" width="410" height="160" rx="14"/></g>
+    <text class="th" x="1105" y="648" text-anchor="middle">Pin and scan</text>
+    <text class="s" x="1105" y="692" text-anchor="middle">hashes, safetensors, scans</text>
+    <g class="box"><rect x="1350" y="580" width="410" height="160" rx="14"/></g>
+    <text class="th" x="1555" y="648" text-anchor="middle">Patch</text>
+    <text class="s" x="1555" y="692" text-anchor="middle">the infrastructure too</text>
+  </svg>
+</div>
+</body>
+</html>

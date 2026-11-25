@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM10 · The highway at 5 pm</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM10 &middot; UNBOUNDED CONSUMPTION</p>
+  <h1>The highway at 5 pm</h1>
+  <p class="sub">Too many or too heavy requests: real users wait, and the bill keeps rising.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 10 on the LLM app map">
+    <defs>
+      <marker id="m10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m10ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="tm" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box hot"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="t" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="tm" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m10a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m10a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m10a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m10a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m10a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m10a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="250" cy="160" r="24"/><text x="250" y="160">10</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 780" role="img" aria-label="A script floods fixed model capacity: real users are blocked and the cost keeps rising">
+    <defs>
+      <marker id="r10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r10ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box hot"><rect x="0" y="40" width="160" height="46" rx="14"/></g>
+    <text class="sh" x="80" y="71" text-anchor="middle">script</text>
+    <path class="conn hot" d="M160 63 C340 63 360 300 512 300"/>
+    <g class="box hot"><rect x="0" y="106" width="160" height="46" rx="14"/></g>
+    <text class="sh" x="80" y="137" text-anchor="middle">script</text>
+    <path class="conn hot" d="M160 129 C340 129 360 300 512 300"/>
+    <g class="box"><rect x="0" y="172" width="160" height="46" rx="14"/></g>
+    <text class="s" x="80" y="203" text-anchor="middle">user</text>
+    <path class="conn" d="M160 195 C340 195 360 300 512 300"/>
+    <g class="box hot"><rect x="0" y="238" width="160" height="46" rx="14"/></g>
+    <text class="sh" x="80" y="269" text-anchor="middle">script</text>
+    <path class="conn hot" d="M160 261 C340 261 360 300 512 300"/>
+    <g class="box hot"><rect x="0" y="304" width="160" height="46" rx="14"/></g>
+    <text class="sh" x="80" y="335" text-anchor="middle">script</text>
+    <path class="conn hot" d="M160 327 C340 327 360 300 512 300"/>
+    <g class="box"><rect x="0" y="370" width="160" height="46" rx="14"/></g>
+    <text class="s" x="80" y="401" text-anchor="middle">user</text>
+    <path class="conn" d="M160 393 C340 393 360 300 512 300"/>
+    <g class="box hot"><rect x="0" y="436" width="160" height="46" rx="14"/></g>
+    <text class="sh" x="80" y="467" text-anchor="middle">script</text>
+    <path class="conn hot" d="M160 459 C340 459 360 300 512 300"/>
+    <g class="box hot"><rect x="0" y="502" width="160" height="46" rx="14"/></g>
+    <text class="sh" x="80" y="533" text-anchor="middle">script</text>
+    <path class="conn hot" d="M160 525 C340 525 360 300 512 300"/>
+    <path class="conn" d="M480 300 H512" marker-end="url(#r10a)"/>
+    <g class="box hot"><rect x="520" y="200" width="360" height="200" rx="14"/></g>
+    <text class="t" x="700" y="282" text-anchor="middle">Model capacity</text>
+    <text class="s" x="700" y="322" text-anchor="middle">fixed GPUs, fixed quota</text>
+    <path class="conn hot dash" d="M880 300 H1000" marker-end="url(#r10ah)"/>
+    <text class="k" x="1175" y="180" text-anchor="middle">DENIAL OF SERVICE</text>
+    <g class="box"><rect x="1010" y="200" width="330" height="200" rx="14"/></g>
+    <text class="t" x="1175" y="282" text-anchor="middle">Real users</text>
+    <text class="sh" x="1175" y="322" text-anchor="middle">timeouts, 429s</text>
+    <g class="box hot"><rect x="1400" y="60" width="360" height="340" rx="14"/></g>
+    <text class="k" x="1580" y="110" text-anchor="middle">DENIAL OF WALLET</text>
+    <text class="th" x="1580" y="225" text-anchor="middle" style="font-size:60px">&euro; 48,210</text>
+    <text class="s" x="1580" y="275" text-anchor="middle">tonight, still rising</text>
+    <rect class="dim-fill" x="1440" y="320" width="280" height="26" rx="6"/>
+    <rect class="hot-fill" x="1440" y="320" width="250" height="26" rx="6"/>
+    <text class="k" x="0" y="640">THE FIX: BUDGET EVERY REQUEST</text>
+    <g class="box"><rect x="0" y="660" width="410" height="110" rx="14"/></g>
+    <text class="th" x="205" y="708" text-anchor="middle">Size cap</text>
+    <text class="s" x="205" y="748" text-anchor="middle">input length, max_tokens</text>
+    <g class="box"><rect x="450" y="660" width="410" height="110" rx="14"/></g>
+    <text class="th" x="655" y="708" text-anchor="middle">Rate limit</text>
+    <text class="s" x="655" y="748" text-anchor="middle">per user, per key</text>
+    <g class="box"><rect x="900" y="660" width="410" height="110" rx="14"/></g>
+    <text class="th" x="1105" y="708" text-anchor="middle">Budget</text>
+    <text class="s" x="1105" y="748" text-anchor="middle">tokens or &euro; a day, alerts</text>
+    <g class="box"><rect x="1350" y="660" width="410" height="110" rx="14"/></g>
+    <text class="th" x="1555" y="708" text-anchor="middle">Timeout</text>
+    <text class="s" x="1555" y="748" text-anchor="middle">and a queue for long jobs</text>
+  </svg>
+</div>
+</body>
+</html>

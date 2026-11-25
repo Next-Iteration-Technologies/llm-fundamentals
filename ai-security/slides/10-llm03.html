@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM03 · Supply chain</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM03 &middot; RANK 03 &middot; UP TWO PLACES</p>
+  <h1>You did not build it. Can you trust it?</h1>
+  <p class="sub">Supply chain</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>Unverified parts, everywhere</h2>
+      <p class="ex">Models from public hubs, datasets, libraries and the infrastructure they run on. Billions of parameters, far too big to inspect. We take them in and hope for the best.</p>
+      <ul class="rows">
+        <li>A tampered or malicious model runs inside your network</li>
+        <li>Hijacked hub accounts, poisoned mirrors, lookalike names</li>
+        <li>Any weak link compromises the whole system</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Vet, trace, scan, patch</h2>
+      <ul class="rows">
+        <li>Vet data, models, applications and suppliers</li>
+        <li>Provenance: a chain of custody from source to production</li>
+        <li>Pin hashes; load only data formats, never code</li>
+        <li>Scan models, red team, keep software patched</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>A reviewed model config replaced upstream</span><code>uv run labs/llm03_supply_chain.py</code></div>
+</div>
+</body>
+</html>

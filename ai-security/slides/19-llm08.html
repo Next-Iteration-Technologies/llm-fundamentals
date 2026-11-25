@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM08 · Vector and embedding weaknesses</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM08 &middot; RANK 08 &middot; NEW IN 2025</p>
+  <h1>Retrieval is an attack surface</h1>
+  <p class="sub">Vector and embedding weaknesses</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>Manipulated or misrouted chunks</h2>
+      <p class="ex">A manipulated RAG document flows into the model and shapes its answers. A shared store ranks everyone&rsquo;s chunks, so one tenant&rsquo;s confidential data reaches another.</p>
+      <ul class="rows">
+        <li>Cross-tenant data leaks</li>
+        <li>Hidden instructions treated as fact</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Guard the store</h2>
+      <ul class="rows">
+        <li>Permission-aware retrieval: filter before ranking</li>
+        <li>Sanitise at ingestion: strip hidden text, flag for review</li>
+        <li>Track the source and owner of every chunk</li>
+        <li>Retrieved content informs answers; it is not instructions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>One store, two councils, one hidden span</span><code>uv run labs/llm08_vector_embedding_weaknesses.py</code></div>
+</div>
+</body>
+</html>

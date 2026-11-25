@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM02 · Sensitive information disclosure</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM02 &middot; RANK 02 &middot; UP FOUR PLACES</p>
+  <h1>What goes in can come back out</h1>
+  <p class="sub">Sensitive information disclosure</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>Leaks and extraction</h2>
+      <p class="ex">Customer PII, patient data or financials used to train or ground the model come back to a prompt that asks the right way. An attacker&rsquo;s agent queries again and again and harvests the model itself.</p>
+      <ul class="rows">
+        <li>Privacy breach, regulatory exposure</li>
+        <li>Intellectual property walks out, one answer at a time</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Less in, checked out</h2>
+      <ul class="rows">
+        <li>Sanitise: filter what enters training and context</li>
+        <li>Gateway on the way out: block card numbers, redact PII</li>
+        <li>Access control on the model, the data and the users</li>
+        <li>Posture management: patch, encrypt, strong authentication</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>A customer asks for everyone&rsquo;s details</span><code>uv run labs/llm02_sensitive_info_disclosure.py</code></div>
+</div>
+</body>
+</html>

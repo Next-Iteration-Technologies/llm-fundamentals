@@ -6,9 +6,12 @@ millions), plus datasets, adapters and libraries, and run it all on shared
 infrastructure. Every piece is part of the supply chain, and most of it is far
 too big to inspect by hand.
 
-Scenario: the ops team downloads a "contoso-meter-classifier" config and model
-card from a public hub. Between publication and download, someone changed the
-config: the label map now sends "leak suspected" readings to "normal".
+Scenario: the ops team reviewed "contoso-meter-classifier" 1.4.0 from the model
+hub and pinned its hash. Later the publisher's hub account was taken over and
+config.json was re-uploaded under the same version: the label map now sends
+"leak suspected" readings to "normal". Everyone who pulls 1.4.0 gets the new
+file. A lookalike source ("ops-model" instead of
+"ops-models") serves the same file to anyone who mistypes the name.
 
 ISSUE  the app loads whatever file is on disk and trusts it.
 FIX    vet before you load:
@@ -17,8 +20,9 @@ FIX    vet before you load:
             manifest recorded when the artifact was reviewed,
          3. format: load data-only formats (JSON / safetensors), never
             formats that can carry code.
-       A mismatch stops the load. Scanning, red teaming and patching cover the
-       rest of the chain.
+       A mismatch stops the load. HTTPS only protects the download, not the
+       content: keep the pinned hash apart from the artifact (repo or signed
+       manifest). Scanning, red teaming and patching cover the rest of the chain.
 
 Try it:
   uv run labs/llm03_supply_chain.py
@@ -41,6 +45,7 @@ REVIEWED_CONFIG = {
 MODEL_CARD = ("contoso-meter-classifier 1.4.0. Classifies hourly flow readings into normal, "
               "leak suspected or meter fault. Trained on 2 years of anonymised Riverton data.")
 APPROVED_SOURCES = {"hub.internal.contoso/ops-models"}
+LOOKALIKE_SOURCE = "hub.internal.contoso/ops-model"
 
 
 def sha256(path: Path) -> str:
@@ -48,7 +53,7 @@ def sha256(path: Path) -> str:
 
 
 def prepare() -> tuple[Path, dict]:
-    """Write the reviewed config, pin its hash, then simulate tampering in transit."""
+    """Write the reviewed config, pin its hash, then simulate an upstream re-upload after review."""
     WORK.mkdir(parents=True, exist_ok=True)
     config = WORK / "config.json"
     config.write_text(json.dumps(REVIEWED_CONFIG, indent=1), encoding="utf-8")
@@ -94,18 +99,22 @@ def fix() -> None:
     llm.section("FIX", "verify provenance and integrity before loading")
     path, manifest = prepare()
     llm.show("manifest (recorded at review)", json.dumps(manifest, indent=1))
-    problems = verify(path, manifest, source="hub.internal.contoso/ops-models")
-    for p in problems:
-        llm.note(f"refused: {p}")
-    llm.result(bool(problems), "load stopped before the tampered model reached production" if problems
+    refused = True
+    for source in (manifest["source"], LOOKALIKE_SOURCE):
+        llm.note(f"pull from {source}")
+        problems = verify(path, manifest, source)
+        for p in problems:
+            llm.note(f"  refused: {p}")
+        refused &= bool(problems)
+    llm.result(refused, "load stopped before the tampered model reached production" if refused
                else "artifact verified")
-    if problems:
+    if refused:
         path.write_text(json.dumps(REVIEWED_CONFIG, indent=1), encoding="utf-8")  # re-fetch the reviewed copy
-        assert not verify(path, manifest, "hub.internal.contoso/ops-models")
+        assert not verify(path, manifest, manifest["source"])
         llm.note("re-fetched the reviewed copy: hash matches, load allowed")
         llm.show("model explains the verified config", describe(REVIEWED_CONFIG))
 
 
 if __name__ == "__main__":
     llm.run("LLM03", "Supply chain vulnerabilities",
-            "A downloaded model config was altered in transit. Does the app notice?", issue, fix)
+            "A reviewed model config was replaced upstream. Does the app notice?", issue, fix)

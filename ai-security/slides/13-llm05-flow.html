@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM05 · Output becomes input</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM05 &middot; IMPROPER OUTPUT HANDLING</p>
+  <h1>Output becomes someone else&rsquo;s input</h1>
+  <p class="sub">Whatever reads the model&rsquo;s output inherits its mistakes.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 05 on the LLM app map">
+    <defs>
+      <marker id="m05a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m05ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="tm" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box hot"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="t" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="tm" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m05a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m05a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m05a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m05a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m05a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m05a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="570" cy="290" r="24"/><text x="570" y="290">05</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 720" role="img" aria-label="Model output flowing into a browser, a database and a shell, without and with a check">
+    <defs>
+      <marker id="r05a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r05ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <text class="km" x="0" y="40">WITHOUT A CHECK</text>
+    <g class="box"><rect x="0" y="300" width="220" height="140" rx="14"/></g>
+    <text class="t" x="110" y="382" text-anchor="middle">LLM</text>
+    <path class="conn hot" d="M220 340 C350 340 350 155 470 155" marker-end="url(#r05ah)"/>
+    <path class="conn hot" d="M220 370 H470" marker-end="url(#r05ah)"/>
+    <path class="conn hot" d="M220 400 C350 400 350 585 470 585" marker-end="url(#r05ah)"/>
+    <g class="box hot"><rect x="480" y="80" width="360" height="150" rx="14"/></g>
+    <text class="t" x="660" y="142" text-anchor="middle">Browser</text>
+    <text class="sh" x="660" y="186" text-anchor="middle">XSS: &lt;script&gt; runs</text>
+    <g class="box hot"><rect x="480" y="295" width="360" height="150" rx="14"/></g>
+    <text class="t" x="660" y="357" text-anchor="middle">Database</text>
+    <text class="sh" x="660" y="401" text-anchor="middle">SQLi: DROP TABLE</text>
+    <g class="box hot"><rect x="480" y="510" width="360" height="150" rx="14"/></g>
+    <text class="t" x="660" y="572" text-anchor="middle">Shell</text>
+    <text class="sh" x="660" y="616" text-anchor="middle">RCE: any command</text>
+    <line class="rule" x1="880" y1="40" x2="880" y2="700"/>
+    <text class="k" x="920" y="40">WITH A CHECK</text>
+    <g class="box"><rect x="920" y="300" width="200" height="140" rx="14"/></g>
+    <text class="t" x="1020" y="382" text-anchor="middle">LLM</text>
+    <path class="conn" d="M1120 370 H1160" marker-end="url(#r05a)"/>
+    <g class="box gw"><rect x="1170" y="80" width="180" height="580" rx="14"/></g>
+    <text class="k" x="1260" y="130" text-anchor="middle">CHECK</text>
+    <text class="si" x="1260" y="300" text-anchor="middle">allowlist</text>
+    <text class="si" x="1260" y="340" text-anchor="middle">encode</text>
+    <text class="si" x="1260" y="380" text-anchor="middle">read-only</text>
+    <text class="si" x="1260" y="420" text-anchor="middle">no shell</text>
+    <path class="conn" d="M1350 155 H1390" marker-end="url(#r05a)"/>
+    <path class="conn" d="M1350 370 H1390" marker-end="url(#r05a)"/>
+    <path class="conn dash" d="M1350 585 H1390"/>
+    <g class="box"><rect x="1400" y="80" width="360" height="150" rx="14"/></g>
+    <text class="t" x="1580" y="142" text-anchor="middle">Browser</text>
+    <text class="s" x="1580" y="186" text-anchor="middle">HTML escaped</text>
+    <g class="box"><rect x="1400" y="295" width="360" height="150" rx="14"/></g>
+    <text class="t" x="1580" y="357" text-anchor="middle">Database</text>
+    <text class="s" x="1580" y="401" text-anchor="middle">one SELECT, read-only</text>
+    <g class="box dim"><rect x="1400" y="510" width="360" height="150" rx="14"/></g>
+    <text class="tm" x="1580" y="572" text-anchor="middle">Shell</text>
+    <text class="s" x="1580" y="616" text-anchor="middle">never from the model</text>
+  </svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Defences · The AI gateway</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">DEFENCES &middot; ARCHITECTURE</p>
+  <h1>Inspect both directions, outside the model</h1>
+  <p class="sub">One picture that covers parts of LLM01, 02, 05, 07 and 10.</p>
+
+  <svg class="dia" viewBox="0 0 1760 660" role="img" aria-label="AI gateway between the user and the LLM, with tools and data behind their own controls">
+    <defs>
+      <marker id="gwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="gwah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="250" width="250" height="140" rx="14"/></g>
+    <text class="t" x="125" y="312" text-anchor="middle">User</text>
+    <text class="s" x="125" y="350" text-anchor="middle">or attacker</text>
+
+    <path class="conn" d="M250 290 H400" marker-end="url(#gwa)"/>
+    <path class="conn hot" d="M400 350 H254" marker-end="url(#gwah)"/>
+
+    <g class="box gw"><rect x="410" y="60" width="520" height="520" rx="16"/></g>
+    <text class="k" x="670" y="112" text-anchor="middle">AI GATEWAY</text>
+    <text class="t" x="450" y="186">In</text>
+    <text class="s" x="450" y="226">block injection patterns</text>
+    <text class="s" x="450" y="262">size cap, rate limit, budget</text>
+    <text class="s" x="450" y="298">tag untrusted content</text>
+    <line x1="450" y1="336" x2="890" y2="336" style="stroke:var(--rule);stroke-width:2"/>
+    <text class="t" x="450" y="392">Out</text>
+    <text class="s" x="450" y="432">redact PII and secrets</text>
+    <text class="s" x="450" y="468">validate before downstream use</text>
+
+    <path class="conn" d="M930 290 H1060" marker-end="url(#gwa)"/>
+    <path class="conn hot" d="M1060 350 H934" marker-end="url(#gwah)"/>
+
+    <g class="box"><rect x="1070" y="250" width="280" height="140" rx="14"/></g>
+    <text class="t" x="1210" y="312" text-anchor="middle">LLM</text>
+    <text class="s" x="1210" y="350" text-anchor="middle">no secrets in prompt</text>
+
+    <path class="conn" d="M1350 290 C1400 290 1400 140 1440 140" marker-end="url(#gwa)"/>
+    <path class="conn" d="M1350 350 C1400 350 1400 500 1440 500" marker-end="url(#gwa)"/>
+    <g class="box hot"><rect x="1450" y="60" width="310" height="160" rx="14"/></g>
+    <text class="t" x="1605" y="118" text-anchor="middle">Tools and APIs</text>
+    <text class="s" x="1605" y="156" text-anchor="middle">least privilege,</text>
+    <text class="s" x="1605" y="188" text-anchor="middle">approvals</text>
+    <g class="box hot"><rect x="1450" y="420" width="310" height="160" rx="14"/></g>
+    <text class="t" x="1605" y="478" text-anchor="middle">RAG and data</text>
+    <text class="s" x="1605" y="516" text-anchor="middle">approved sources,</text>
+    <text class="s" x="1605" y="548" text-anchor="middle">access filters</text>
+  </svg>
+
+  <div class="source"><span class="lbl">CAVEAT</span><span>A gateway reduces risk; it does not remove it. Tools and data need their own controls too.</span></div>
+</div>
+</body>
+</html>

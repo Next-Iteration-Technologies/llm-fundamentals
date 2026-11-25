@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Defences · Coverage</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">DEFENCES &middot; COVERAGE</p>
+  <h1>Every risk gets at least two controls</h1>
+  <p class="sub">The six controls against the ten risks: defence in depth, not one silver bullet.</p>
+
+  <svg class="dia" viewBox="0 0 1760 730" role="img" aria-label="Matrix of six controls against the ten OWASP LLM risks">
+    <defs>
+      <marker id="cma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="cmah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <text class="k" x="658" y="40" text-anchor="middle">01</text>
+    <text class="s" x="658" y="76" text-anchor="middle" style="font-size:19px">Injection</text>
+    <text class="k" x="774" y="40" text-anchor="middle">02</text>
+    <text class="s" x="774" y="76" text-anchor="middle" style="font-size:19px">Disclosure</text>
+    <text class="k" x="890" y="40" text-anchor="middle">03</text>
+    <text class="s" x="890" y="76" text-anchor="middle" style="font-size:19px">Supply</text>
+    <text class="k" x="1006" y="40" text-anchor="middle">04</text>
+    <text class="s" x="1006" y="76" text-anchor="middle" style="font-size:19px">Poisoning</text>
+    <text class="k" x="1122" y="40" text-anchor="middle">05</text>
+    <text class="s" x="1122" y="76" text-anchor="middle" style="font-size:19px">Output</text>
+    <text class="k" x="1238" y="40" text-anchor="middle">06</text>
+    <text class="s" x="1238" y="76" text-anchor="middle" style="font-size:19px">Agency</text>
+    <text class="k" x="1354" y="40" text-anchor="middle">07</text>
+    <text class="s" x="1354" y="76" text-anchor="middle" style="font-size:19px">Prompt leak</text>
+    <text class="k" x="1470" y="40" text-anchor="middle">08</text>
+    <text class="s" x="1470" y="76" text-anchor="middle" style="font-size:19px">Vectors</text>
+    <text class="k" x="1586" y="40" text-anchor="middle">09</text>
+    <text class="s" x="1586" y="76" text-anchor="middle" style="font-size:19px">Misinfo</text>
+    <text class="k" x="1702" y="40" text-anchor="middle">10</text>
+    <text class="s" x="1702" y="76" text-anchor="middle" style="font-size:19px">Consumption</text>
+    <line class="rule" x1="0" y1="110" x2="1760" y2="110"/>
+    <text class="t" x="0" y="166">AI gateway</text>
+    <circle class="hot-fill" cx="658" cy="155" r="20"/>
+    <circle class="hot-fill" cx="774" cy="155" r="20"/>
+    <circle class="dim-fill" cx="890" cy="155" r="6"/>
+    <circle class="dim-fill" cx="1006" cy="155" r="6"/>
+    <circle class="hot-fill" cx="1122" cy="155" r="20"/>
+    <circle class="dim-fill" cx="1238" cy="155" r="6"/>
+    <circle class="hot-fill" cx="1354" cy="155" r="20"/>
+    <circle class="dim-fill" cx="1470" cy="155" r="6"/>
+    <circle class="dim-fill" cx="1586" cy="155" r="6"/>
+    <circle class="hot-fill" cx="1702" cy="155" r="20"/>
+    <line class="rule" x1="0" y1="200" x2="1760" y2="200"/>
+    <text class="t" x="0" y="256">Know your sources</text>
+    <circle class="dim-fill" cx="658" cy="245" r="6"/>
+    <circle class="dim-fill" cx="774" cy="245" r="6"/>
+    <circle class="hot-fill" cx="890" cy="245" r="20"/>
+    <circle class="hot-fill" cx="1006" cy="245" r="20"/>
+    <circle class="dim-fill" cx="1122" cy="245" r="6"/>
+    <circle class="dim-fill" cx="1238" cy="245" r="6"/>
+    <circle class="dim-fill" cx="1354" cy="245" r="6"/>
+    <circle class="hot-fill" cx="1470" cy="245" r="20"/>
+    <circle class="dim-fill" cx="1586" cy="245" r="6"/>
+    <circle class="dim-fill" cx="1702" cy="245" r="6"/>
+    <line class="rule" x1="0" y1="290" x2="1760" y2="290"/>
+    <text class="t" x="0" y="346">Access, least privilege</text>
+    <circle class="dim-fill" cx="658" cy="335" r="6"/>
+    <circle class="hot-fill" cx="774" cy="335" r="20"/>
+    <circle class="dim-fill" cx="890" cy="335" r="6"/>
+    <circle class="hot-fill" cx="1006" cy="335" r="20"/>
+    <circle class="dim-fill" cx="1122" cy="335" r="6"/>
+    <circle class="hot-fill" cx="1238" cy="335" r="20"/>
+    <circle class="dim-fill" cx="1354" cy="335" r="6"/>
+    <circle class="hot-fill" cx="1470" cy="335" r="20"/>
+    <circle class="dim-fill" cx="1586" cy="335" r="6"/>
+    <circle class="dim-fill" cx="1702" cy="335" r="6"/>
+    <line class="rule" x1="0" y1="380" x2="1760" y2="380"/>
+    <text class="t" x="0" y="436">Test like an attacker</text>
+    <circle class="hot-fill" cx="658" cy="425" r="20"/>
+    <circle class="hot-fill" cx="774" cy="425" r="20"/>
+    <circle class="hot-fill" cx="890" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1006" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1122" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1238" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1354" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1470" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1586" cy="425" r="20"/>
+    <circle class="hot-fill" cx="1702" cy="425" r="20"/>
+    <line class="rule" x1="0" y1="470" x2="1760" y2="470"/>
+    <text class="t" x="0" y="526">Security posture</text>
+    <circle class="dim-fill" cx="658" cy="515" r="6"/>
+    <circle class="hot-fill" cx="774" cy="515" r="20"/>
+    <circle class="hot-fill" cx="890" cy="515" r="20"/>
+    <circle class="dim-fill" cx="1006" cy="515" r="6"/>
+    <circle class="dim-fill" cx="1122" cy="515" r="6"/>
+    <circle class="dim-fill" cx="1238" cy="515" r="6"/>
+    <circle class="dim-fill" cx="1354" cy="515" r="6"/>
+    <circle class="dim-fill" cx="1470" cy="515" r="6"/>
+    <circle class="dim-fill" cx="1586" cy="515" r="6"/>
+    <circle class="dim-fill" cx="1702" cy="515" r="6"/>
+    <line class="rule" x1="0" y1="560" x2="1760" y2="560"/>
+    <text class="t" x="0" y="616">Humans who check</text>
+    <circle class="dim-fill" cx="658" cy="605" r="6"/>
+    <circle class="dim-fill" cx="774" cy="605" r="6"/>
+    <circle class="dim-fill" cx="890" cy="605" r="6"/>
+    <circle class="dim-fill" cx="1006" cy="605" r="6"/>
+    <circle class="dim-fill" cx="1122" cy="605" r="6"/>
+    <circle class="dim-fill" cx="1238" cy="605" r="6"/>
+    <circle class="dim-fill" cx="1354" cy="605" r="6"/>
+    <circle class="dim-fill" cx="1470" cy="605" r="6"/>
+    <circle class="hot-fill" cx="1586" cy="605" r="20"/>
+    <circle class="dim-fill" cx="1702" cy="605" r="6"/>
+    <line class="rule" x1="0" y1="650" x2="1760" y2="650"/>
+    <text class="km" x="0" y="704">CONTROLS PER RISK</text>
+    <text class="th" x="658" y="708" text-anchor="middle">2</text>
+    <text class="th" x="774" y="708" text-anchor="middle">4</text>
+    <text class="th" x="890" y="708" text-anchor="middle">3</text>
+    <text class="th" x="1006" y="708" text-anchor="middle">3</text>
+    <text class="th" x="1122" y="708" text-anchor="middle">2</text>
+    <text class="th" x="1238" y="708" text-anchor="middle">2</text>
+    <text class="th" x="1354" y="708" text-anchor="middle">2</text>
+    <text class="th" x="1470" y="708" text-anchor="middle">3</text>
+    <text class="th" x="1586" y="708" text-anchor="middle">2</text>
+    <text class="th" x="1702" y="708" text-anchor="middle">2</text>
+  </svg>
+</div>
+</body>
+</html>

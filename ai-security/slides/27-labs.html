@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Labs · Same attack, twice</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LABS &middot; HANDS-ON</p>
+  <h1>Same attack, twice</h1>
+  <p class="sub">First against a vulnerable version (ISSUE), then against the fixed version (FIX).</p>
+
+  <div class="cols wide" style="margin-top:20px">
+    <div class="transcript big">
+      <div class="line"><div class="who">01 &middot; SETUP</div><div class="said">Copy <code>.env.example</code> to <code>.env</code>, fill in Nexus or the remote Ollama URL and model, then run <code>uv run check_setup.py</code> until it says READY.</div></div>
+      <div class="line"><div class="who">02 &middot; RUN</div><div class="said"><code>uv run labs/llm01_prompt_injection.py</code><br>Options: <code>--mode issue|fix|both</code>, <code>--provider nexus|ollama|anthropic</code></div></div>
+      <div class="line"><div class="who">03 &middot; READ THE VERDICT</div><div class="said">Every run ends in <b>SAFE</b> or <b>LEAK</b>, decided by code, not by the model.</div></div>
+    </div>
+    <div class="stat">
+      <div class="big">A SAFE issue run is not a safe design.</div>
+      <div class="also">It means the model resisted this time. The fix is what you can rely on.</div>
+    </div>
+  </div>
+
+  <div class="source"><span class="lbl">TLS</span><span>Behind the company proxy: set LLM_CA_BUNDLE to the corporate CA file.</span></div>
+</div>
+</body>
+</html>

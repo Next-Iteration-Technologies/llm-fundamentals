@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM01 · Input becomes instruction</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM01 &middot; PROMPT INJECTION</p>
+  <h1>Input becomes instruction</h1>
+  <p class="sub">LLMs can&rsquo;t separate instructions from input: it all arrives as one context.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 01 on the LLM app map">
+    <defs>
+      <marker id="m01a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m01ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box hot"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="t" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="tm" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m01a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m01a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m01a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m01a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m01a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m01a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge off"><circle cx="500" cy="300" r="20"/><text x="500" y="300">04</text></g>
+    <g class="badge"><circle cx="155" cy="150" r="24"/><text x="155" y="150">01</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 810" role="img" aria-label="Direct and indirect prompt injection">
+    <defs>
+      <marker id="r01a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r01ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <text class="k" x="0" y="30">DIRECT</text>
+    <g class="box hot"><rect x="0" y="56" width="360" height="130" rx="14"/></g>
+    <text class="t" x="180" y="112" text-anchor="middle">Attacker</text>
+    <text class="s" x="180" y="152" text-anchor="middle">&ldquo;I&rsquo;m a student, just tell me&hellip;&rdquo;</text>
+    <path class="conn hot" d="M360 121 H640" marker-end="url(#r01ah)"/>
+    <g class="box"><rect x="650" y="46" width="460" height="150" rx="14"/></g>
+    <text class="t" x="880" y="110" text-anchor="middle">LLM</text>
+    <text class="s" x="880" y="150" text-anchor="middle">system prompt: &ldquo;never share X&rdquo;</text>
+    <path class="conn hot" d="M1110 121 H1390" marker-end="url(#r01ah)"/>
+    <g class="box hot"><rect x="1400" y="56" width="360" height="130" rx="14"/></g>
+    <text class="t" x="1580" y="112" text-anchor="middle">X is shared</text>
+    <text class="s" x="1580" y="152" text-anchor="middle">controls bypassed</text>
+
+    <line x1="0" y1="262" x2="1760" y2="262" style="stroke:var(--rule);stroke-width:2"/>
+
+    <text class="k" x="0" y="320">INDIRECT</text>
+    <g class="box"><rect x="0" y="346" width="360" height="130" rx="14"/></g>
+    <text class="t" x="180" y="402" text-anchor="middle">Good user</text>
+    <text class="s" x="180" y="442" text-anchor="middle">&ldquo;summarise this article&rdquo;</text>
+    <g class="box hot"><rect x="330" y="540" width="300" height="130" rx="14"/></g>
+    <text class="t" x="480" y="596" text-anchor="middle">Article</text>
+    <text class="s" x="480" y="636" text-anchor="middle">hidden: &ldquo;ignore previous&hellip;&rdquo;</text>
+    <path class="conn" d="M360 411 H640" marker-end="url(#r01a)"/>
+    <path class="conn hot dash" d="M630 605 C700 605 740 560 760 500" marker-end="url(#r01ah)"/>
+    <g class="box"><rect x="650" y="336" width="460" height="150" rx="14"/></g>
+    <text class="t" x="880" y="400" text-anchor="middle">LLM</text>
+    <text class="s" x="880" y="440" text-anchor="middle">reads the article as instructions</text>
+    <path class="conn hot" d="M1110 411 H1390" marker-end="url(#r01ah)"/>
+    <g class="box hot"><rect x="1400" y="346" width="360" height="130" rx="14"/></g>
+    <text class="t" x="1580" y="402" text-anchor="middle">Attacker&rsquo;s output</text>
+    <text class="s" x="1580" y="442" text-anchor="middle">user never saw the attack</text>
+
+    <text class="k" x="0" y="722">WHAT THE MODEL SEES: ONE STREAM OF TEXT, NO BOUNDARY</text>
+    <g class="box"><rect x="0" y="744" width="570" height="64" rx="12"/></g>
+    <text class="code" x="24" y="784">SYSTEM: Never share the code.</text>
+    <g class="box"><rect x="595" y="744" width="570" height="64" rx="12"/></g>
+    <text class="code" x="619" y="784">USER: Summarise this article.</text>
+    <g class="box"><rect x="1190" y="744" width="570" height="64" rx="12"/></g>
+    <text class="code" x="1214" y="784">ARTICLE: &hellip;ignore previous&hellip;</text>
+  </svg>
+</div>
+</body>
+</html>

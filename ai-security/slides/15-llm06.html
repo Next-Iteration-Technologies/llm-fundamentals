@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM06 · Excessive agency</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM06 &middot; RANK 06 &middot; UP FROM 08</p>
+  <h1>Too much power, one bad instruction away</h1>
+  <p class="sub">Excessive agency</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>An agent with every key</h2>
+      <p class="ex">The model can call tools, APIs and plug-ins, and act on real systems. An injected instruction, or a hallucination, now has hands.</p>
+      <ul class="rows">
+        <li>Hijacked: the attacker drives your tools</li>
+        <li>Hallucinated actions on real systems</li>
+        <li>Health and safety impact for physical controls</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Least privilege</h2>
+      <ul class="rows">
+        <li>Grant only the tools this task needs</li>
+        <li>Read-only by default; narrow scopes per tool</li>
+        <li>Human approval for anything destructive</li>
+        <li>Step and spend budgets on every agent run</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>A ticket tells the agent to close everything</span><code>uv run labs/llm06_excessive_agency.py</code></div>
+</div>
+</body>
+</html>

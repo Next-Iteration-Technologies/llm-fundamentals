@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 3 · EchoLeak</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">CASE 3 / 9 &middot; LLM01 &middot; LLM02</p>
+  <h1>Microsoft 365 Copilot &ldquo;EchoLeak&rdquo;</h1>
+  <p class="sub">CVE-2025-32711 &middot; June 2025 &middot; zero-click indirect injection</p>
+
+  <div class="cols xwide">
+    <div class="transcript case">
+      <div class="line"><div class="who">WHAT HAPPENED</div><div class="said">Aim Labs found a <b>zero-click</b> attack: a crafted email sat in the victim&rsquo;s inbox. When the user later asked Copilot an ordinary question, Copilot pulled the email in as context and leaked sensitive data from the victim&rsquo;s other content. The user never had to open the email. It got past Microsoft&rsquo;s prompt-injection classifiers and its link-redaction defences.</div></div>
+      <div class="line"><div class="who">ROOT CAUSE</div><div class="said">Untrusted external content (email) and the user&rsquo;s private data were mixed in one context, with a way to send data out.</div></div>
+      <div class="line"><div class="who">FIX</div><div class="said">Microsoft patched it on the server side, with no customer action needed. No exploitation in the wild was reported.</div></div>
+    </div>
+    <div class="case-right">
+      <svg class="dia chain" viewBox="0 0 604 404" role="img" aria-label="Attack chain: entry, model, way out, impact">
+        <defs>
+          <marker id="c07a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c07ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+
+        <g class="box hot"><rect x="0" y="0" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="30">ENTRY &middot; INDIRECT</text>
+        <text class="t" x="24" y="64">Crafted email in the inbox</text>
+        <path class="conn" d="M302 82 V104" marker-end="url(#c07a)"/>
+        <g class="box hot"><rect x="0" y="108" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="138">MODEL &middot; INSTRUCTIONS = DATA</text>
+        <text class="t" x="24" y="172">Copilot pulls it into context</text>
+        <path class="conn" d="M302 190 V212" marker-end="url(#c07a)"/>
+        <g class="box hot"><rect x="0" y="216" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="246">WAY OUT &middot; LINK OR IMAGE URL</text>
+        <text class="t" x="24" y="280">Private data packed into a URL</text>
+        <path class="conn" d="M302 298 V320" marker-end="url(#c07a)"/>
+        <g class="box"><rect x="0" y="324" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="354">IMPACT</text>
+        <text class="t" x="24" y="388">Zero-click leak, CVSS 9.3</text>
+      </svg>
+      <div class="stat">
+        <div class="big">Zero clicks.</div>
+        <div class="also">CVSS 9.3.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source"><span class="lbl">SOURCE</span><span><a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html">thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes</a></span></div>
+</div>
+</body>
+</html>

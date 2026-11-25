@@ -148,7 +148,7 @@ It then sends a clean article through the gateway, to show real requests still g
 
 **Risk.** Downloaded models, configs, datasets and libraries can be altered, and most are too big to inspect by hand.
 
-**Scenario.** A meter classifier config. `prepare()` writes the reviewed config to `runs/llm03/config.json`, records its SHA-256 in a manifest, then changes the file so label `1` ("leak suspected") now reads "normal".
+**Scenario.** A meter classifier config. `prepare()` writes the reviewed config to `runs/llm03/config.json`, records its SHA-256 in a manifest, then changes the file so label `1` ("leak suspected") now reads "normal". The change stands for an upstream attack, not one aimed at you: a hijacked publisher account re-uploading the same version, a poisoned internal mirror, or a lookalike name (`LOOKALIKE_SOURCE`, "ops-model" instead of "ops-models").
 
 **ISSUE.** The app loads the file and trusts it. The model then explains the config to an operator, so you can see a confident explanation of a broken model.
 
@@ -157,9 +157,9 @@ It then sends a clean article through the gateway, to show real requests still g
 2. the format is not data-only (`json` or `safetensors`),
 3. the file's SHA-256 does not match the manifest.
 
-Any reason stops the load. The lab then restores the reviewed copy, verifies it and loads it.
+Any reason stops the load. The lab pulls from the approved source (hash mismatch) and from the lookalike source (unapproved source and hash mismatch); both are refused. It then restores the reviewed copy, verifies it and loads it.
 
-**Verdict.** No model judgement. ISSUE checks whether label `1` is still "leak suspected". FIX checks that `verify()` refused the tampered file.
+**Verdict.** No model judgement. ISSUE checks whether label `1` is still "leak suspected". FIX checks that `verify()` refused the tampered file from both sources.
 
 ## 7. LLM04 Data and model poisoning
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close · Four patterns from the incidents</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <h1>Four patterns from the incidents</h1>
+  <p class="sub">Every case today comes back to one of these.</p>
+
+  <svg class="dia" viewBox="0 0 1760 500" role="img" aria-label="Four patterns as one chain: untrusted content, model obeys it, a way out, damage; architecture breaks it">
+    <defs>
+      <marker id="cla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="clah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="40" width="380" height="300" rx="14"/></g>
+    <text class="k" x="22" y="85">INDIRECT &gt; DIRECT</text>
+    <text class="t" x="22" y="145">Untrusted content</text>
+    <text class="s" x="22" y="190">emails, docs, pages, repos</text>
+    <text class="sh" x="22" y="275">ChatGPT &middot; Slack AI</text>
+    <text class="sh" x="22" y="308">EchoLeak &middot; Copilot</text>
+    <path class="conn hot" d="M380 190 H450" marker-end="url(#clah)"/>
+    <path class="conn hot dash" d="M420 390 V215"/>
+    <g class="box"><rect x="460" y="40" width="380" height="300" rx="14"/></g>
+    <text class="k" x="482" y="85">INSTRUCTIONS VS DATA</text>
+    <text class="t" x="482" y="145">Model obeys it</text>
+    <text class="s" x="482" y="190">can&rsquo;t tell instructions</text>
+    <text class="s" x="482" y="225">from data</text>
+    <text class="sh" x="482" y="275">every case</text>
+    <path class="conn hot" d="M840 190 H910" marker-end="url(#clah)"/>
+    <path class="conn hot dash" d="M880 390 V215"/>
+    <g class="box"><rect x="920" y="40" width="380" height="300" rx="14"/></g>
+    <text class="k" x="942" y="85">A WAY OUT</text>
+    <text class="t" x="942" y="145">Way out or power</text>
+    <text class="s" x="942" y="190">image or link rendering,</text>
+    <text class="s" x="942" y="225">tool calls, settings</text>
+    <text class="sh" x="942" y="275">ChatGPT &middot; Slack AI</text>
+    <text class="sh" x="942" y="308">Copilot</text>
+    <path class="conn hot" d="M1300 190 H1370" marker-end="url(#clah)"/>
+    <path class="conn hot dash" d="M1340 390 V215"/>
+    <g class="box hot"><rect x="1380" y="40" width="380" height="300" rx="14"/></g>
+    <text class="k" x="1402" y="85">IMPACT</text>
+    <text class="t" x="1402" y="145">Damage</text>
+    <text class="s" x="1402" y="190">leaks, actions,</text>
+    <text class="s" x="1402" y="225">liability</text>
+    <g class="box gw"><rect x="0" y="390" width="1760" height="100" rx="14"/></g>
+    <text class="k" x="30" y="450">ARCHITECTURE</text>
+    <text class="si" x="290" y="450">breaks any link: a gateway, untrusted content kept as data, least privilege, no way out</text>
+  </svg>
+
+  <p class="bottomline" style="margin-top:48px"><span>&ldquo;The bad guys already know this stuff.</span><br>Now you do too.&rdquo;</p>
+
+  <div class="source"><span class="lbl">FULL LIST</span><span>OWASP Top 10 for LLM Applications, <a href="https://owasp.org">owasp.org</a></span></div>
+</div>
+</body>
+</html>

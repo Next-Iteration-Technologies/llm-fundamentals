@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM03 · Tools in use</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM03 &middot; TOOLS IN USE</p>
+  <h1>The hub scans. You still verify.</h1>
+  <p class="sub">Supply chain: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Malware scan</td><td>Antivirus: ClamAV, VirusTotal</td><td>Hugging Face: ClamAV with model-file detection (Cisco), pickle import scan, Protect AI Guardian, JFrog</td></tr>
+    <tr><td class="k">Dependency scan</td><td>SCA: Dependabot, Snyk, JFrog Xray</td><td>Model scanners: ModelScan, fickling, picklescan, HiddenLayer</td></tr>
+    <tr><td class="k">Bill of materials</td><td>SBOM: CycloneDX, SPDX</td><td>CycloneDX ML-BOM, SPDX 3.0 AI profile, model cards</td></tr>
+    <tr><td class="k">Signing, provenance</td><td>Code signing, Sigstore, SLSA</td><td>OpenSSF Model Signing (Sigstore)</td></tr>
+    <tr><td class="k">Pin and curate</td><td>Lockfiles, hash pinning, internal mirror (Artifactory)</td><td>safetensors, pinned revision and SHA-256, one model registry; Azure AI Foundry, Vertex, Bedrock pre-vet</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: plug-ins and MCP servers are dependencies too<span>Same SCA, pinning and review as libraries. Hub scans are a floor: files under 2&nbsp;GB only, and nullifAI got past picklescan.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
+</div>
+</body>
+</html>

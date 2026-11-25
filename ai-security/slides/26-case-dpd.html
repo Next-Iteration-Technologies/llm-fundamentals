@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 9 · DPD parcel chatbot</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">CASE 9 / 9 &middot; LLM01</p>
+  <h1>DPD parcel chatbot</h1>
+  <p class="sub">Parcel support bot &middot; January 2024 &middot; direct injection / jailbreak</p>
+
+  <div class="cols xwide">
+    <div class="transcript case">
+      <div class="line"><div class="who">WHAT HAPPENED</div><div class="said">A frustrated customer persuaded DPD&rsquo;s support bot to swear, write a poem about how useless it was, and call DPD <b>&ldquo;the worst delivery firm in the world&rdquo;</b>. The screenshots were viewed more than a million times.</div></div>
+      <div class="line"><div class="who">ROOT CAUSE</div><div class="said">DPD blamed an &ldquo;error&rdquo; after a system update: the bot&rsquo;s guardrails had effectively gone.</div></div>
+      <div class="line"><div class="who">FIX</div><div class="said">DPD switched off the AI part of the bot.</div></div>
+    </div>
+    <div class="case-right">
+      <svg class="dia chain" viewBox="0 0 604 404" role="img" aria-label="Attack chain: entry, model, way out, impact">
+        <defs>
+          <marker id="c26a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c26ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+
+        <g class="box"><rect x="0" y="0" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="30">ENTRY &middot; DIRECT</text>
+        <text class="t" x="24" y="64">Customer asks it to misbehave</text>
+        <path class="conn" d="M302 82 V104" marker-end="url(#c26a)"/>
+        <g class="box hot"><rect x="0" y="108" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="138">MODEL &middot; GUARDRAILS GONE</text>
+        <text class="t" x="24" y="172">An update removed them</text>
+        <path class="conn" d="M302 190 V212" marker-end="url(#c26a)"/>
+        <g class="box"><rect x="0" y="216" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="246">WAY OUT &middot; THE ANSWER</text>
+        <text class="t" x="24" y="280">Swears and mocks DPD</text>
+        <path class="conn" d="M302 298 V320" marker-end="url(#c26a)"/>
+        <g class="box"><rect x="0" y="324" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="354">IMPACT</text>
+        <text class="t" x="24" y="388">1M+ views, AI switched off</text>
+      </svg>
+      <div class="stat">
+        <div class="big">The update removed the guardrails.</div>
+        <div class="also">Regression-test guardrails on every update.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source"><span class="lbl">SOURCE</span><span><a href="https://incidentdatabase.ai/reports/3616">incidentdatabase.ai/reports/3616</a></span></div>
+</div>
+</body>
+</html>

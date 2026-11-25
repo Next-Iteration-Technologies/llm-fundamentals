@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM10 · Unbounded consumption</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM10 &middot; RANK 10 &middot; WAS MODEL DENIAL OF SERVICE</p>
+  <h1>Denial of service, denial of wallet</h1>
+  <p class="sub">Unbounded consumption</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>5 pm on the highway</h2>
+      <p class="ex">Too many requests, very long inputs, long-running prompts on the biggest model. Capacity runs out for everyone else, and the bill keeps running.</p>
+      <ul class="rows">
+        <li>Service unavailable for real users</li>
+        <li>Real money lost to someone else&rsquo;s script</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Budget every request</h2>
+      <ul class="rows">
+        <li>Cap input size and output tokens</li>
+        <li>Rate limit per user and per key</li>
+        <li>Daily token or cost budgets with alerts</li>
+        <li>Timeouts and queueing for long jobs</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>One script floods the assistant</span><code>uv run labs/llm10_unbounded_consumption.py</code></div>
+</div>
+</body>
+</html>

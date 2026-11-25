@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening · What moved</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">OPENING &middot; WHAT MOVED</p>
+  <h1>Data, agents and RAG moved up</h1>
+  <p class="sub">2023 on the left, 2025 on the right.</p>
+
+  <svg class="dia" viewBox="0 0 1760 780" role="img" aria-label="Slope chart of the OWASP LLM Top 10 from 2023 to 2025">
+    <defs>
+      <marker id="oma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="omah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <text class="km" x="560" y="30" text-anchor="end">2023</text>
+    <text class="k" x="1200" y="30">2025</text>
+    <path class="conn" d="M600 80 L1160 80"/>
+    <path class="conn" d="M600 146 L1160 344"/>
+    <path class="conn" d="M600 212 L1160 278"/>
+    <path class="conn" d="M600 278 L1160 674"/>
+    <path class="conn hot" d="M600 344 L1160 212" style="stroke-width:4"/>
+    <path class="conn hot" d="M600 410 L1160 146" style="stroke-width:4"/>
+    <path class="conn hot dash" d="M600 476 L1160 410" style="stroke-width:4"/>
+    <path class="conn hot" d="M600 542 L1160 410" style="stroke-width:4"/>
+    <path class="conn" d="M600 608 L1160 608"/>
+    <path class="conn dash" d="M600 674 L1160 674"/>
+    <text class="s" x="560" y="89" text-anchor="end" style="font-size:26px">01 Prompt injection</text>
+    <circle class="dim-fill" cx="600" cy="80" r="9"/>
+    <text class="s" x="560" y="155" text-anchor="end" style="font-size:26px">02 Insecure output handling</text>
+    <circle class="dim-fill" cx="600" cy="146" r="9"/>
+    <text class="s" x="560" y="221" text-anchor="end" style="font-size:26px">03 Training data poisoning</text>
+    <circle class="dim-fill" cx="600" cy="212" r="9"/>
+    <text class="s" x="560" y="287" text-anchor="end" style="font-size:26px">04 Model denial of service</text>
+    <circle class="dim-fill" cx="600" cy="278" r="9"/>
+    <text class="s" x="560" y="353" text-anchor="end" style="font-size:26px">05 Supply chain vulnerabilities</text>
+    <circle class="hot-fill" cx="600" cy="344" r="9"/>
+    <text class="s" x="560" y="419" text-anchor="end" style="font-size:26px">06 Sensitive info disclosure</text>
+    <circle class="hot-fill" cx="600" cy="410" r="9"/>
+    <text class="s" x="560" y="485" text-anchor="end" style="font-size:26px">07 Insecure plugin design</text>
+    <circle class="hot-fill" cx="600" cy="476" r="9"/>
+    <text class="s" x="560" y="551" text-anchor="end" style="font-size:26px">08 Excessive agency</text>
+    <circle class="hot-fill" cx="600" cy="542" r="9"/>
+    <text class="s" x="560" y="617" text-anchor="end" style="font-size:26px">09 Overreliance</text>
+    <circle class="dim-fill" cx="600" cy="608" r="9"/>
+    <text class="s" x="560" y="683" text-anchor="end" style="font-size:26px">10 Model theft</text>
+    <circle class="dim-fill" cx="600" cy="674" r="9"/>
+    <circle class="dim-fill" cx="1160" cy="80" r="9"/>
+    <text class="si" x="1200" y="89" style="font-size:26px">01 Prompt injection</text>
+    <circle class="hot-fill" cx="1160" cy="146" r="9"/>
+    <text class="sh" x="1200" y="155" style="font-size:26px">02 Sensitive information disclosure</text>
+    <circle class="hot-fill" cx="1160" cy="212" r="9"/>
+    <text class="sh" x="1200" y="221" style="font-size:26px">03 Supply chain</text>
+    <circle class="dim-fill" cx="1160" cy="278" r="9"/>
+    <text class="si" x="1200" y="287" style="font-size:26px">04 Data and model poisoning</text>
+    <circle class="dim-fill" cx="1160" cy="344" r="9"/>
+    <text class="si" x="1200" y="353" style="font-size:26px">05 Improper output handling</text>
+    <circle class="hot-fill" cx="1160" cy="410" r="9"/>
+    <text class="sh" x="1200" y="419" style="font-size:26px">06 Excessive agency</text>
+    <circle class="hot-fill" cx="1160" cy="476" r="9"/>
+    <text class="sh" x="1200" y="485" style="font-size:26px">07 System prompt leakage</text>
+    <text class="k" x="1700" y="485">NEW</text>
+    <circle class="hot-fill" cx="1160" cy="542" r="9"/>
+    <text class="sh" x="1200" y="551" style="font-size:26px">08 Vector and embedding weaknesses</text>
+    <text class="k" x="1700" y="551">NEW</text>
+    <circle class="dim-fill" cx="1160" cy="608" r="9"/>
+    <text class="si" x="1200" y="617" style="font-size:26px">09 Misinformation</text>
+    <circle class="dim-fill" cx="1160" cy="674" r="9"/>
+    <text class="si" x="1200" y="683" style="font-size:26px">10 Unbounded consumption</text>
+    <text class="s" x="880" y="760" text-anchor="middle">amber: moved up or new &middot; dashed: folded into another risk</text>
+  </svg>
+
+  <div class="source"><span class="lbl">SOURCE</span><span>OWASP Top 10 for LLM Applications, 2023 (v1.1) and 2025, <a href="https://genai.owasp.org">genai.owasp.org</a></span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 7 · Slack AI private-channel leak</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">CASE 7 / 9 &middot; LLM01 &middot; LLM02 &middot; LLM08</p>
+  <h1>Slack AI private-channel leak</h1>
+  <p class="sub">Slack AI &middot; August 2024 &middot; indirect injection through RAG</p>
+
+  <div class="cols xwide">
+    <div class="transcript case">
+      <div class="line"><div class="who">WHAT HAPPENED</div><div class="said">PromptArmor showed that an attacker could plant instructions in a <b>public</b> channel. When a victim later asked Slack AI a question, the RAG search pulled in that message, and Slack AI was steered into leaking data from <b>private</b> channels the attacker wasn&rsquo;t in, such as an API key. The risk grew once Slack AI also started indexing uploaded files.</div></div>
+      <div class="line"><div class="who">ROOT CAUSE</div><div class="said">Retrieved content was trusted as instructions, and the answer could carry a clickable link that sent data out.</div></div>
+      <div class="line"><div class="who">FIX</div><div class="said">Reported to Salesforce/Slack, which issued a patch.</div></div>
+    </div>
+    <div class="case-right">
+      <svg class="dia chain" viewBox="0 0 604 404" role="img" aria-label="Attack chain: entry, model, way out, impact">
+        <defs>
+          <marker id="c20a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c20ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+
+        <g class="box hot"><rect x="0" y="0" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="30">ENTRY &middot; INDIRECT</text>
+        <text class="t" x="24" y="64">Message in a public channel</text>
+        <path class="conn" d="M302 82 V104" marker-end="url(#c20a)"/>
+        <g class="box hot"><rect x="0" y="108" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="138">MODEL &middot; INSTRUCTIONS = DATA</text>
+        <text class="t" x="24" y="172">RAG pulls it into a private question</text>
+        <path class="conn" d="M302 190 V212" marker-end="url(#c20a)"/>
+        <g class="box hot"><rect x="0" y="216" width="604" height="80" rx="14"/></g>
+        <text class="k" x="24" y="246">WAY OUT &middot; CLICKABLE LINK</text>
+        <text class="t" x="24" y="280">Link carries the API key</text>
+        <path class="conn" d="M302 298 V320" marker-end="url(#c20a)"/>
+        <g class="box"><rect x="0" y="324" width="604" height="80" rx="14"/></g>
+        <text class="km" x="24" y="354">IMPACT</text>
+        <text class="t" x="24" y="388">Private-channel data leaked</text>
+      </svg>
+      <div class="stat">
+        <div class="big">Public message in, private data out.</div>
+        <div class="also">Retrieval pulled the attacker&rsquo;s text into a private question.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source"><span class="lbl">SOURCE</span><span><a href="https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via">promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via</a></span></div>
+</div>
+</body>
+</html>

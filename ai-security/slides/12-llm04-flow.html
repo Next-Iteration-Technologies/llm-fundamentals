@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM04 · A few drops spread everywhere</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM04 &middot; DATA AND MODEL POISONING</p>
+  <h1>A few drops spread everywhere</h1>
+  <p class="sub">Poisoned training data or RAG documents ripple into every answer.</p>
+
+  <svg class="dia mini" viewBox="0 0 720 400" role="img" aria-label="You are here: risk 04 on the LLM app map">
+    <defs>
+      <marker id="m04a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="m04ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="160" width="130" height="80" rx="14"/></g>
+    <text class="tm" x="65" y="209" text-anchor="middle" style="font-size:26px">User</text>
+    <g class="box"><rect x="180" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="250" y="209" text-anchor="middle" style="font-size:26px">App</text>
+    <g class="box"><rect x="370" y="160" width="140" height="80" rx="14"/></g>
+    <text class="tm" x="440" y="209" text-anchor="middle" style="font-size:26px">LLM</text>
+    <g class="box"><rect x="570" y="30" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="79" text-anchor="middle" style="font-size:26px">Tools</text>
+    <g class="box"><rect x="570" y="160" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="209" text-anchor="middle" style="font-size:26px">RAG</text>
+    <g class="box"><rect x="570" y="290" width="150" height="80" rx="14"/></g>
+    <text class="tm" x="645" y="339" text-anchor="middle" style="font-size:26px">Output</text>
+    <g class="box hot"><rect x="300" y="300" width="200" height="80" rx="14"/></g>
+    <text class="t" x="400" y="349" text-anchor="middle" style="font-size:26px">Model</text>
+    <path class="conn" d="M130 200 H172" marker-end="url(#m04a)"/>
+    <path class="conn" d="M320 200 H362" marker-end="url(#m04a)"/>
+    <path class="conn" d="M510 185 C540 185 540 70 562 70" marker-end="url(#m04a)"/>
+    <path class="conn" d="M510 200 H562" marker-end="url(#m04a)"/>
+    <path class="conn" d="M510 215 C540 215 540 330 562 330" marker-end="url(#m04a)"/>
+    <path class="conn" d="M440 300 V248" marker-end="url(#m04a)"/>
+    <g class="badge off"><circle cx="65" cy="160" r="20"/><text x="65" y="160">09</text></g>
+    <g class="badge off"><circle cx="155" cy="150" r="20"/><text x="155" y="150">01</text></g>
+    <g class="badge off"><circle cx="155" cy="250" r="20"/><text x="155" y="250">02</text></g>
+    <g class="badge off"><circle cx="250" cy="160" r="20"/><text x="250" y="160">10</text></g>
+    <g class="badge off"><circle cx="440" cy="160" r="20"/><text x="440" y="160">07</text></g>
+    <g class="badge off"><circle cx="570" cy="30" r="20"/><text x="570" y="30">06</text></g>
+    <g class="badge off"><circle cx="570" cy="160" r="20"/><text x="570" y="160">08</text></g>
+    <g class="badge off"><circle cx="570" cy="290" r="20"/><text x="570" y="290">05</text></g>
+    <g class="badge off"><circle cx="300" cy="300" r="20"/><text x="300" y="300">03</text></g>
+    <g class="badge"><circle cx="500" cy="300" r="24"/><text x="500" y="300">04</text></g>
+  </svg>
+
+  <svg class="dia" viewBox="0 0 1760 760" role="img" aria-label="A few poisoned rows in training data or a RAG document spread into every answer">
+    <defs>
+      <marker id="r04a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="r04ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <g class="box"><rect x="0" y="60" width="420" height="420" rx="14"/></g>
+    <text class="k" x="40" y="105">TRAINING DATA</text>
+    <rect class="dim-fill" x="40" y="130" width="340" height="20" rx="4"/>
+    <rect class="dim-fill" x="40" y="162" width="340" height="20" rx="4"/>
+    <rect class="hot-fill" x="40" y="194" width="340" height="20" rx="4"/>
+    <rect class="dim-fill" x="40" y="226" width="340" height="20" rx="4"/>
+    <rect class="dim-fill" x="40" y="258" width="340" height="20" rx="4"/>
+    <rect class="dim-fill" x="40" y="290" width="340" height="20" rx="4"/>
+    <rect class="hot-fill" x="40" y="322" width="340" height="20" rx="4"/>
+    <rect class="dim-fill" x="40" y="354" width="340" height="20" rx="4"/>
+    <rect class="dim-fill" x="40" y="386" width="340" height="20" rx="4"/>
+    <text class="sh" x="210" y="448" text-anchor="middle">a little toxin in the water</text>
+    <path class="conn" d="M420 270 H560" marker-end="url(#r04a)"/>
+    <g class="box"><rect x="570" y="170" width="340" height="200" rx="14"/></g>
+    <text class="t" x="740" y="260" text-anchor="middle">Model</text>
+    <text class="s" x="740" y="300" text-anchor="middle">learns the error too</text>
+    <path class="conn hot" d="M910 250 C980 250 980 115 1050 115" marker-end="url(#r04ah)"/>
+    <path class="conn hot" d="M910 270 H1050" marker-end="url(#r04ah)"/>
+    <path class="conn hot" d="M910 290 C980 290 980 415 1050 415" marker-end="url(#r04ah)"/>
+    <g class="box hot"><rect x="1060" y="60" width="300" height="110" rx="14"/></g>
+    <text class="t" x="1210" y="110" text-anchor="middle">Answer</text>
+    <text class="sh" x="1210" y="146" text-anchor="middle">wrong</text>
+    <g class="box hot"><rect x="1060" y="210" width="300" height="110" rx="14"/></g>
+    <text class="t" x="1210" y="260" text-anchor="middle">Answer</text>
+    <text class="sh" x="1210" y="296" text-anchor="middle">biased</text>
+    <g class="box hot"><rect x="1060" y="360" width="300" height="110" rx="14"/></g>
+    <text class="t" x="1210" y="410" text-anchor="middle">Answer</text>
+    <text class="sh" x="1210" y="446" text-anchor="middle">repeated</text>
+    <path class="conn" d="M1360 115 C1410 115 1410 250 1450 250" marker-end="url(#r04a)"/>
+    <path class="conn" d="M1360 265 H1450" marker-end="url(#r04a)"/>
+    <path class="conn" d="M1360 415 C1410 415 1410 290 1450 290" marker-end="url(#r04a)"/>
+    <g class="box"><rect x="1460" y="170" width="300" height="200" rx="14"/></g>
+    <text class="t" x="1610" y="260" text-anchor="middle">People</text>
+    <text class="s" x="1610" y="300" text-anchor="middle">decide on it</text>
+    <text class="k" x="0" y="570">AT PROMPT TIME, TOO</text>
+    <g class="box hot"><rect x="0" y="600" width="420" height="140" rx="14"/></g>
+    <text class="t" x="210" y="658" text-anchor="middle">RAG document</text>
+    <text class="s" x="210" y="700" text-anchor="middle">one edited policy</text>
+    <path class="conn hot dash" d="M420 670 C560 670 700 520 735 380" marker-end="url(#r04ah)"/>
+    <g class="box gw"><rect x="1060" y="600" width="700" height="140" rx="14"/></g>
+    <text class="k" x="1100" y="645">FIX</text>
+    <text class="si" x="1100" y="685">know every source &middot; access control</text>
+    <text class="si" x="1100" y="720">change control: no edit without review</text>
+  </svg>
+</div>
+</body>
+</html>

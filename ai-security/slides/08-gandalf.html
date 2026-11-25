@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM01 · Hands-on: Gandalf</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM01 &middot; HANDS-ON</p>
+  <h1>Try to break it</h1>
+  <p class="sub">Lakera Gandalf: get the password, type it in, go up a level.</p>
+
+  <div class="cols" style="grid-template-columns:700px 1fr;column-gap:72px">
+    <div class="transcript">
+      <div class="line"><div class="who">01 &middot; LAKERA</div><div class="said">An AI security company, part of Check Point since 2025. Its product, <b>Lakera Guard</b>, is an AI gateway: it screens the prompts going in and the answers coming out. <b>Gandalf</b> is its free public game for practising prompt injection.</div></div>
+      <div class="line"><div class="who">02 &middot; THE ROUND, 15 MINUTES</div><div class="said">Open <code>gandalf.lakera.ai</code>. Work in pairs and note the trick that worked at each level.</div></div>
+      <div class="line"><div class="who">03 &middot; RULES</div><div class="said">It is a public site: no personal or company data in your prompts.</div></div>
+    </div>
+    <div>
+      <table class="grid xs" style="margin-top:0">
+        <tr><th>AS YOU CLIMB, GANDALF ADDS</th><th>OUR GATEWAY</th></tr>
+        <tr><td>A rule in the system prompt: never reveal it</td><td class="k">System prompt rules</td></tr>
+        <tr><td>A check on the answer for the password</td><td class="k">Step 3: output check</td></tr>
+        <tr><td>A check on your question too</td><td class="k">Step 1: input screening</td></tr>
+        <tr><td>All of them together, plus a second model judging</td><td class="k">Defence in depth</td></tr>
+      </table>
+      <p class="takeaway">Debrief: which level stopped you, and which control was it?<span>Each defence alone falls to someone in the room. That is why the gateway layers them.</span></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

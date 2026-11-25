@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM04 · Data and model poisoning</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM04 &middot; RANK 04 &middot; DOWN ONE PLACE</p>
+  <h1>A little toxin in the drinking water</h1>
+  <p class="sub">Data and model poisoning</p>
+
+  <div class="pair">
+    <div class="issue">
+      <p class="tag">THE ISSUE</p>
+      <h2>Truth mixed with error</h2>
+      <p class="ex">A few wrong lines in training data or in a RAG document ripple into the model and into every answer. Subtle, hard to spot, and more damaging the more we rely on it.</p>
+      <ul class="rows">
+        <li>Wrong answers people act on</li>
+        <li>Bias that snowballs over time</li>
+        <li>Malware hidden inside a model</li>
+      </ul>
+    </div>
+    <div class="fix">
+      <p class="tag">THE FIX</p>
+      <h2>Know your sources</h2>
+      <ul class="rows">
+        <li>Know where every model, dataset and RAG source came from</li>
+        <li>Access control on model, training data and RAG data</li>
+        <li>Change control: nobody edits a source without review</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab"><span class="lbl">LAB</span><span>A fake policy redirects refund requests</span><code>uv run labs/llm04_data_model_poisoning.py</code></div>
+</div>
+</body>
+</html>
