@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Defences · Classic security, applied to an agent</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">DEFENCES &middot; OLD CONTROLS, NEW PLACES</p>
+  <h1>You already run most of this</h1>
+  <p class="sub">Classic security still does the heavy lifting. AI adds a layer, and an agent with tools changes where you point it.</p>
+
+  <table class="grid xs" style="margin-top:0">
+    <tr><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th><th>WITH AN AGENT, ALSO</th></tr>
+    <tr><td class="k">WAF, API gateway</td><td>AI gateway that screens meaning</td><td>Screen what tools bring back, not only the prompt</td></tr>
+    <tr><td class="k">Input validation, encoding</td><td>Output validators</td><td>Validate every tool call&rsquo;s arguments before it runs</td></tr>
+    <tr><td class="k">IAM, least privilege</td><td>Task-scoped tools</td><td>Act on behalf of the user, never more; it cannot change its own rights</td></tr>
+    <tr><td class="k">Change approval</td><td>Human in the loop</td><td>Approval before destructive tool calls</td></tr>
+    <tr><td class="k">DLP</td><td>PII filters in the prompt path</td><td>Watch agent egress: emails, URLs, API calls</td></tr>
+    <tr><td class="k">SCA, SBOM, signing</td><td>Model scanning, ML-BOM, model signing</td><td>MCP servers and plug-ins are dependencies too</td></tr>
+    <tr><td class="k">Sandbox, egress firewall</td><td></td><td>Run agent code sandboxed; allowlist outbound</td></tr>
+    <tr><td class="k">Rate limits, quotas</td><td>Token budgets</td><td>Cap steps, tool calls and spend per task</td></tr>
+    <tr><td class="k">SIEM, audit logs</td><td>LLM observability</td><td>Log each tool call with its user and prompt</td></tr>
+    <tr><td class="k">Pen testing</td><td>AI red teaming</td><td>Re-test on every model or prompt change</td></tr>
+  </table>
+
+  <p class="takeaway">The agent is a new user with keys. Point the old controls at it.<span>Its own identity, its own logs, its own egress rules, its own approvals.</span></p>
+</div>
+</body>
+</html>

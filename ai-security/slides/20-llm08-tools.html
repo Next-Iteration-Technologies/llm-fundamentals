@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM08 · Tools in use</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="page">
+  <p class="tag">LLM08 &middot; TOOLS IN USE</p>
+  <h1>Filter before ranking is a database feature</h1>
+  <p class="sub">Vector and embedding weaknesses: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Access control</td><td>Row-level security, ABAC, tenant isolation</td><td>Filter before ranking: Azure AI Search security filters, Pinecone namespaces, Weaviate multi-tenancy, pgvector with RLS</td></tr>
+    <tr><td class="k">Scan at upload</td><td>Antivirus and content scanning on upload</td><td>Hidden-instruction screening: Prompt Shields (documents), Lakera Guard (RAG data), LLM Guard</td></tr>
+    <tr><td class="k">Lineage</td><td>Data catalogue, classification, retention</td><td>Source and owner on every chunk; delete by source</td></tr>
+    <tr><td class="k">Test</td><td>Authorisation tests (IDOR, BOLA)</td><td>promptfoo RAG poisoning and cross-tenant plugins</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: retrieval runs as the user, not as the agent<span>A service account that can read every tenant turns one prompt into a cross-tenant leak.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
+</div>
+</body>
+</html>

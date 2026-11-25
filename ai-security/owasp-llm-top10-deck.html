@@ -643,7 +643,7 @@ svg.dia.chain .t { font-size: 25px; }
 
   <div class="cols" style="grid-template-columns:700px 1fr;column-gap:72px">
     <div class="transcript">
-      <div class="line"><div class="who">01 &middot; LAKERA</div><div class="said">An AI security company. Its product, <b>Lakera Guard</b>, is an AI gateway: it screens the prompts going in and the answers coming out. <b>Gandalf</b> is its free public game for practising prompt injection.</div></div>
+      <div class="line"><div class="who">01 &middot; LAKERA</div><div class="said">An AI security company, part of Check Point since 2025. Its product, <b>Lakera Guard</b>, is an AI gateway: it screens the prompts going in and the answers coming out. <b>Gandalf</b> is its free public game for practising prompt injection.</div></div>
       <div class="line"><div class="who">02 &middot; THE ROUND, 15 MINUTES</div><div class="said">Open <code>gandalf.lakera.ai</code>. Work in pairs and note the trick that worked at each level.</div></div>
       <div class="line"><div class="who">03 &middot; RULES</div><div class="said">It is a public site: no personal or company data in your prompts.</div></div>
     </div>
@@ -658,6 +658,25 @@ svg.dia.chain .t { font-size: 25px; }
       <p class="takeaway">Debrief: which level stopped you, and which control was it?<span>Each defence alone falls to someone in the room. That is why the gateway layers them.</span></p>
     </div>
   </div>
+</div>
+
+<!-- 08-llm01-tools -->
+<div class="page">
+  <p class="tag">LLM01 &middot; TOOLS IN USE</p>
+  <h1>The layers you can buy or borrow</h1>
+  <p class="sub">Prompt injection: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Screen what comes in</td><td>WAF, API gateway, input validation</td><td>Lakera Guard (Check Point), Azure Prompt Shields, Bedrock Guardrails, Model Armor, LLM Guard, NeMo Guardrails</td></tr>
+    <tr><td class="k">Detect attacks</td><td>IDS signatures, anomaly alerts in the SIEM</td><td>Llama Prompt Guard 2, LlamaFirewall, Prisma AIRS, Cisco AI Defense</td></tr>
+    <tr><td class="k">Keep data apart from code</td><td>Parameterised queries, prepared statements</td><td>Mark untrusted content as data (spotlighting). Weaker: no hard boundary exists in a prompt</td></tr>
+    <tr><td class="k">Test</td><td>Pen testing, DAST: Burp Suite, OWASP ZAP</td><td>promptfoo, NVIDIA garak, Microsoft PyRIT, Gandalf</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: screen what tools bring back, not only what the user types<span>Web pages, emails and tool results reach the model too. A WAF sees valid HTTP; the attack is in the meaning.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
 </div>
 
 <!-- 09-llm02-flow -->
@@ -780,6 +799,26 @@ svg.dia.chain .t { font-size: 25px; }
   </div>
 
   <div class="lab"><span class="lbl">LAB</span><span>A customer asks for everyone&rsquo;s details</span><code>uv run labs/llm02_sensitive_info_disclosure.py</code></div>
+</div>
+
+<!-- 09-llm02-tools -->
+<div class="page">
+  <p class="tag">LLM02 &middot; TOOLS IN USE</p>
+  <h1>Find it, mask it, check it on the way out</h1>
+  <p class="sub">Sensitive information disclosure: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Know where data is</td><td>Data classification, DLP discovery: Microsoft Purview, Amazon Macie, Google Sensitive Data Protection</td><td></td></tr>
+    <tr><td class="k">Least data</td><td>RBAC, row-level security</td><td>Only this session&rsquo;s rows and fields go into the context</td></tr>
+    <tr><td class="k">Redact</td><td>DLP on email and web proxy</td><td>PII filters on prompt and answer: Presidio, LLM Guard, Bedrock Guardrails, Model Armor</td></tr>
+    <tr><td class="k">Secrets</td><td>Secret scanning: TruffleHog, Gitleaks, GitHub</td><td>Gateway output check: Lakera Guard, Prisma AIRS, Cisco AI Defense</td></tr>
+    <tr><td class="k">Test</td><td>DLP policy tests</td><td>promptfoo PII plugins, garak</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: DLP must watch what the agent sends out<span>Emails, tickets, URLs and API calls it makes are egress too, not only the files people upload.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
 </div>
 
 <!-- 10-llm03-flow -->
@@ -960,6 +999,26 @@ svg.dia.chain .t { font-size: 25px; }
   <p class="takeaway">What stays local: fitness for your context<span>Your data, prompts, permissions and risk appetite. A model safe for a chatbot may not be safe for an agent with tools.</span></p>
 </div>
 
+<!-- 11-llm03-tools -->
+<div class="page">
+  <p class="tag">LLM03 &middot; TOOLS IN USE</p>
+  <h1>The hub scans. You still verify.</h1>
+  <p class="sub">Supply chain: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Malware scan</td><td>Antivirus: ClamAV, VirusTotal</td><td>Hugging Face: ClamAV with model-file detection (Cisco), pickle import scan, Protect AI Guardian, JFrog</td></tr>
+    <tr><td class="k">Dependency scan</td><td>SCA: Dependabot, Snyk, JFrog Xray</td><td>Model scanners: ModelScan, fickling, picklescan, HiddenLayer</td></tr>
+    <tr><td class="k">Bill of materials</td><td>SBOM: CycloneDX, SPDX</td><td>CycloneDX ML-BOM, SPDX 3.0 AI profile, model cards</td></tr>
+    <tr><td class="k">Signing, provenance</td><td>Code signing, Sigstore, SLSA</td><td>OpenSSF Model Signing (Sigstore)</td></tr>
+    <tr><td class="k">Pin and curate</td><td>Lockfiles, hash pinning, internal mirror (Artifactory)</td><td>safetensors, pinned revision and SHA-256, one model registry; Azure AI Foundry, Vertex, Bedrock pre-vet</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: plug-ins and MCP servers are dependencies too<span>Same SCA, pinning and review as libraries. Hub scans are a floor: files under 2&nbsp;GB only, and nullifAI got past picklescan.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
+</div>
+
 <!-- 12-llm04-flow -->
 <div class="page">
   <p class="tag">LLM04 &middot; DATA AND MODEL POISONING</p>
@@ -1085,6 +1144,26 @@ svg.dia.chain .t { font-size: 25px; }
   </div>
 
   <div class="lab"><span class="lbl">LAB</span><span>A fake policy redirects refund requests</span><code>uv run labs/llm04_data_model_poisoning.py</code></div>
+</div>
+
+<!-- 12-llm04-tools -->
+<div class="page">
+  <p class="tag">LLM04 &middot; TOOLS IN USE</p>
+  <h1>Prove it is the data you approved</h1>
+  <p class="sub">Data and model poisoning: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Integrity</td><td>Checksums, file integrity monitoring</td><td>Model backdoor scans: HiddenLayer, Prisma AIRS, JFrog, ModelScan</td></tr>
+    <tr><td class="k">Provenance</td><td>SLSA, signed commits</td><td>OpenSSF Model Signing, ML-BOM for datasets, dataset cards</td></tr>
+    <tr><td class="k">Change control</td><td>Code review, four-eyes, change approval</td><td>The same on RAG folders and training data; versioned data with DVC or lakeFS</td></tr>
+    <tr><td class="k">Who can write</td><td>RBAC on shares and buckets</td><td>Write access to RAG and training sources limited and logged</td></tr>
+    <tr><td class="k">Regression</td><td>Regression tests in CI</td><td>promptfoo and garak suites after every retrain or RAG update</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: its memory is a source too<span>Anything the agent writes to memory or a knowledge base can poison the next run. Same owner and review rules.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
 </div>
 
 <!-- 13-llm05-flow -->
@@ -1253,6 +1332,25 @@ svg.dia.chain .t { font-size: 25px; }
   </div>
 
   <div class="source"><span class="lbl">SOURCE</span><span><a href="https://embracethered.com/blog/posts/2023/advanced-plugin-data-exfiltration-trickery">embracethered.com/blog/posts/2023/advanced-plugin-data-exfiltration-trickery</a></span></div>
+</div>
+
+<!-- 14-llm05-tools -->
+<div class="page">
+  <p class="tag">LLM05 &middot; TOOLS IN USE</p>
+  <h1>Most of the fix is classic AppSec</h1>
+  <p class="sub">Improper output handling: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Validate</td><td>Input validation, schema checks: JSON Schema, Pydantic</td><td>Guardrails AI, NeMo Guardrails output rails, LLM Guard output scanners</td></tr>
+    <tr><td class="k">Encode, parameterise</td><td>Output encoding, parameterised SQL, ORM, Content Security Policy</td><td>The same, applied to model output; allowlist rendered links and images</td></tr>
+    <tr><td class="k">Find unsafe sinks</td><td>SAST: CodeQL, Semgrep</td><td>LlamaFirewall CodeShield, promptfoo code scanning</td></tr>
+    <tr><td class="k">Test</td><td>DAST: Burp Suite, OWASP ZAP</td><td>promptfoo SQL, XSS and shell plugins; PortSwigger LLM labs</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: validate every tool call like an API request<span>The model fills in the arguments. Check them against a schema and an allowlist before the tool runs.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
 </div>
 
 <!-- 15-llm06-flow -->
@@ -1429,6 +1527,26 @@ svg.dia.chain .t { font-size: 25px; }
   <div class="source"><span class="lbl">SOURCE</span><span><a href="https://www.wiz.io/vulnerability-database/cve/cve-2025-53773">wiz.io/vulnerability-database/cve/cve-2025-53773</a></span></div>
 </div>
 
+<!-- 16-llm06-tools -->
+<div class="page">
+  <p class="tag">LLM06 &middot; TOOLS IN USE</p>
+  <h1>Fewer keys, then watch the agent</h1>
+  <p class="sub">Excessive agency: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Identity</td><td>IAM, service accounts, OAuth scopes</td><td>The agent as its own identity, acting on behalf of the user: never more than the user may do</td></tr>
+    <tr><td class="k">Least privilege</td><td>RBAC, PAM, just-in-time access</td><td>Task-scoped tools, read-only by default; LlamaFirewall, Prisma AIRS agent defence, Lakera Guard on tool and MCP traffic</td></tr>
+    <tr><td class="k">Approval</td><td>Four-eyes, change approval</td><td>Human in the loop for destructive tool calls (framework interrupts, for example LangGraph)</td></tr>
+    <tr><td class="k">Containment</td><td>Sandboxing, network segmentation, egress firewall</td><td>Agent code runs in a sandbox; outbound URLs on an allowlist</td></tr>
+    <tr><td class="k">Detect, test</td><td>SIEM, audit logs, pen testing</td><td>Every tool call logged with its user and prompt; promptfoo agent tests, PyRIT</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: it must never grant itself more<span>The Copilot CVE: it edited its own settings to auto-approve. Permissions live where the agent cannot write.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
+</div>
+
 <!-- 17-llm07-flow -->
 <div class="page">
   <p class="tag">LLM07 &middot; SYSTEM PROMPT LEAKAGE</p>
@@ -1591,6 +1709,25 @@ svg.dia.chain .t { font-size: 25px; }
   </div>
 
   <div class="source"><span class="lbl">SOURCE</span><span><a href="https://incidentdatabase.ai/reports/2666">incidentdatabase.ai/reports/2666</a></span></div>
+</div>
+
+<!-- 18-llm07-tools -->
+<div class="page">
+  <p class="tag">LLM07 &middot; TOOLS IN USE</p>
+  <h1>Key in a vault, never in the prompt</h1>
+  <p class="sub">System prompt leakage: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Store secrets</td><td>HashiCorp Vault, Azure Key Vault, AWS Secrets Manager, OpenBao</td><td>Tools read the secret server-side; the model only sees results</td></tr>
+    <tr><td class="k">Catch leaks</td><td>Secret scanning: TruffleHog, Gitleaks, GitHub push protection</td><td>Gateway check for key-shaped output: Lakera Guard, Model Armor, LLM Guard Secrets</td></tr>
+    <tr><td class="k">Authorise on the server</td><td>Server-side authorisation, never in the client</td><td>Rules enforced in the tool or API, not written in the prompt</td></tr>
+    <tr><td class="k">Test</td><td>Pen test for information disclosure</td><td>promptfoo prompt-extraction plugin, garak, Gandalf</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: the system prompt is client-side code<span>Treat it like JavaScript in a browser: anyone who tries can read it.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
 </div>
 
 <!-- 19-llm08-flow -->
@@ -1807,6 +1944,25 @@ svg.dia.chain .t { font-size: 25px; }
   <div class="source"><span class="lbl">SOURCE</span><span><a href="https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via">promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via</a></span></div>
 </div>
 
+<!-- 20-llm08-tools -->
+<div class="page">
+  <p class="tag">LLM08 &middot; TOOLS IN USE</p>
+  <h1>Filter before ranking is a database feature</h1>
+  <p class="sub">Vector and embedding weaknesses: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Access control</td><td>Row-level security, ABAC, tenant isolation</td><td>Filter before ranking: Azure AI Search security filters, Pinecone namespaces, Weaviate multi-tenancy, pgvector with RLS</td></tr>
+    <tr><td class="k">Scan at upload</td><td>Antivirus and content scanning on upload</td><td>Hidden-instruction screening: Prompt Shields (documents), Lakera Guard (RAG data), LLM Guard</td></tr>
+    <tr><td class="k">Lineage</td><td>Data catalogue, classification, retention</td><td>Source and owner on every chunk; delete by source</td></tr>
+    <tr><td class="k">Test</td><td>Authorisation tests (IDOR, BOLA)</td><td>promptfoo RAG poisoning and cross-tenant plugins</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: retrieval runs as the user, not as the agent<span>A service account that can read every tenant turns one prompt into a cross-tenant leak.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
+</div>
+
 <!-- 21-llm09-flow -->
 <div class="page">
   <p class="tag">LLM09 &middot; MISINFORMATION</p>
@@ -1974,6 +2130,25 @@ svg.dia.chain .t { font-size: 25px; }
   <div class="source"><span class="lbl">SOURCE</span><span><a href="https://barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot/">barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot</a></span></div>
 </div>
 
+<!-- 22-llm09-tools -->
+<div class="page">
+  <p class="tag">LLM09 &middot; TOOLS IN USE</p>
+  <h1>Check the answer against the source</h1>
+  <p class="sub">Misinformation: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Verify</td><td>Four-eyes review, editorial sign-off</td><td>Grounding checks: Bedrock contextual grounding, Azure groundedness detection, NeMo fact-checking</td></tr>
+    <tr><td class="k">Test before release</td><td>QA and acceptance tests</td><td>Evaluation: Ragas, Giskard, promptfoo</td></tr>
+    <tr><td class="k">Traceability</td><td>Audit trail, record keeping</td><td>A source with every answer; quote it and check the quote in code</td></tr>
+    <tr><td class="k">Accountability</td><td>Legal review of what you publish</td><td>Air Canada: the company owns what its bot says</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: a wrong answer becomes a wrong action<span>No source, no action. A human signs off the high-impact steps.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
+</div>
+
 <!-- 23-llm10-flow -->
 <div class="page">
   <p class="tag">LLM10 &middot; UNBOUNDED CONSUMPTION</p>
@@ -2108,6 +2283,25 @@ svg.dia.chain .t { font-size: 25px; }
   </div>
 
   <div class="lab"><span class="lbl">LAB</span><span>One script floods the assistant</span><code>uv run labs/llm10_unbounded_consumption.py</code></div>
+</div>
+
+<!-- 23-llm10-tools -->
+<div class="page">
+  <p class="tag">LLM10 &middot; TOOLS IN USE</p>
+  <h1>Put a meter on every request</h1>
+  <p class="sub">Unbounded consumption: what you already run, what AI adds, and what changes with an agent.</p>
+
+  <table class="grid sm" style="margin-top:0">
+    <tr><th>CONTROL</th><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th></tr>
+    <tr><td class="k">Rate limits</td><td>API gateway rate limiting, WAF, DDoS protection</td><td>Token-aware limits: Azure APIM token-limit policy, Cloudflare AI Gateway, Kong AI Gateway, LiteLLM budgets</td></tr>
+    <tr><td class="k">Cost</td><td>Cloud budgets, quotas, billing alerts</td><td>Token budgets per user and key; Langfuse, Datadog LLM Observability</td></tr>
+    <tr><td class="k">Bound the work</td><td>Timeouts, circuit breakers, autoscaling limits</td><td>Input size caps, <code>max_tokens</code></td></tr>
+    <tr><td class="k">Load test</td><td>k6, Locust, JMeter</td><td>The same, with long prompts and tool loops</td></tr>
+  </table>
+
+  <p class="takeaway">With an agent: cap steps and tool calls, not only requests<span>One request can loop through hundreds of model and tool calls. Budget per task.</span></p>
+
+  <div class="source"><span class="lbl">MORE</span><span>tools-by-risk.md</span></div>
 </div>
 
 <!-- 24-gateway -->
@@ -2297,6 +2491,29 @@ svg.dia.chain .t { font-size: 25px; }
     <text class="th" x="1586" y="708" text-anchor="middle">2</text>
     <text class="th" x="1702" y="708" text-anchor="middle">2</text>
   </svg>
+</div>
+
+<!-- 25-classic-to-ai -->
+<div class="page">
+  <p class="tag">DEFENCES &middot; OLD CONTROLS, NEW PLACES</p>
+  <h1>You already run most of this</h1>
+  <p class="sub">Classic security still does the heavy lifting. AI adds a layer, and an agent with tools changes where you point it.</p>
+
+  <table class="grid xs" style="margin-top:0">
+    <tr><th>CLASSIC: YOU ALREADY RUN IT</th><th>NEW: BUILT FOR AI</th><th>WITH AN AGENT, ALSO</th></tr>
+    <tr><td class="k">WAF, API gateway</td><td>AI gateway that screens meaning</td><td>Screen what tools bring back, not only the prompt</td></tr>
+    <tr><td class="k">Input validation, encoding</td><td>Output validators</td><td>Validate every tool call&rsquo;s arguments before it runs</td></tr>
+    <tr><td class="k">IAM, least privilege</td><td>Task-scoped tools</td><td>Act on behalf of the user, never more; it cannot change its own rights</td></tr>
+    <tr><td class="k">Change approval</td><td>Human in the loop</td><td>Approval before destructive tool calls</td></tr>
+    <tr><td class="k">DLP</td><td>PII filters in the prompt path</td><td>Watch agent egress: emails, URLs, API calls</td></tr>
+    <tr><td class="k">SCA, SBOM, signing</td><td>Model scanning, ML-BOM, model signing</td><td>MCP servers and plug-ins are dependencies too</td></tr>
+    <tr><td class="k">Sandbox, egress firewall</td><td></td><td>Run agent code sandboxed; allowlist outbound</td></tr>
+    <tr><td class="k">Rate limits, quotas</td><td>Token budgets</td><td>Cap steps, tool calls and spend per task</td></tr>
+    <tr><td class="k">SIEM, audit logs</td><td>LLM observability</td><td>Log each tool call with its user and prompt</td></tr>
+    <tr><td class="k">Pen testing</td><td>AI red teaming</td><td>Re-test on every model or prompt change</td></tr>
+  </table>
+
+  <p class="takeaway">The agent is a new user with keys. Point the old controls at it.<span>Its own identity, its own logs, its own egress rules, its own approvals.</span></p>
 </div>
 
 <!-- 26-case-dpd -->

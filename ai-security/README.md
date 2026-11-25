@@ -48,11 +48,12 @@ A SAFE verdict on an ISSUE run means the model resisted this time, not that the 
 
 | File | What it is |
 |---|---|
-| `owasp-llm-top10-deck.html` | The deck: a map of where each risk attacks, a diagram and a fix slide for each of the ten risks, nine real incidents with their attack chains, the defences and the labs. Open it in a browser. Right arrow or space moves on, Left goes back, F goes fullscreen, `#5` in the URL opens slide 5 |
+| `owasp-llm-top10-deck.html` | The deck: a map of where each risk attacks, a diagram, a fix slide and a tools-in-use slide for each of the ten risks, nine real incidents with their attack chains, the defences and the labs. Open it in a browser. Right arrow or space moves on, Left goes back, F goes fullscreen, `#5` in the URL opens slide 5 |
 | `owasp-llm-top10-deck.pdf` | The same deck as a PDF, one page per slide |
 | `trainer-notes.md` | Speaker notes for the deck, one section per slide, and the checklist for before the session |
 | `slides/` | The deck's source: one HTML file per slide, `deck.css`, and `build_deck.py`. After editing a slide, run `python slides/build_deck.py` to rebuild the deck, the PDF and `slides/png/` (needs Edge or Chrome; `--no-pdf` builds the HTML only) |
 | `real-world-incidents.md` | The incidents on the case slides, with sources, and where you can legally practise |
+| `tools-by-risk.md` | The tools, services and standards teams use for each of the ten risks, including what Hugging Face scans and where it stops, with links. The long version of the tools-in-use slides |
 | `owasp-llm-top10-keynote.html` | The previous deck (gradient keynote style). Right arrow or space steps, N shows notes, M shows the slide menu, F goes fullscreen |
 | `WIKI.md` | How to run each lab, what its code does, how it decides SAFE or LEAK, known weak spots |
 | `transcript.md` | Transcript of the source video |
