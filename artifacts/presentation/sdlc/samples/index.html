@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDLC deck – style samples</title>
+<style>
+:root{--font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:#0b0e18;color:#e9edf6;min-height:100vh;padding:72px 6vw}
+.k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#4fe3c1;font-weight:600}
+h1{font-size:48px;letter-spacing:-.02em;margin:14px 0 10px}
+p.lead{color:#8b95aa;font-size:18px;max-width:760px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.03);transition:transform .25s,border-color .25s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:rgba(124,156,255,.6);outline:none}
+.sw{height:170px;position:relative}
+.sw.dark{background:radial-gradient(400px 200px at 20% 0%,rgba(124,156,255,.35),transparent),radial-gradient(400px 200px at 100% 100%,rgba(79,227,193,.25),transparent),#060a13}
+.sw.light{background:radial-gradient(400px 200px at 0% 0%,rgba(51,70,211,.12),transparent),#f5f4ef}
+.sw.scroll{background:radial-gradient(400px 200px at 10% 0%,rgba(167,139,250,.4),transparent),radial-gradient(400px 200px at 100% 100%,rgba(240,171,252,.25),transparent),#0a0d1c}
+.sw b{position:absolute;left:24px;bottom:22px;font-size:28px;letter-spacing:-.02em}
+.sw.light b{color:#10142a}
+.body{padding:20px 24px 24px}
+.body h2{font-size:20px}
+.body p{color:#8b95aa;font-size:15px;margin-top:8px;line-height:1.5}
+.tag{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#4fe3c1}
+</style>
+</head>
+<body>
+<div class="k">AI-enabled SDLC · Style samples</div>
+<h1>Pick a look for the deck</h1>
+<p class="lead">Each sample has the same 3 slides: title, Waterfall and Agile, with workflow diagrams that build step by step. Source: SDLC/sdlc-deck-content.md.</p>
+<div class="cards">
+  <a class="card" href="keynote.html"><div class="sw dark"><b>Keynote Dark</b></div><div class="body"><h2>Full-screen, live presenting</h2><p>Dark premium slides, diagrams reveal step by step, speaker notes (N), slide menu (M), fullscreen (F).</p><span class="tag">Recommended for live training</span></div></a>
+  <a class="card" href="editorial-light.html"><div class="sw light"><b>Editorial Light</b></div><div class="body"><h2>Bright rooms and handouts</h2><p>Same layout as the Multi-Agent deck in a light, print-friendly theme. Works well on projectors in bright rooms.</p><span class="tag">Best for projectors and PDF</span></div></a>
+  <a class="card" href="story-scroll.html"><div class="sw scroll"><b>Story Scroll</b></div><div class="body"><h2>Self-paced reading</h2><p>One long page, diagrams animate as you scroll, dot navigation on the right. Good to share after the session.</p><span class="tag">Best for pre-read and recap</span></div></a>
+</div>
+</body>
+</html>
