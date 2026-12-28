@@ -8,7 +8,7 @@ never sees the original ticket. Our code sits between the two calls: it checks
 that call 1 gave valid JSON before anything goes further.
 
 Try it:
-    uv run r7_chaining.py --demo                       # Gateway, the default
+    uv run r7_chaining.py --demo                       # The gateway, the default
     uv run r7_chaining.py --demo --provider anthropic
     uv run r7_chaining.py --replay                     # the trainer's recorded run
 

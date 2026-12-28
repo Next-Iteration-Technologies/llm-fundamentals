@@ -14,7 +14,7 @@ Chat providers (they answer, and judge the answers in LAB chapters 7 and 9):
 
 Embeddings (what the chunks and questions are turned into); only the ones this laptop can use are offered:
   ollama-embed   nomic-embed-text in Ollama, where Ollama is allowed
-  gateway-embed    the gateway's embedding model, if Gateway serves one
+  gateway-embed    the gateway's embedding model, if the gateway serves one
   bge-small      inside Python, ~130 MB from Hugging Face once; works everywhere
   hash           no model: a lexical stand-in
 
@@ -239,15 +239,15 @@ def ask_gateway(text):
     if models:
         embeds = [m for m in models if "embed" in m.lower()]
         chats = [m for m in models if m not in embeds] or models
-        say(f"  Gateway lists {len(models)} models.")
+        say(f"  The gateway lists {len(models)} models.")
         chat_model = pick_model("Chat model (it answers, and judges the answers)", chats, chat_now)
         if not embeds:
             say("\n  None of them looks like an embedding model: pick 0 unless you know one.")
         embed_model = pick_model("Embedding model", embeds or models, embed_now if embeds else None, none=True)
     else:
-        say("  Gateway doesn't list its models here (GET /models): type the names.")
+        say("  The gateway doesn't list its models here (GET /models): type the names.")
         chat_model = ask("  Chat model", chat_now)
-        embed_model = ask("  Embedding model (type - if Gateway has none)", embed_now)
+        embed_model = ask("  Embedding model (type - if the gateway has none)", embed_now)
     text = set_in_block(text, "gateway", "base_url", base)
     text = set_in_block(text, "gateway", "model", chat_model)
     text = set_in_block(text, "gateway-embed", "base_url", base)
@@ -271,7 +271,7 @@ def embed_options(name, text, given=None):
     if name != "gateway":
         out["gateway-embed"] = "only with the gateway provider"
     elif gateway_model in ("", "-", "EMBED-MODEL-NAME"):
-        out["gateway-embed"] = "no Gateway embedding model given"
+        out["gateway-embed"] = "no gateway embedding model given"
     else:
         out["gateway-embed"] = None
     out["bge-small"] = out["hash"] = None
@@ -315,7 +315,7 @@ def choose(name=None, embed=None):
         say(f"\nproviders.toml was older than the lab: added {', '.join(added)}.")
     old_embed = current_default(text, "embed")
 
-    if key_var:  # first, so the Gateway questions can list the gateway's models
+    if key_var:  # first, so the gateway questions can list the gateway's models
         say("")
         ask_key(key_var)
     if name == "gateway":

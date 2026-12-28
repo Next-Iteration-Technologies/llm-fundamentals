@@ -330,7 +330,7 @@ Similar to a story map, but one level higher. Teams put sticky notes on a wall: 
 | E7 | Authorization – checked on every call | Security | Pilot |
 | E8 | Guardrails – scope, injection, hand-off | Security | Pilot |
 | E9 | PII redaction – mask before model | Privacy | Pilot |
-| E10 | Model gateway – Gateway or local model | Platform | GA |
+| E10 | Model gateway – hosted or local model | Platform | GA |
 | E11 | Observability – logging, traces, evaluation, cost | Operations | GA |
 | E12 | Edge layer – WAF, rate limits | Operations | GA |
 

@@ -7,7 +7,7 @@
 **Priority**: High
 **Status**: Draft
 
-> Sources: `demand/context/business-context.md`. *(TBD)* = number or decision not yet available. *(to be validated)* = assumption not yet confirmed.
+> Sources: `sdlc/context/business-context.md`. *(TBD)* = number or decision not yet available. *(to be validated)* = assumption not yet confirmed.
 > This epic stands on its own. It does not build on or modify any previously drafted epic.
 
 ---

@@ -16,7 +16,7 @@ embed = "bge-small"       # default embed block: what the chunks and questions a
 # CHAT_MODEL_WHERE=... overrides it.
 
 [gateway]                   # the room's laptops: the company gateway
-kind = "openai"           # Gateway speaks the Azure OpenAI format (api_version below)
+kind = "openai"           # The gateway speaks the Azure OpenAI format (api_version below)
 base_url = "https://gateway.example.internal"      # the host only, no /v1
 base_url_env = "GATEWAY_BASE_URL"                  # set in .env (e.g. the test gateway): wins over base_url
 model = "MODEL-NAME"      # the deployment name; `agent` needs a model that calls tools

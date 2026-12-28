@@ -3,7 +3,7 @@ DAS chatbot: Coordinator + Handoff multi-agent flow for Priya's request (docs/ag
 
     uv run main.py                 live, agents driven by the Gateway LLM (LLM_GATEWAY_* in .env); prompts for your question
     uv run main.py --message "…"   live, ask this question without prompting
-    uv run main.py --offline       same flow with replayed model decisions, no Gateway needed
+    uv run main.py --offline       same flow with replayed model decisions, no gateway needed
     uv run main.py --full          do not truncate tool results / payloads in the trace
     uv run main.py --show-prompts  also print every system prompt and full message list
 
@@ -39,7 +39,7 @@ def show_replies(replies: list[tuple[str, str]], tracer: Tracer) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--message", help="ask this instead of prompting for the first question")
-    parser.add_argument("--offline", action="store_true", help="replay scripted model decisions instead of calling Gateway")
+    parser.add_argument("--offline", action="store_true", help="replay scripted model decisions instead of calling the gateway")
     parser.add_argument("--once", action="store_true", help="exit after the first request (no follow-up prompt)")
     parser.add_argument("--today", help="scenario date, default 2026-10-30 (or DAS_TODAY)")
     parser.add_argument("--full", action="store_true", help="never truncate payloads in the trace")

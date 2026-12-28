@@ -11,7 +11,7 @@ api_key_env = "ANTHROPIC_API_KEY"
 input_price_per_million = 4.00 # USD, for the cost line in the traces
 
 [gateway]                        # the room's laptops
-kind = "openai"                # Gateway speaks the Azure OpenAI format (api_version below)
+kind = "openai"                # The gateway speaks the Azure OpenAI format (api_version below)
 base_url = "https://gateway.example.internal"      # override with GATEWAY_BASE_URL in .env
 model = "MODEL-NAME"           # the deployment name; override with GATEWAY_MODEL in .env
 api_version = "2024-02-01"     # remove this line for a plain OpenAI-style /v1 endpoint

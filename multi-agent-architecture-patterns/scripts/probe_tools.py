@@ -1,5 +1,5 @@
 """
-Check that the Gateway deployment supports OpenAI-style tool calling (the agents depend on it).
+Check that the gateway deployment supports OpenAI-style tool calling (the agents depend on it).
 
     uv run scripts/probe_tools.py
 """

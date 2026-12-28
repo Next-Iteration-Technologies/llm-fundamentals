@@ -57,7 +57,7 @@ if PROVIDER == "gateway":
     GATEWAY_BASE_URL = os.environ["GATEWAY_BASE_URL"]
     GATEWAY_API_KEY = os.environ["GATEWAY_API_KEY"]
     GATEWAY_MODEL = os.environ.get("GATEWAY_MODEL", "gateway-default")
-    # Gateway is an Azure OpenAI style gateway: the model is in the path. Set
+    # The gateway is Azure OpenAI style: the model is in the path. Set
     # GATEWAY_API_VERSION= (empty) for a plain OpenAI-style /chat/completions endpoint.
     GATEWAY_API_VERSION = os.environ.get("GATEWAY_API_VERSION", "2024-10-21")
 else:

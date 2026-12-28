@@ -260,7 +260,7 @@ It keeps your best way of cutting and searching from Chapter 4, and changes only
 | `bge-base` | The bigger sibling of `bge-small`, also inside Python (downloaded once, about 440 MB) |
 | `gateway-embed` | The company gateway's embedding model, if it has one |
 
-A row your laptop can't run (no Ollama, no Gateway) is left out, and the output says why. You still get at least `hash`, `bge-small` and `bge-base`.
+A row your laptop can't run (no Ollama, no gateway) is left out, and the output says why. You still get at least `hash`, `bge-small` and `bge-base`.
 
 Every chunk has to be turned into numbers again by each model, once. On a laptop that can take a while: the rulebook with `ollama-embed` takes about half an hour, `bge-base` several minutes. The second time, it's saved and takes seconds.
 

@@ -15,7 +15,7 @@ The archive is MOCKED: a few dictionaries in this file stand in for CSP,
 because we have no connection to the real one. The loop doesn't care.
 
 Try it:
-    uv run r6_agent_loop.py --demo                       # Gateway, the default
+    uv run r6_agent_loop.py --demo                       # The gateway, the default
     uv run r6_agent_loop.py --demo --provider anthropic
     uv run r6_agent_loop.py --replay                     # the trainer's recorded run
 

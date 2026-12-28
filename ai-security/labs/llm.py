@@ -120,7 +120,7 @@ def ask(system: str, user: str, max_tokens: int = 800) -> str:
 def _chat_gateway(messages: list[dict], max_tokens: int) -> tuple[str, int, int]:
     base = os.environ["GATEWAY_BASE_URL"].rstrip("/")
     model = model_name()
-    # Gateway is an Azure OpenAI style gateway: the model is in the path. Set
+    # The gateway is Azure OpenAI style: the model is in the path. Set
     # GATEWAY_API_VERSION= (empty) for a plain OpenAI-style /chat/completions endpoint.
     version = os.environ.get("GATEWAY_API_VERSION", "2024-10-21")
     if version:

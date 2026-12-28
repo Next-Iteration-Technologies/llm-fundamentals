@@ -8,7 +8,7 @@
   python rag.py agent "Has Fabrikam complained about the taste of the water before?" [--as employee] [--jira http://localhost:8080] [--dry]
   python rag.py eval [--as-in-set] [--no-rerank] [--semantic-only] [--transform ...] [--naive|--children] [--export runs.jsonl] [--dry]
 
-Every command takes --chat NAME and --embed NAME: blocks from providers.toml (Gateway, Anthropic, Ollama, or hash for no
+Every command takes --chat NAME and --embed NAME: blocks from providers.toml (gateway, Anthropic, Ollama, or hash for no
 model); see providers.example.toml and models.py. LLM_CHAT / LLM_EMBED set them too.
 --dry skips every chat call (prints retrieval only) and falls back to the hashed embedding if the embed model is unreachable.
 CHAT_MODEL_WHERE (local | tenant | external) overrides the chat block's `where`: which data classes the model may read (flow 9).

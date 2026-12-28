@@ -66,7 +66,7 @@ The canonical example used throughout the project (`context/demand.md`) is **the
 3. **Alignment & Triage** — a pre-call brief draws on a similar past demand (DEM-0915: 3.5M invoices, SAP integration, complex, 6 months BRD-to-go-live) as evidence; the Demand Owner decides scope; if complex, both the Tech Architect/TPO and DAS Manager must approve.
 4. **Requirements** — detailed call(s), minutes, BRD/DDS completeness checks against the template, repeated until complete.
 5. **Technical Feasibility** — Product Team assesses with similar-demand evidence supplied by the assistant; TPO gives final approval; BRD/DDS is baselined and frozen.
-6. **Commercials** — cost estimate and final package (BRD, DDS, and DPD **when the demand is finance-related**) assembled using effort data from past demands (local model only); BP accepts or the demand closes.
+6. **Commercials** — cost estimate and final package (BRD, DDS, and FDD **when the demand is finance-related**) assembled using effort data from past demands (local model only); BP accepts or the demand closes.
 7. **Handoff** — SA issued, signature and PO tracked with reminders; Product Team notified to start.
 
 **Every "no" along this journey ends in the same state, "Demand closed," distinguished only by a logged `closed_reason`** (e.g. `out_of_scope`, `not_accepted`, `feasibility_rejected`, `cost_not_accepted`) — there is no separate rejection workflow per decision point.
@@ -116,7 +116,7 @@ There is **no single headline metric** — leadership cares about the following 
 - DAS's funding is mixed: a cost center with a fixed budget, plus some billable/cost-recoverable demands — efficiency gains translate mostly into capacity, partly into direct cost recovery.
 - The DAS Manager's self-approval exemption is permanent operating practice (final authority + small team size), not a temporary gap to be closed as the team grows.
 - **Local model only** is the confirmed, current-state approach for every demand, regardless of domain — a blanket internal risk stance, not tied to one named external obligation. It stays as-is with no near-term need to formalize it into a named policy document or contract reference.
-- **DPD** is a detailed finance-related document, similar in nature to the DDS, and is required **only for finance-related demands** (e.g. financial data archival, as in the Finance Operations/supplier-invoices example) — not a universal deliverable. Its exact acronym expansion is still informal, but scope and purpose are confirmed.
+- **FDD** (Financial Detail Document) is a detailed finance-related document, similar in nature to the DDS, and is required **only for finance-related demands** (e.g. financial data archival, as in the Finance Operations/supplier-invoices example) — not a universal deliverable. Its exact acronym expansion is still informal, but scope and purpose are confirmed.
 - **The SharePoint share-link hand-off is a planned future capability of the Demand Assistant**, not a permanent manual control point. The assistant will generate and send the share link to the Business Partner directly, rather than the Demand Owner doing this by hand — target state only; see `context/TECHNICAL_CONTEXT.md` section 2 for the current manual-only state of `demand_documents.py`.
 
 **Open questions carried forward:**

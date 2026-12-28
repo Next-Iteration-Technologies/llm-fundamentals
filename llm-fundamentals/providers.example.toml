@@ -11,7 +11,7 @@ api_key_env = "ANTHROPIC_API_KEY"
 input_price_per_million = 4.00 # USD, for the cost line in r2 --long
 
 [gateway]                        # the room's laptops
-kind = "openai"                # VERIFY: assumes Gateway speaks the OpenAI chat-completions format
+kind = "openai"                # VERIFY: assumes the gateway speaks the OpenAI chat-completions format
 base_url = "https://gateway.example.internal/v1"   # VERIFY
 model = "MODEL-NAME"           # VERIFY
 api_key_env = "GATEWAY_API_KEY"

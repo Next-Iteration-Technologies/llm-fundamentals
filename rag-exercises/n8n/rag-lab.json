@@ -160,7 +160,7 @@
      "name": "Gateway"
     }
    },
-   "notes": "OpenAI credential with Base URL = Gateway. VERIFY: the model list comes from GET {base}/models; if Gateway has none, type the model name. Swap for Embeddings Ollama on the all-local path."
+   "notes": "OpenAI credential with Base URL = the gateway. VERIFY: the model list comes from GET {base}/models; if the gateway has none, type the model name. Swap for Embeddings Ollama on the all-local path."
   },
   {
    "parameters": {

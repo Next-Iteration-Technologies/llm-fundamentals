@@ -2,7 +2,7 @@
 
 > Status: Draft | Version 0.1 | 2026-11-13
 > Epic: EPIC-DAS-2026-002 (`questionnaire-without-chasing-epic.md`)
-> Source: `demand/context/business-context.md`
+> Source: `sdlc/context/business-context.md`
 > *(TBD)* = not yet available. *(to be validated)* = assumption, not yet confirmed.
 
 ---

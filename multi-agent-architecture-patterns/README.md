@@ -135,7 +135,7 @@ Check that the deployment supports tool calling (the agents depend on it):
 ```
 .venv\Scripts\uv run main.py                  # live: prompts "Priya>" for your question (Enter = sample request), then follow-ups
 uv run main.py --once           # live: one question, no follow-up prompt
-.venv\Scripts\uv run main.py --offline        # same flow with replayed model decisions, no Gateway needed
+.venv\Scripts\uv run main.py --offline        # same flow with replayed model decisions, no gateway needed
 .venv\Scripts\uv run main.py --full           # never truncate payloads in the trace
 .venv\Scripts\uv run main.py --show-prompts   # also print system prompts and full LLM message lists
 .venv\Scripts\uv run main.py --trace-file trace.jsonl --confirm-writes

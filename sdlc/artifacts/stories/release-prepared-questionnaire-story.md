@@ -10,7 +10,7 @@
 **Status**: Draft
 **Estimate**: TBD
 
-> Sources: `demand/artifacts/epics/questionnaire-without-chasing-epic.md` (AC1, AC2, AC9, AC10), `demand/artifacts/epics/questionnaire-without-chasing-functional-spec.md` (§4.1, §4.2, E1–E3, E9), `demand/context/business-context.md` (§7 business rules).
+> Sources: `sdlc/artifacts/epics/questionnaire-without-chasing-epic.md` (AC1, AC2, AC9, AC10), `sdlc/artifacts/epics/questionnaire-without-chasing-functional-spec.md` (§4.1, §4.2, E1–E3, E9), `sdlc/context/business-context.md` (§7 business rules).
 > *(to be validated)* = assumption not yet confirmed. *(TBD)* = value or decision not yet available.
 
 ---

@@ -8,7 +8,7 @@ description the model reads. The model never runs anything. It answers
 result back in the next call. One question, two calls to the model.
 
 Try it:
-    uv run r4_tool_call.py --demo                       # Gateway, the default
+    uv run r4_tool_call.py --demo                       # The gateway, the default
     uv run r4_tool_call.py --demo --provider anthropic
     uv run r4_tool_call.py --demo --provider ollama-chat
     uv run r4_tool_call.py --replay                     # the trainer's recorded run

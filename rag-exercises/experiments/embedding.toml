@@ -1,6 +1,6 @@
 # Phase 4 (LAB chapter 5): would a better embedding model help?
 # We change: the embedding model. We keep: the best chunking and retrieval so far (the best saved retrieval run).
-# A row whose model this laptop can't reach (no Ollama, no Gateway) is left out, and the output says why.
+# A row whose model this laptop can't reach (no Ollama, no gateway) is left out, and the output says why.
 phase = "embedding"
 from = "retrieval"        # the setup to keep: the best run of this phase
 
@@ -21,5 +21,5 @@ name = "bge-base"         # BAAI/bge-base-en-v1.5, the bigger sibling of bge-sma
 embed = "bge-base"
 
 [[rows]]
-name = "gateway-embed"      # the gateway's embedding model, where Gateway serves one
+name = "gateway-embed"      # the gateway's embedding model, where the gateway serves one
 embed = "gateway-embed"

@@ -57,7 +57,7 @@ Models come from `providers.toml` (fallback `providers.example.toml`), keys from
 |---|---|---|
 | `chat = "gateway"` | top of the file | the chat block when no `--chat` / `LLM_CHAT` is given: answers, contextual prefixes, query rewrites, the judge, the agent |
 | `embed = "gateway-embed"` | top of the file | the embed block when no `--embed` / `LLM_EMBED` is given |
-| `kind` | every block | `anthropic` (official SDK), `openai` (any OpenAI-compatible endpoint: Gateway), `ollama`, or `hash` (no model, embed only) |
+| `kind` | every block | `anthropic` (official SDK), `openai` (any OpenAI-compatible endpoint: the gateway), `ollama`, or `hash` (no model, embed only) |
 | `base_url`, `model`, `api_key_env` | openai, ollama | the endpoint, the model name, the environment variable that holds the key |
 | `where` | chat blocks | `local`, `tenant` or `external`: where the model runs, hence `MAY_READ` (flow 9.4). `CHAT_MODEL_WHERE` overrides it; a block without `where` counts as `external`. |
 | `timeout`, `temperature`, `think`, `effort` | optional | per block; `LLM_TIMEOUT` is the env fallback for the timeout |
