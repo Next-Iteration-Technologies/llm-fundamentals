@@ -90,7 +90,7 @@ uv run step13_logging_traces.py --golden
 ### GitHub Copilot in VS Code
 
 Copy `clients/vscode-mcp.json` to `.vscode/mcp.json` at the root of the repo.
-Open the MCP tools panel in VS Code: the `loda-archive` server appears automatically.
+Open the MCP tools panel in VS Code: the `das-archive` server appears automatically.
 Ask Copilot Chat: "Where is invoice 1234?" and watch it call `search_document`.
 
 ### n8n
@@ -140,7 +140,7 @@ Ask Copilot Chat: "Where is invoice 1234?" and watch it call `search_document`.
 | `step9_mcp_server_secure.py` | The secure MCP server (used by step 9 onwards) | Blue / green core |
 | `archive.py` | The mock archive (extended with `list_workspace_access`, `find_user`) | Blue |
 | `data/golden_questions.json` | Eight golden questions for the evaluation run | |
-| `clients/vscode-mcp.json` | VS Code MCP config: point Copilot at the LoDA server | |
+| `clients/vscode-mcp.json` | VS Code MCP config: point Copilot at the DAS server | |
 | `traces/` | JSONL traces (created at runtime, not committed) | |
 | `conversations.db` | SQLite store (created at runtime, not committed) | |
 | `tests/` | 40 tests: `uv run pytest` | |
