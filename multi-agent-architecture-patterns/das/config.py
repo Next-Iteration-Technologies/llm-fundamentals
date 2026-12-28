@@ -1,7 +1,7 @@
 """
 Settings, read only from the environment (or the project's .env file).
 
-The LLM comes from the MB Nexus portal, configured with the LLM_FAST_* variables.
+The LLM comes from the enterprise gateway, configured with the LLM_GATEWAY_* variables.
 Nothing is hardcoded: a missing variable is reported by name, never by value.
 """
 
@@ -44,18 +44,18 @@ class LLMSettings:
 
 def llm_settings() -> LLMSettings:
     load_env_file()
-    required = ("LLM_FAST_MODEL", "LLM_FAST_API_URL", "LLM_FAST_API_KEY")
+    required = ("LLM_GATEWAY_MODEL", "LLM_GATEWAY_API_URL", "LLM_GATEWAY_API_KEY")
     missing = [name for name in required if not os.environ.get(name)]
     if missing:
         raise ConfigError(
             f"Missing {', '.join(missing)}. Set them in .env (see .env.example) or run with --offline."
         )
     return LLMSettings(
-        provider=os.environ.get("LLM_FAST_PROVIDER", "nexus"),
-        model=os.environ["LLM_FAST_MODEL"],
-        api_url=os.environ["LLM_FAST_API_URL"],
-        api_key=os.environ["LLM_FAST_API_KEY"],
-        api_version=os.environ.get("LLM_FAST_API_VERSION") or None,
+        provider=os.environ.get("LLM_GATEWAY_PROVIDER", "gateway"),
+        model=os.environ["LLM_GATEWAY_MODEL"],
+        api_url=os.environ["LLM_GATEWAY_API_URL"],
+        api_key=os.environ["LLM_GATEWAY_API_KEY"],
+        api_version=os.environ.get("LLM_GATEWAY_API_VERSION") or None,
     )
 
 

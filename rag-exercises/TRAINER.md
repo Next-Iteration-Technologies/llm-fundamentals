@@ -195,8 +195,8 @@ Time on the build machine (Intel Mac, CPU only) to embed the D&D recursive chunk
 bge-small about 4 min, hash a few seconds. After that, both are cached and a rerun takes seconds.
 
 Where Ollama isn't allowed (often the students' laptops), the nomic row is left out with its reason, and `bge-base`
-(BAAI/bge-base-en-v1.5, the bigger bge) is the "better model" row instead; with Nexus embeddings there is also a
-`nexus-embed` row. Those rows are not measured here yet: run them before quoting numbers.
+(BAAI/bge-base-en-v1.5, the bigger bge) is the "better model" row instead; with Gateway embeddings there is also a
+`gateway-embed` row. Those rows are not measured here yet: run them before quoting numbers.
 
 **Talking points**
 - A real model doubles D&D's scores over the word-matching stand-in. That's the size of "meaning, not words".

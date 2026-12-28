@@ -423,7 +423,7 @@ if vendor and difflib.SequenceMatcher(None, vendor.split()[0].lower(), first_wor
     messages.append({"role": "user", "content": f"&lt;tool_result&gt;{json.dumps(result)}&lt;/tool_result&gt;"})
 raise RuntimeError(f"{label} did not finish within {max_steps} steps")</code></pre>
   </figure>
-  <p>Each agent only gets the tools for its job, and every tool result is wrapped and marked as data. The model chooses the steps; code runs them. The same loop works with Nexus or Claude: one setting in <code>.env</code>, <code>LLM_PROVIDER</code>, picks the provider.</p>
+  <p>Each agent only gets the tools for its job, and every tool result is wrapped and marked as data. The model chooses the steps; code runs them. The same loop works with Gateway or Claude: one setting in <code>.env</code>, <code>LLM_PROVIDER</code>, picks the provider.</p>
   <div class="map"><a href="../../labs/shared.py">labs/shared.py · run_agent · _chat</a><a href="../../.env.example">.env.example · LLM_PROVIDER</a></div>
 </section>
 
@@ -665,7 +665,7 @@ $ python labs/01b_sequential_agents_hardened.py --resume 20261028-233633 --from 
       <tr><td>Stricter wins, skipped means blocked, export or ticket</td><td>same file</td><td><code>access_and_action</code>, <code>carry_out</code></td></tr>
       <tr><td>Hidden text kept away from the reply</td><td>same file</td><td><code>safe_label</code></td></tr>
       <tr><td>The agent loop, tool results as data</td><td><a href="../../labs/shared.py">labs/shared.py</a></td><td><code>run_agent</code></td></tr>
-      <tr><td>Choosing Nexus or Claude</td><td><a href="../../labs/shared.py">labs/shared.py</a>, <a href="../../.env.example">.env.example</a></td><td><code>LLM_PROVIDER</code>, <code>_chat</code></td></tr>
+      <tr><td>Choosing Gateway or Claude</td><td><a href="../../labs/shared.py">labs/shared.py</a>, <a href="../../.env.example">.env.example</a></td><td><code>LLM_PROVIDER</code>, <code>_chat</code></td></tr>
       <tr><td>Cost per agent</td><td><a href="../../labs/shared.py">labs/shared.py</a></td><td><code>USAGE</code>, <code>print_usage</code></td></tr>
       <tr><td>Typed handoffs and invariants</td><td><a href="../../labs/01b_sequential_agents_hardened.py">labs/01b_sequential_agents_hardened.py</a></td><td><code>IntakeOut</code>, <code>check_retrieval</code>, <code>check_policy</code></td></tr>
       <tr><td>Grounding check</td><td>same file</td><td><code>grounding_check</code>, <code>hold_ungrounded</code></td></tr>
@@ -680,7 +680,7 @@ python labs/01b_sequential_agents_hardened.py
 python labs/01b_sequential_agents_hardened.py --demo-broken-handoff
 python labs/01b_sequential_agents_hardened.py --stop-after retrieval
 python labs/01b_sequential_agents_hardened.py --resume &lt;order_id&gt;</code></pre>
-  <p>Set <code>LLM_PROVIDER</code> to <code>nexus</code> or <code>anthropic</code> in <code>.env</code> first. With uv installed, use <code>uv run</code> in place of <code>python</code>.</p>
+  <p>Set <code>LLM_PROVIDER</code> to <code>gateway</code> or <code>anthropic</code> in <code>.env</code> first. With uv installed, use <code>uv run</code> in place of <code>python</code>.</p>
 </section>
 
 <!-- 15 -->

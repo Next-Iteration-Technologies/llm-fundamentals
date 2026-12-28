@@ -1,4 +1,4 @@
-"""Which model rag.py talks to: Nexus (OpenAI-compatible), Anthropic, Ollama, or no model at all.
+"""Which model rag.py talks to: Gateway (OpenAI-compatible), Anthropic, Ollama, or no model at all.
 
 Blocks come from providers.toml (fallback providers.example.toml), keys from .env or the environment.
 Same shape as ai-application-architecture/llm_client.py in the earlier track, without demo and replay.
@@ -40,7 +40,7 @@ def no_paid_api(name, b):
 
 
 def load_env_file():
-    """Read keys like NEXUS_API_KEY from .env in this folder. A variable already set wins."""
+    """Read keys like GATEWAY_API_KEY from .env in this folder. A variable already set wins."""
     env_file = HERE / ".env"
     if not env_file.exists():
         return
@@ -117,7 +117,7 @@ def base_url(b):
 def _post(b, path, payload, timeout, label):
     import httpx
     url = base_url(b)
-    if b.get("api_version") and b["kind"] == "openai":  # Azure OpenAI style gateway (Nexus): the model is in the path
+    if b.get("api_version") and b["kind"] == "openai":  # Azure OpenAI style gateway (Gateway): the model is in the path
         path = f"/openai/deployments/{b['model']}{path}?api-version={b['api_version']}"
     try:
         key = _api_key(b)

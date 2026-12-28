@@ -2,8 +2,8 @@
 Shared helpers for the multi-agent-pattern labs.
 
 Every lab talks to one model provider, picked by LLM_PROVIDER in .env:
-  nexus      (default) the company gateway: NEXUS_BASE_URL, NEXUS_API_KEY,
-             optionally NEXUS_MODEL and NEXUS_API_VERSION
+  gateway      (default) the company gateway: GATEWAY_BASE_URL, GATEWAY_API_KEY,
+             optionally GATEWAY_MODEL and GATEWAY_API_VERSION
   anthropic  Claude via the Anthropic SDK: ANTHROPIC_API_KEY, optionally
              ANTHROPIC_MODEL
 Nothing is hardcoded, so each laptop in the room can point at its own model.
@@ -40,8 +40,8 @@ def _load_env_file() -> None:
 
 _load_env_file()
 
-PROVIDER = os.environ.get("LLM_PROVIDER", "nexus").strip().lower()
-_REQUIRED = {"nexus": ("NEXUS_BASE_URL", "NEXUS_API_KEY"), "anthropic": ("ANTHROPIC_API_KEY",)}
+PROVIDER = os.environ.get("LLM_PROVIDER", "gateway").strip().lower()
+_REQUIRED = {"gateway": ("GATEWAY_BASE_URL", "GATEWAY_API_KEY"), "anthropic": ("ANTHROPIC_API_KEY",)}
 if PROVIDER not in _REQUIRED:
     sys.exit(f"LLM_PROVIDER={PROVIDER!r} is not known. Use one of: {', '.join(_REQUIRED)}.")
 _MISSING = [name for name in _REQUIRED[PROVIDER] if not os.environ.get(name)]
@@ -51,15 +51,15 @@ if _MISSING:
         "(see .env.example) or export them before running a lab."
     )
 
-if PROVIDER == "nexus":
+if PROVIDER == "gateway":
     import httpx
 
-    NEXUS_BASE_URL = os.environ["NEXUS_BASE_URL"]
-    NEXUS_API_KEY = os.environ["NEXUS_API_KEY"]
-    NEXUS_MODEL = os.environ.get("NEXUS_MODEL", "nexus-default")
-    # Nexus is an Azure OpenAI style gateway: the model is in the path. Set
-    # NEXUS_API_VERSION= (empty) for a plain OpenAI-style /chat/completions endpoint.
-    NEXUS_API_VERSION = os.environ.get("NEXUS_API_VERSION", "2024-10-21")
+    GATEWAY_BASE_URL = os.environ["GATEWAY_BASE_URL"]
+    GATEWAY_API_KEY = os.environ["GATEWAY_API_KEY"]
+    GATEWAY_MODEL = os.environ.get("GATEWAY_MODEL", "gateway-default")
+    # Gateway is an Azure OpenAI style gateway: the model is in the path. Set
+    # GATEWAY_API_VERSION= (empty) for a plain OpenAI-style /chat/completions endpoint.
+    GATEWAY_API_VERSION = os.environ.get("GATEWAY_API_VERSION", "2024-10-21")
 else:
     import anthropic
 
@@ -75,7 +75,7 @@ _USAGE_LOCK = threading.Lock()
 def _chat(messages: list[dict], label: str = "") -> str:
     """One chat call. messages[0] is the system prompt, then user/assistant turns."""
     started = time.perf_counter()
-    text, tokens_in, tokens_out = (_chat_anthropic if PROVIDER == "anthropic" else _chat_nexus)(messages)
+    text, tokens_in, tokens_out = (_chat_anthropic if PROVIDER == "anthropic" else _chat_gateway)(messages)
     with _USAGE_LOCK:  # agents may run in parallel threads
         entry = USAGE.setdefault(label or "(unlabelled)", {"calls": 0, "in": 0, "out": 0, "seconds": 0.0})
         entry["calls"] += 1
@@ -112,16 +112,16 @@ def _chat_anthropic(messages: list[dict]) -> tuple[str, int, int]:
     return text, response.usage.input_tokens, response.usage.output_tokens
 
 
-def _chat_nexus(messages: list[dict]) -> tuple[str, int, int]:
-    base = NEXUS_BASE_URL.rstrip("/")
-    if NEXUS_API_VERSION:
-        url = f"{base}/openai/deployments/{NEXUS_MODEL}/chat/completions?api-version={NEXUS_API_VERSION}"
+def _chat_gateway(messages: list[dict]) -> tuple[str, int, int]:
+    base = GATEWAY_BASE_URL.rstrip("/")
+    if GATEWAY_API_VERSION:
+        url = f"{base}/openai/deployments/{GATEWAY_MODEL}/chat/completions?api-version={GATEWAY_API_VERSION}"
     else:
         url = base + "/chat/completions"
     response = httpx.post(
         url,
-        headers={"Authorization": f"Bearer {NEXUS_API_KEY}"},
-        json={"model": NEXUS_MODEL, "messages": messages},
+        headers={"Authorization": f"Bearer {GATEWAY_API_KEY}"},
+        json={"model": GATEWAY_MODEL, "messages": messages},
         timeout=120,
     )
     response.raise_for_status()

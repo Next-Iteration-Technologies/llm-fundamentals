@@ -57,7 +57,7 @@ Without `--demo` you type the lines yourself; with `--demo` the program types th
 
 R0 needs a local base model (Ollama), so most of you will run it with `--replay`.
 
-R4 runs on Nexus unless you name another provider: `--provider anthropic`, or `--provider ollama-chat` for a local model that can call tools. Add `--no-tools` to ask the same questions with no tools offered. The weather comes from [Open-Meteo](https://open-meteo.com), free and without a key.
+R4 runs on Gateway unless you name another provider: `--provider anthropic`, or `--provider ollama-chat` for a local model that can call tools. Add `--no-tools` to ask the same questions with no tools offered. The weather comes from [Open-Meteo](https://open-meteo.com), free and without a key.
 
 R6 talks to a **mock archive**: a few documents, access lists and workspace owners written into `r6_agent_loop.py`. There is no connection to CSP. The loop works the same way whatever sits behind the tools. Each pass is labelled THINK (the model picks a tool or answers), ACT (our code runs it) and OBSERVE (our code adds the result to the conversation). The last line counts the passes.
 
@@ -109,7 +109,7 @@ Read it every time:
 | `request_view.py` | The printout |
 | `llm_client.py` | Which model is used, and how recording and replay work. You don't need to open it |
 | `check_setup.py` | The laptop check |
-| `providers.example.toml` | Model settings (Anthropic, an OpenAI-compatible service such as Nexus, Ollama) |
+| `providers.example.toml` | Model settings (Anthropic, an OpenAI-compatible service such as Gateway, Ollama) |
 | `recordings/` | The trainer's recorded answers, used by `--replay` |
 
 Every round also accepts `--provider NAME`, which picks a block from `providers.toml`. `--model NAME` keeps that provider but uses another of its models.

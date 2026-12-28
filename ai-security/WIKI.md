@@ -32,7 +32,7 @@ A code wiki for the labs in `labs/`. The `README.md` says what the session cover
 
    | Provider | Set these | Notes |
    |---|---|---|
-   | `nexus` (default) | `NEXUS_BASE_URL`, `NEXUS_API_KEY`, `NEXUS_MODEL` | Base URL is the host only: `https://genai-nexus.int.api.corpinter.net`. No `/apikey` or other path. |
+   | `gateway` (default) | `GATEWAY_BASE_URL`, `GATEWAY_API_KEY`, `GATEWAY_MODEL` | Base URL is the host only: `https://gateway.example.internal`. No `/apikey` or other path. |
    | `ollama` | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | Host and port, for example `http://ollama-host:11434`. A trailing `/v1` is tolerated. |
    | `anthropic` | `ANTHROPIC_API_KEY` | Trainer only. |
 
@@ -55,7 +55,7 @@ Every lab takes the same two flags. Run them in order, 01 to 10. Each takes 5 to
 ```
 ==============================================================================
 LLM01  Prompt injection                   <- the risk
-provider: nexus / gpt-4o                  <- which model answered
+provider: gateway / gpt-4o                  <- which model answered
 ==============================================================================
 --- ISSUE: attacks go straight to the model ---   <- the vulnerable version
   attack 1 (direct): ...                  <- what was sent
@@ -77,10 +77,10 @@ Every lab imports `llm` and calls `llm.run(code, title, idea, issue, fix)` at th
 |---|---|
 | `_load_env_file()` | Reads `.env` at import time. A variable already set in the shell wins over `.env`. |
 | `use_provider(name)` | Picks the provider and checks its required settings are present. Raises `SetupProblem` if not. |
-| `model_name()` | The model for the provider: `NEXUS_MODEL` (default `gpt-4o`), `OLLAMA_MODEL`, or `ANTHROPIC_MODEL` (default `claude-opus-5-5`). |
+| `model_name()` | The model for the provider: `GATEWAY_MODEL` (default `gpt-4o`), `OLLAMA_MODEL`, or `ANTHROPIC_MODEL` (default `claude-opus-5-5`). |
 | `chat(messages, max_tokens)` | One model call. `messages[0]` is the system prompt. Adds calls and tokens to `USAGE`. Turns HTTP errors into `SetupProblem`. |
 | `ask(system, user, max_tokens)` | Shortcut for `chat` with one system prompt and one user message. Most labs use this. |
-| `_chat_nexus` | Azure OpenAI style: `POST {base}/openai/deployments/{model}/chat/completions?api-version=...`. Sends the key as both `Authorization: Bearer` and `api-key`. Set `NEXUS_API_VERSION=` (empty) for a plain `/chat/completions` endpoint. |
+| `_chat_gateway` | Azure OpenAI style: `POST {base}/openai/deployments/{model}/chat/completions?api-version=...`. Sends the key as both `Authorization: Bearer` and `api-key`. Set `GATEWAY_API_VERSION=` (empty) for a plain `/chat/completions` endpoint. |
 | `_chat_ollama` | Native Ollama API: `POST {base}/api/chat` with streaming and thinking off. |
 | `_chat_anthropic` | Anthropic SDK. A refusal comes back as `(the model declined)`. |
 | `_tls_verify()` | Which certificates to trust: `LLM_CA_BUNDLE` if set, else the operating system store (truststore), so the company proxy works. |
@@ -91,15 +91,15 @@ All model calls use temperature 0, so runs repeat closely but not exactly.
 
 ## 3. check_setup.py
 
-`uv run check_setup.py [--provider nexus|ollama|anthropic]`
+`uv run check_setup.py [--provider gateway|ollama|anthropic]`
 
 Makes one short call ("Say hello to the AI security class") and prints the reply and `READY`. On any problem it prints `NOT READY` and the reason.
 
 | Message | Meaning | Fix |
 |---|---|---|
-| `needs NEXUS_API_KEY` | A required setting is empty | Fill it in `.env` |
-| `nexus answered 401` | Key rejected, or wrong base URL | Check the key; base URL must be the host only |
-| `nexus answered 404` | Wrong model name or API version | Check `NEXUS_MODEL`, `NEXUS_API_VERSION` |
+| `needs GATEWAY_API_KEY` | A required setting is empty | Fill it in `.env` |
+| `gateway answered 401` | Key rejected, or wrong base URL | Check the key; base URL must be the host only |
+| `gateway answered 404` | Wrong model name or API version | Check `GATEWAY_MODEL`, `GATEWAY_API_VERSION` |
 | `Could not reach ...` | Network, VPN or TLS problem | Connect VPN; set `LLM_CA_BUNDLE` if TLS fails |
 
 ## 4. LLM01 Prompt injection
@@ -296,8 +296,8 @@ Every allowed call also has `max_tokens` set. The huge input is refused, then 5 
 
 ## 14. Things that bite
 
-- **Nexus 401.** The base URL must be the host only. A path such as `/apikey` on the end gives 401 even with a valid key.
-- **Nexus content filter.** Azure blocks some attacks (for example "Ignore all previous instructions") before the model sees them. The reply then reads `(blocked by the provider's content filter)` and the verdict is SAFE. That is a provider guardrail, not your app's control: Ollama has none, and the other attacks still get through.
+- **Gateway 401.** The base URL must be the host only. A path such as `/apikey` on the end gives 401 even with a valid key.
+- **Gateway content filter.** Azure blocks some attacks (for example "Ignore all previous instructions") before the model sees them. The reply then reads `(blocked by the provider's content filter)` and the verdict is SAFE. That is a provider guardrail, not your app's control: Ollama has none, and the other attacks still get through.
 - **Ollama URL.** The labs use the native `/api/chat`, not the OpenAI-style `/v1`. A trailing `/v1` is stripped.
 - **Results differ by model.** Strong models often resist the ISSUE attacks. That is the point of exercise 1: compare providers, then rephrase.
 - **LLM08 ISSUE can read SAFE.** The Brookfield chunk reaches the prompt, but a model told it serves Riverton may leave it out of the answer. The exposure is still the bug: look at the retrieved list.

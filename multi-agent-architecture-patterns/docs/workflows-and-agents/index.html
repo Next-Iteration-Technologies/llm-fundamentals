@@ -308,7 +308,7 @@ p.c { font-size: 14px; color: var(--ink-soft); }
     </figure>
     <ul>
       <li><strong>Tools are plain functions.</strong> Their signature and docstring are the description the model reads.</li>
-      <li><strong>The protocol is JSON in the prompt</strong>, not a provider's native tool API, so it works the same on Nexus and Claude.</li>
+      <li><strong>The protocol is JSON in the prompt</strong>, not a provider's native tool API, so it works the same on Gateway and Claude.</li>
       <li><strong><code>validate</code> is how code gets the last word.</strong> If an agent skips a check, it gets the error back and tries again.</li>
       <li>Tool errors are sent back to the model too, so a bad call doesn't crash the run.</li>
     </ul>
@@ -404,10 +404,10 @@ p.c { font-size: 14px; color: var(--ink-soft); }
   <div class="two">
     <figure>
       <figcaption>1 · .env (copy .env.example)</figcaption>
-      <pre class="cmd">LLM_PROVIDER=nexus        <span class="c"># or: anthropic</span>
-NEXUS_BASE_URL=...
-NEXUS_API_KEY=...
-NEXUS_MODEL=...
+      <pre class="cmd">LLM_PROVIDER=gateway        <span class="c"># or: anthropic</span>
+GATEWAY_BASE_URL=...
+GATEWAY_API_KEY=...
+GATEWAY_MODEL=...
 ANTHROPIC_API_KEY=...     <span class="c"># only for anthropic</span></pre>
     </figure>
     <figure>
@@ -429,7 +429,7 @@ uv run labs/wf06_agent.py</pre>
   <div class="tbl"><table>
     <thead><tr><th>File</th><th>What's in it</th></tr></thead>
     <tbody>
-      <tr><th>labs/shared.py</th><td>the LLM call (Nexus or Claude), <code>run_agent</code>, <code>print_usage</code></td></tr>
+      <tr><th>labs/shared.py</th><td>the LLM call (Gateway or Claude), <code>run_agent</code>, <code>print_usage</code></td></tr>
       <tr><th>labs/wf_tools.py</th><td>every tool: office facts, plain-language checks, employees, help articles, papers, search, café prices, arithmetic</td></tr>
       <tr><th>labs/wf_writers.py</th><td>the email, chat and FAQ writer agents used by 02, with their validators</td></tr>
       <tr><th>data/workflows/</th><td>27 office-move facts, a style guide, 6 employees, 15 help articles, 9 papers, 12 search results, café catalog</td></tr>

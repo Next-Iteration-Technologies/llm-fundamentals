@@ -15,7 +15,7 @@ The archive is MOCKED: a few dictionaries in this file stand in for CSP,
 because we have no connection to the real one. The loop doesn't care.
 
 Try it:
-    uv run r6_agent_loop.py --demo                       # Nexus, the default
+    uv run r6_agent_loop.py --demo                       # Gateway, the default
     uv run r6_agent_loop.py --demo --provider anthropic
     uv run r6_agent_loop.py --replay                     # the trainer's recorded run
 
@@ -126,7 +126,7 @@ TOOLS = [  # THE TOOLS: sent with every call, like the system prompt
 
 
 def run_chat():
-    llm = llm_client.Session("r6_agent_loop", DEMO_LINES, default_provider="nexus", replay_provider="anthropic")
+    llm = llm_client.Session("r6_agent_loop", DEMO_LINES, default_provider="gateway", replay_provider="anthropic")
     offered = ", ".join(tool["name"] for tool in TOOLS)
     print(f"Archive assistant with tools ({offered}) on {llm.provider_name}. Type 'exit' to stop.\n")
 

@@ -16,7 +16,7 @@ On macOS, type `python3` instead of `python`, here and in every command below.
 The script asks two things: which model **answers** (and judges the answers in LAB chapters 7 and 9), and which model **embeds**. To skip the questions, name them:
 
 ```
-python setup.py nexus                     # students: Nexus answers; you pick the embedding from what this laptop has
+python setup.py gateway                     # students: Gateway answers; you pick the embedding from what this laptop has
 python setup.py anthropic ollama-embed    # trainer: Claude answers, Ollama embeds
 ```
 
@@ -24,7 +24,7 @@ The script creates a virtual environment in `.venv`, installs the packages (a fe
 
 | Chat provider | What it is | Judge | Asks for |
 |---|---|---|---|
-| `nexus` | The company gateway (students) | Nexus | `NEXUS_API_KEY`, base URL, then the chat and embedding model, picked from the gateway's list (typed if it doesn't list them; none is fine) |
+| `gateway` | The company gateway (students) | Gateway | `GATEWAY_API_KEY`, base URL, then the chat and embedding model, picked from the gateway's list (typed if it doesn't list them; none is fine) |
 | `anthropic` | Claude (the trainer's key) | Opus; Sonnet answers | `ANTHROPIC_API_KEY` |
 | `ollama` | A local model | the same model | Nothing; Ollama must be running |
 | `offline` | No model: retrieval only | none | Nothing; add `--dry` to every command |
@@ -32,7 +32,7 @@ The script creates a virtual environment in `.venv`, installs the packages (a fe
 | Embedding | What it is | Offered when |
 |---|---|---|
 | `ollama-embed` | `nomic-embed-text` in Ollama | Ollama answers (the script offers to pull the model) |
-| `nexus-embed` | The gateway's embedding model | Chat is `nexus` and you picked an embedding model (then it's the default) |
+| `gateway-embed` | The gateway's embedding model | Chat is `gateway` and you picked an embedding model (then it's the default) |
 | `bge-small` | Inside Python, ~130 MB from Hugging Face once | Always |
 | `hash` | No model: a lexical stand-in | Always |
 
@@ -47,7 +47,7 @@ python rag.py ingest
 python rag.py ask "why did we drop vendor A?"
 ```
 
-Qdrant runs in-process (local path mode, `python/.store/`): no server needed. How the code works, stage by stage: `python/WIKI.md`. The first `ask` downloads the reranker `BAAI/bge-reranker-base` (~1.1 GB); add `--no-rerank` to skip it. With Nexus an answer takes a few seconds; on a laptop CPU with Ollama 10 s (3B model) to several minutes (8B thinking model).
+Qdrant runs in-process (local path mode, `python/.store/`): no server needed. How the code works, stage by stage: `python/WIKI.md`. The first `ask` downloads the reranker `BAAI/bge-reranker-base` (~1.1 GB); add `--no-rerank` to skip it. With Gateway an answer takes a few seconds; on a laptop CPU with Ollama 10 s (3B model) to several minutes (8B thinking model).
 
 **No key, no model?** Every command takes `--dry`: no chat calls, and the hashed (lexical) embedding stands in for the embed model. Retrieval, ranks and Recall/MRR still work; semantic matches ("users can't find archived files" → KI-014) get weaker. A `--dry` run withholds nothing, since no model reads anything.
 
@@ -64,11 +64,11 @@ python setup.py provider
 python setup.py provider ollama
 ```
 
-`providers.toml` holds one block per model: `nexus` and `nexus-embed` (default), `anthropic`, `ollama` and `ollama-embed`, `hash` (no model). `python setup.py provider` sets the two defaults at the top of the file. One command can still use another block with `--chat NAME --embed NAME`, or with `LLM_CHAT` / `LLM_EMBED`. Each chat block carries `where` (local, tenant, external), which is the data-class policy of E9. Anthropic has no embeddings endpoint, so `--chat anthropic` pairs with `--embed nexus-embed`, `ollama-embed` or `hash`. The index remembers which embed block built it; query it with the same one, or re-ingest. The setup script says so when a switch changes the embed block.
+`providers.toml` holds one block per model: `gateway` and `gateway-embed` (default), `anthropic`, `ollama` and `ollama-embed`, `hash` (no model). `python setup.py provider` sets the two defaults at the top of the file. One command can still use another block with `--chat NAME --embed NAME`, or with `LLM_CHAT` / `LLM_EMBED`. Each chat block carries `where` (local, tenant, external), which is the data-class policy of E9. Anthropic has no embeddings endpoint, so `--chat anthropic` pairs with `--embed gateway-embed`, `ollama-embed` or `hash`. The index remembers which embed block built it; query it with the same one, or re-ingest. The setup script says so when a switch changes the embed block.
 
 ## Exercises
 
-Each exercise names its flow. Expected results were checked on the hashed fallback embedding (`--dry`); with a real embedding model (Nexus or `nomic-embed-text`) the semantic side gets better, the shape stays the same. Where a result depends on which chat model answered, the paragraph says which one was used; Nexus and Claude will differ in wording and sometimes in the tool they pick.
+Each exercise names its flow. Expected results were checked on the hashed fallback embedding (`--dry`); with a real embedding model (Gateway or `nomic-embed-text`) the semantic side gets better, the shape stays the same. Where a result depends on which chat model answered, the paragraph says which one was used; Gateway and Claude will differ in wording and sometimes in the tool they pick.
 
 ### E1. Chunking two ways (flow 2)
 
@@ -116,7 +116,7 @@ Measured on the hashed fallback (Recall@5 / MRR over 17 questions): naive semant
 
 The golden set's g05 and g14 must be refused; `eval` without `--dry` reports `refused=True/False` for them.
 
-RAGAS (optional): `pip install ragas langchain-openai` (Nexus: `ChatOpenAI` and `OpenAIEmbeddings` with `base_url`), or `langchain-anthropic` / `langchain-ollama`, then load `runs.jsonl` as a dataset and run `ragas.evaluate` with `faithfulness`, `answer_relevancy`, `context_precision`, using those wrappers as the judge and embeddings (see the RAGAS docs for the wrapper classes of your version).
+RAGAS (optional): `pip install ragas langchain-openai` (Gateway: `ChatOpenAI` and `OpenAIEmbeddings` with `base_url`), or `langchain-anthropic` / `langchain-ollama`, then load `runs.jsonl` as a dataset and run `ragas.evaluate` with `faithfulness`, `answer_relevancy`, `context_precision`, using those wrappers as the judge and embeddings (see the RAGAS docs for the wrapper classes of your version).
 
 ### E5. Jira: stale index vs live tool (flows 6.9 and 8)
 
@@ -154,7 +154,7 @@ Expected: Priya gets her OneDrive note at rank 1 (c25: stop the worker, clear th
 
 ### E7. Workflow → agent (flow 8.3)
 
-Start the Jira mock (`python jira-mock/server.py` from the `rag-exercises` folder). The agent needs a model with tool calling: Nexus (VERIFY that the model exposes tools), Claude, or on Ollama `llama3.2:3b` works and `qwen2.5:7b` or `qwen3:8b` choose better.
+Start the Jira mock (`python jira-mock/server.py` from the `rag-exercises` folder). The agent needs a model with tool calling: Gateway (VERIFY that the model exposes tools), Claude, or on Ollama `llama3.2:3b` works and `qwen2.5:7b` or `qwen3:8b` choose better.
 
 ```
 python rag.py agent "Has Fabrikam Legal reported search returning nothing before, what did we do, and is anything open?" --dry
@@ -162,7 +162,7 @@ python rag.py agent "Has Fabrikam Legal reported search returning nothing before
 python rag.py agent "Is vendor B's pricing answer still open?"
 ```
 
-The model gets three tools, the ones flow 8.3 names: `search_docs(query, source_type, platform)`, `find_tickets(tenant)`, `jira_search(jql)`. Each call prints with its arguments and what came back. With `--dry` there is no model to choose, so the fixed workflow runs every tool every time, with a JQL guessed from the question: compare its calls with the agent's. Watch the JQL the model writes. The paragraph that follows was observed with local Ollama models; Nexus and Claude will differ. On the vendor B question, `llama3.2:3b` wrote `status != Done`, which filtered out POC-12 (Done), and it then answered from POC-13. The tool was right; the argument hid the answer. That's the cost line on the slide: less predictable. On g12, `qwen3:8b` called `find_tickets("Fabrikam Legal")` (TCK-4433, TCK-4471, TCK-4512 among six) and `jira_search` (nothing open), which is the plan on the slide. `llama3.2:3b` also searched the mail, and then said TCK-4512 was still open, although the ticket says Resolved. Right tools, wrong answer: a faithfulness failure for flow 7, not a retrieval failure. The mock understands `AND` only; when a model writes `OR`, the extra conditions are ignored and it gets every issue back.
+The model gets three tools, the ones flow 8.3 names: `search_docs(query, source_type, platform)`, `find_tickets(tenant)`, `jira_search(jql)`. Each call prints with its arguments and what came back. With `--dry` there is no model to choose, so the fixed workflow runs every tool every time, with a JQL guessed from the question: compare its calls with the agent's. Watch the JQL the model writes. The paragraph that follows was observed with local Ollama models; Gateway and Claude will differ. On the vendor B question, `llama3.2:3b` wrote `status != Done`, which filtered out POC-12 (Done), and it then answered from POC-13. The tool was right; the argument hid the answer. That's the cost line on the slide: less predictable. On g12, `qwen3:8b` called `find_tickets("Fabrikam Legal")` (TCK-4433, TCK-4471, TCK-4512 among six) and `jira_search` (nothing open), which is the plan on the slide. `llama3.2:3b` also searched the mail, and then said TCK-4512 was still open, although the ticket says Resolved. Right tools, wrong answer: a faithfulness failure for flow 7, not a retrieval failure. The mock understands `AND` only; when a model writes `OR`, the extra conditions are ignored and it gets every issue back.
 
 ### E8. Query transformation (flow 4.6)
 
@@ -180,7 +180,7 @@ The searches that actually ran are printed first. `multi` searches the question 
 
 ```
 python rag.py ask "transfer TIMEOUT 7f3a-91c2" --no-rerank --chat ollama       # local:    reads everything
-python rag.py ask "transfer TIMEOUT 7f3a-91c2" --no-rerank --chat nexus        # tenant:   Public and Internal
+python rag.py ask "transfer TIMEOUT 7f3a-91c2" --no-rerank --chat gateway        # tenant:   Public and Internal
 python rag.py ask "transfer TIMEOUT 7f3a-91c2" --no-rerank --chat anthropic    # external: Public only
 ```
 
@@ -202,7 +202,7 @@ python rag.py ask "transfer TIMEOUT 7f3a-91c2" --no-rerank
 unset CHAT_MODEL_WHERE
 ```
 
-Note the consequence for every other exercise: with the default `nexus` block, log lines are withheld from the answer in E2 as well, which is the policy working, not a bug. Under `--dry` nothing is withheld, since no model reads anything.
+Note the consequence for every other exercise: with the default `gateway` block, log lines are withheld from the answer in E2 as well, which is the policy working, not a bug. Under `--dry` nothing is withheld, since no model reads anything.
 
 ### E10. Keeping the index current (flow 3.4)
 
@@ -262,19 +262,19 @@ Load the pack as described in `contoso-pack/README.md` (SharePoint library "Cont
 
 ## n8n
 
-The n8n lab is `n8n/rag-lab.json` and `n8n/jira-mock.json`. You see every node's input and output, the tool calls and the live Jira tool. It runs without the Python lab and talks to the model through Nexus by default.
+The n8n lab is `n8n/rag-lab.json` and `n8n/jira-mock.json`. You see every node's input and output, the tool calls and the live Jira tool. It runs without the Python lab and talks to the model through Gateway by default.
 
 ### Setup
 
 The hosted n8n cannot read a laptop's disk or reach `localhost`, so the workflows fetch the pack over HTTP and the Jira mock is a second workflow.
 
 1. Import `n8n/jira-mock.json`, then `n8n/rag-lab.json` (Workflows → Import from file). **Node versions may need a re-pick after import** (n8n changes AI node versions often): if a node shows a warning, open it, re-select the same option and save.
-2. One credential, type **OpenAI**, named `Nexus`: API key = your Nexus key, Base URL = the gateway's OpenAI-compatible root. Pick it in the three Nexus nodes (chat model, two embeddings). Type the model names if the dropdown stays empty (VERIFY: the dropdown reads `GET {base}/models`, which a gateway may not serve).
+2. One credential, type **OpenAI**, named `Gateway`: API key = your Gateway key, Base URL = the gateway's OpenAI-compatible root. Pick it in the three Gateway nodes (chat model, two embeddings). Type the model names if the dropdown stays empty (VERIFY: the dropdown reads `GET {base}/models`, which a gateway may not serve).
 3. In `rag-lab`, open **Settings** and set `PACK_URL` to where the pack is served (the published copy in the training repo, or any web server with the `contoso-pack` folder). The `jira-mock` workflow's **Fetch issues** node has the same URL.
 4. In the `jira_search` tool node, pick the imported `Contoso Jira mock` workflow.
 5. **Activate** `jira-mock` (the status flip in E5 only persists in production runs). Run **Run ingest** once per n8n restart: the store is in memory and scoped to this workflow, which is why ingest and chat sit in one file. Then open the chat and ask "What fixes KI-014?".
 
-Trainer and all-local alternative: swap **Chat model (Nexus)** for an Anthropic Chat Model (`claude-opus-5-5`, Anthropic credential) or an Ollama Chat Model, and the two embeddings nodes for Embeddings Ollama (`nomic-embed-text`). `docker-compose.yml` starts n8n and Ollama locally for that; the workflows still fetch the pack over HTTP.
+Trainer and all-local alternative: swap **Chat model (Gateway)** for an Anthropic Chat Model (`claude-opus-5-5`, Anthropic credential) or an Ollama Chat Model, and the two embeddings nodes for Embeddings Ollama (`nomic-embed-text`). `docker-compose.yml` starts n8n and Ollama locally for that; the workflows still fetch the pack over HTTP.
 
 ### Exercises in n8n
 
@@ -290,14 +290,14 @@ To rebuild `rag-lab` by hand, these are the nodes. One workflow, two triggers:
 2. HTTP Request: `{{PACK_URL}}/manifest.json` → Split Out `files` → Loop Over Items (batch 1)
 3. HTTP Request: `{{PACK_URL}}/{{path}}`, response format Text into `data` → Edit Fields: `path`, `access`, `data`
 4. In-Memory Vector Store: Insert Documents, memory key `contoso`, with sub-nodes:
-   - Embeddings OpenAI (credential Nexus): the Nexus embedding model
+   - Embeddings OpenAI (credential Gateway): the Gateway embedding model
    - Default Data Loader: type JSON, data `{{ $json.data }}`, text splitting Custom, metadata `source = {{ $json.path }}`, `access = {{ $json.access }}`
      - Recursive Character Text Splitter: chunk size 800, overlap 100, split code Markdown
 5. Back to the loop.
 
 **Chat branch** (Chat Trigger):
 1. AI Agent, system message = the grounding rules (flow 5.2) plus when to use which tool, with sub-nodes:
-   - OpenAI Chat Model (credential Nexus), temperature 0.1
+   - OpenAI Chat Model (credential Gateway), temperature 0.1
    - Simple Memory (window buffer), 6 messages
    - Tool `search_docs`: In-Memory Vector Store in mode "Retrieve Documents (As Tool for AI Agent)", memory key `contoso`, top K 5, plus its own Embeddings OpenAI
    - Tool `jira_search`: Call n8n Workflow Tool → the `jira-mock` workflow, input `jql` filled by the model, description: "live Jira status for project POC; JQL such as `project = POC AND text ~ \"vendor B\"`"
@@ -313,7 +313,7 @@ What n8n can't do here without code: row-per-chunk for the CSV, stripping quoted
 - `agent` with the Jira mock: `llama3.2:3b` (about 30 s to 2 min) and `qwen3:8b` (about 10 min on CPU), results as described in E7. `--transform` with `llama3.2:3b`, as described in E8. `CHAT_MODEL_WHERE=external` withholds every log line and the alert mail. The trace lines are written.
 - One full `ask` with a local chat model (Ollama, `qwen3:8b`, CPU) and the Jira mock: "Is vendor B's pricing answer still open?" with `--live-jira` answered "No... POC-12 Done, updated 2026-10-07" with citations. A thinking 8B model on CPU took 4 to 5 minutes per answer; `LLM_TIMEOUT` or a `timeout` key in the block (default 900 s) controls the client timeout.
 - The Jira mock: search with project/status/text filters and PUT, tested with curl.
-- 2026-10-11, provider-selectable models (`models.py`, `providers.toml`): `check` against `ollama`/`ollama-embed` (ok), `anthropic` and `nexus` (report the missing key correctly); `ingest --dry` 289 chunks with `hash:hash`; `eval --dry --no-rerank` R@5 0.676, MRR 0.752, nDCG@5 0.664, unchanged; `ingest --embed ollama-embed` 289 chunks in 60 s; `ask` on `llama3.2:3b` answers with citations; querying a nomic index with `--embed hash` is refused with the mismatch message. The agent loop on Ollama runs the neutral tool format (one `jira_search` call seen).
-- 2026-10-12, `setup.py` on macOS, in a scratch copy with the packages minus torch: first run with `offline`, then `provider ollama`, `provider anthropic` (key prompt, prefix warning, Ollama picked to embed) and `provider nexus` (base URL and model names written to both Nexus blocks). `rag.py` run with a Python that lacks the packages uses `.venv` by itself; without `.venv` it says to run `setup.py`. Not run on Windows.
+- 2026-10-11, provider-selectable models (`models.py`, `providers.toml`): `check` against `ollama`/`ollama-embed` (ok), `anthropic` and `gateway` (report the missing key correctly); `ingest --dry` 289 chunks with `hash:hash`; `eval --dry --no-rerank` R@5 0.676, MRR 0.752, nDCG@5 0.664, unchanged; `ingest --embed ollama-embed` 289 chunks in 60 s; `ask` on `llama3.2:3b` answers with citations; querying a nomic index with `--embed hash` is refused with the mismatch message. The agent loop on Ollama runs the neutral tool format (one `jira_search` call seen).
+- 2026-10-12, `setup.py` on macOS, in a scratch copy with the packages minus torch: first run with `offline`, then `provider ollama`, `provider anthropic` (key prompt, prefix warning, Ollama picked to embed) and `provider gateway` (base URL and model names written to both Gateway blocks). `rag.py` run with a Python that lacks the packages uses `.venv` by itself; without `.venv` it says to run `setup.py`. Not run on Windows.
 - 2026-10-12, Intel Mac (x86_64): the markers in `requirements.txt` install torch 2.2.2 with numpy 1.26, sentence-transformers 3.2 and transformers 4.45. On MPS (the AMD GPU) the reranker returned wrong scores, so `rag.py` reranks on the CPU there. E3 checked: with rerank the 2026-10-01 §Decision is rank 1 (0.99), without it the 09-17 demo minutes are.
-- **Not verified here:** Nexus itself (no key on the build machine: base URL, model names, whether its chat endpoint exposes tools and whether it serves `/models` are the VERIFY lines), the Anthropic block live, the hosted n8n imports (`rag-lab.json`, `jira-mock.json`: node versions and parameter names are written for n8n 1.x AI nodes and may need a re-pick; the in-memory store's per-workflow scope and the static-data flip are VERIFY on the hosted plan), Docker Compose, `--contextual`, RAGAS, the reranker together with `--children` and `--transform`.
+- **Not verified here:** Gateway itself (no key on the build machine: base URL, model names, whether its chat endpoint exposes tools and whether it serves `/models` are the VERIFY lines), the Anthropic block live, the hosted n8n imports (`rag-lab.json`, `jira-mock.json`: node versions and parameter names are written for n8n 1.x AI nodes and may need a re-pick; the in-memory store's per-workflow scope and the static-data flip are VERIFY on the hosted plan), Docker Compose, `--contextual`, RAGAS, the reranker together with `--children` and `--transform`.

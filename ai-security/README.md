@@ -10,7 +10,7 @@ All scenarios use the fictional Contoso Water utility and fake data.
 
 1. Install uv (Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`, Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`).
 2. In this folder, copy `.env.example` to `.env` and fill in the block for your provider:
-   - `nexus` (default): `NEXUS_BASE_URL`, `NEXUS_API_KEY`, `NEXUS_MODEL`
+   - `gateway` (default): `GATEWAY_BASE_URL`, `GATEWAY_API_KEY`, `GATEWAY_MODEL`
    - `ollama` on a remote server: `OLLAMA_BASE_URL` (host and port, for example `http://ollama-host:11434`), `OLLAMA_MODEL`
    - `anthropic` (trainer, optional): `ANTHROPIC_API_KEY`
 3. Run `uv run check_setup.py`. It ends with READY or NOT READY and the reason.
@@ -57,7 +57,7 @@ A SAFE verdict on an ISSUE run means the model resisted this time, not that the 
 | `owasp-llm-top10-keynote.html` | The previous deck (gradient keynote style). Right arrow or space steps, N shows notes, M shows the slide menu, F goes fullscreen |
 | `WIKI.md` | How to run each lab, what its code does, how it decides SAFE or LEAK, known weak spots |
 | `transcript.md` | Transcript of the source video |
-| `labs/llm.py` | Provider helper (nexus, ollama, anthropic) and the shared ISSUE/FIX output |
+| `labs/llm.py` | Provider helper (gateway, ollama, anthropic) and the shared ISSUE/FIX output |
 | `labs/llm01_*.py` ... `labs/llm10_*.py` | One lab per OWASP risk |
 | `check_setup.py` | One test call to the configured provider |
 | `.env.example` | Settings template; copy to `.env` |
