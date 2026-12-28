@@ -1,6 +1,6 @@
 from typing import Protocol, runtime_checkable
 
-from loda.core.auth import Login
+from das.core.auth import Login
 
 
 @runtime_checkable

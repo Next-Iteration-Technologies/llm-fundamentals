@@ -1,4 +1,4 @@
-"""LoDA MCP server: document archive tools with JWT-based caller authorization."""
+"""DAS MCP server: document archive tools with JWT-based caller authorization."""
 
 import argparse
 
@@ -6,13 +6,13 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 import archive
-from loda.adapters.authorization import allowed_tools, can_open
-from loda.adapters.entra_auth import IdentityProvider
-from loda.core.auth import NotSignedIn, User
-from loda.features.retrieval import TOOLS
-from loda.features.retrieval import search_known_issues as _search_known_issues
+from das.adapters.authorization import allowed_tools, can_open
+from das.adapters.entra_auth import IdentityProvider
+from das.core.auth import NotSignedIn, User
+from das.features.retrieval import TOOLS
+from das.features.retrieval import search_known_issues as _search_known_issues
 
-SERVER_NAME = "loda-archive"
+SERVER_NAME = "das-archive"
 
 _identity = IdentityProvider()
 
@@ -39,7 +39,7 @@ def _description(tool_name: str) -> str:
 
 def build_server() -> MCPServer:
     """Construct the MCP server with all authorized archive tools."""
-    server = MCPServer(SERVER_NAME, instructions="Tools for the LoDA document archive.", log_level="WARNING")
+    server = MCPServer(SERVER_NAME, instructions="Tools for the DAS document archive.", log_level="WARNING")
 
     @server.tool(description=_description("search_document"))
     def search_document(doc_id: str, caller_token: str) -> dict:

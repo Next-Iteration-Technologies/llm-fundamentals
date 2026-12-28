@@ -1,4 +1,4 @@
-"""SQLite-backed ConversationStore implementing loda.core.store.ConversationStore."""
+"""SQLite-backed ConversationStore implementing das.core.store.ConversationStore."""
 
 import json
 import sqlite3

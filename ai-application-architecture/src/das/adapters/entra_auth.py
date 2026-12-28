@@ -5,10 +5,10 @@ from datetime import datetime, timedelta, timezone
 import jwt
 
 import archive
-from loda.core.auth import Login, NotSignedIn, User
+from das.core.auth import Login, NotSignedIn, User
 
-_JWT_SECRET = "loda-training-secret"
-AUDIENCE = "loda-chatbot"
+_JWT_SECRET = "das-training-secret"
+AUDIENCE = "das-chatbot"
 TOKEN_LIFETIME = timedelta(hours=1)
 ALREADY_EXPIRED = timedelta(seconds=-1)
 

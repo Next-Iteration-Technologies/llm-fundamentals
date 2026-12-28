@@ -3,10 +3,10 @@
 import re
 
 import archive
-from loda.core.tools import Tool, arguments_schema, text_field
+from das.core.tools import Tool, arguments_schema, text_field
 
 _BASE_SYSTEM_PROMPT = (
-    "You are the LoDA chatbot. You help department users with the LoDA archive:"
+    "You are the DAS chatbot. You help department users with the DAS archive:"
     " finding documents, checking uploads, retention and access."
     " Use the tools to check the archive and answer only from their results."
     " If the tools cannot answer, hand the question to the developers with a short summary."
@@ -87,7 +87,7 @@ ARCHIVE_TOOLS = [
     ),
     Tool(
         name="handoff_to_developers",
-        description="Open a ticket for the LoDA developer team. Use it for anything the other tools "
+        description="Open a ticket for the DAS developer team. Use it for anything the other tools "
                     "cannot answer, such as missing documents after a migration or a system that is down.",
         parameters=arguments_schema(
             {"summary": text_field("Who asked, what they asked, what you already checked, and the document ids")},

@@ -5,8 +5,8 @@ from collections.abc import Callable
 from dataclasses import replace
 
 import archive
-from loda.core.auth import User
-from loda.features.guardrails import EMAIL_ADDRESS
+from das.core.auth import User
+from das.features.guardrails import EMAIL_ADDRESS
 
 _PHONE = re.compile(r"(?:\+|\b0)\d[\d /-]{7,}\d")
 
