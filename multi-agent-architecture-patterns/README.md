@@ -114,7 +114,7 @@ Manager vs Handoff semantics, routing preconditions, schemas and guardrails.
 
 ### Setup
 
-Copy `.env.example` to `.env` and fill in the MB Gateway values:
+Copy `.env.example` to `.env` and fill in the enterprise gateway values:
 
 ```
 LLM_GATEWAY_PROVIDER=gateway

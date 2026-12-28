@@ -8,7 +8,7 @@
 
 ## 1. Why This System Exists
 
-DAS (the team that runs the demand handling process) spends **25–30 days of its own time per demand** on work that doesn't require human judgement: reading inbound messages and typing them into JIRA, chasing the same questionnaire gaps over multiple rounds, writing up call minutes and draft BRD/DDS documents by hand, emailing approvers with no tracking, estimating effort from scratch each time, and manually chasing signatures and purchase orders. None of this is the actual value DAS provides — the value is in scoping, deciding, and consulting. Demand Flow exists to remove the administrative and drafting load around the process so DAS's people spend their time on judgement calls, not paperwork.
+The **DAS team** (which runs the archival platform and the demand handling process) spends **25–30 days of its own time per demand** on work that doesn't require human judgement: reading inbound messages and typing them into JIRA, chasing the same questionnaire gaps over multiple rounds, writing up call minutes and draft BRD/DDS documents by hand, emailing approvers with no tracking, estimating effort from scratch each time, and manually chasing signatures and purchase orders. None of this is the actual value DAS provides — the value is in scoping, deciding, and consulting. Demand Flow exists to remove the administrative and drafting load around the process so DAS's people spend their time on judgement calls, not paperwork.
 
 The process itself is not broken or being redesigned — it's well-defined and already anchored in JIRA as the system of record. The problem is that **every handoff between process steps waits for a person to notice it**, with no automation or tracking filling the gaps.
 
