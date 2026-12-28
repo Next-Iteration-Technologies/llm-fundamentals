@@ -4,12 +4,12 @@ from dataclasses import replace
 
 import llm_client
 from cli_utils import run_safely
-from loda.adapters.entra_auth import IdentityProvider
-from loda.adapters.mcp_tools import DEFAULT_SERVER, McpConnection
-from loda.adapters.sqlite_store import ConversationStore
-from loda.core.auth import NotSignedIn
-from loda.pipeline.builder import build_chatbot
-from loda.pipeline.chatbot import IN_MEMORY_STORE
+from das.adapters.entra_auth import IdentityProvider
+from das.adapters.mcp_tools import DEFAULT_SERVER, McpConnection
+from das.adapters.sqlite_store import ConversationStore
+from das.core.auth import NotSignedIn
+from das.pipeline.builder import build_chatbot
+from das.pipeline.chatbot import IN_MEMORY_STORE
 
 SCRIPT = [
     ("priya", "Hi, I can't find my invoice 1234.", "location and link"),

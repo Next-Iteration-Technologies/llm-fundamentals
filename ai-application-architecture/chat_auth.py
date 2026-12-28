@@ -7,14 +7,14 @@ from mcp import StdioServerParameters
 
 import llm_client
 from cli_utils import run_safely, run_signed_in_chat
-from loda.adapters.entra_auth import IdentityProvider
-from loda.adapters.mcp_tools import McpConnection, tools_from_server
-from loda.adapters.sqlite_store import ConversationStore
-from loda.core.auth import Login
-from loda.features.retrieval import SYSTEM_PROMPT
-from loda.pipeline.agent import answer_with_memory
-from loda.pipeline.builder import acting_as
-from loda.pipeline.chatbot import Chatbot
+from das.adapters.entra_auth import IdentityProvider
+from das.adapters.mcp_tools import McpConnection, tools_from_server
+from das.adapters.sqlite_store import ConversationStore
+from das.core.auth import Login
+from das.features.retrieval import SYSTEM_PROMPT
+from das.pipeline.agent import answer_with_memory
+from das.pipeline.builder import acting_as
+from das.pipeline.chatbot import Chatbot
 
 DEMO_SERVER = StdioServerParameters(
     command=sys.executable,

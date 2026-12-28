@@ -1,4 +1,4 @@
-"""Verify that concrete stub classes satisfy every Protocol defined in loda.core."""
+"""Verify that concrete stub classes satisfy every Protocol defined in das.core."""
 
 import sys
 from pathlib import Path
@@ -6,12 +6,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[3] / "src"))
 
 from llm_client import Reply
-from loda.core.auth import Identity, Login, NotSignedIn, User
-from loda.core.model import LLMModel
-from loda.core.store import ConversationStore
-from loda.core.tools import Tool, arguments_schema, text_field
-from loda.core.tracer import Tracer
-from loda.pipeline.chatbot import Chatbot, IN_MEMORY_STORE
+from das.core.auth import Identity, Login, NotSignedIn, User
+from das.core.model import LLMModel
+from das.core.store import ConversationStore
+from das.core.tools import Tool, arguments_schema, text_field
+from das.core.tracer import Tracer
+from das.pipeline.chatbot import Chatbot, IN_MEMORY_STORE
 
 
 # ---------- minimal stubs that implement each Protocol ----------
@@ -119,7 +119,7 @@ def _make_chatbot() -> Chatbot:
         llm=_StubModel(),
         login=login,
         tools=[],
-        system="You are LoDA.",
+        system="You are DAS.",
         store=_StubStore(),
     )
 

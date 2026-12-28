@@ -8,9 +8,9 @@ from collections.abc import Callable, Iterator
 import llm_client
 from request_view import show_request
 
-from loda.adapters.entra_auth import ALREADY_EXPIRED, TOKEN_LIFETIME, IdentityProvider
-from loda.adapters.mcp_tools import McpConnection
-from loda.core.auth import NotSignedIn
+from das.adapters.entra_auth import ALREADY_EXPIRED, TOKEN_LIFETIME, IdentityProvider
+from das.adapters.mcp_tools import McpConnection
+from das.core.auth import NotSignedIn
 
 EXIT_WORDS = {"exit", "quit", "bye"}
 _call_numbers = itertools.count(1)

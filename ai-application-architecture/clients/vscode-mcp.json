@@ -1,6 +1,6 @@
 {
   "servers": {
-    "loda-archive": {
+    "das-archive": {
       "type": "stdio",
       "command": "uv",
       "args": ["run", "--directory", "${workspaceFolder}/ai-application-architecture", "step6_mcp_server.py"]

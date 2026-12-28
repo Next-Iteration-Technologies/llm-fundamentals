@@ -1,4 +1,4 @@
-"""Browser UI for the LoDA chatbot: chat on the left, request/tool log on the right."""
+"""Browser UI for the DAS chatbot: chat on the left, request/tool log on the right."""
 
 import json
 from pathlib import Path
@@ -8,10 +8,10 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, StreamingResponse
 
 import llm_client
-from loda.adapters.sqlite_store import ConversationStore
-from loda.features.retrieval import SYSTEM_PROMPT as RETRIEVAL_PROMPT
-from loda.features.retrieval import TOOLS
-from loda.pipeline.agent import MAX_CALLS_PER_QUESTION, STEP_LIMIT_ANSWER
+from das.adapters.sqlite_store import ConversationStore
+from das.features.retrieval import SYSTEM_PROMPT as RETRIEVAL_PROMPT
+from das.features.retrieval import TOOLS
+from das.pipeline.agent import MAX_CALLS_PER_QUESTION, STEP_LIMIT_ANSWER
 from request_view import message_text, shorten
 
 HERE = Path(__file__).parent
@@ -19,7 +19,7 @@ STATIC_DIR = HERE / "web_static"
 STORE_SESSION_ID = "priya"
 
 _BARE_PROMPT = (
-    "You are the LoDA chatbot. You help department users with questions about the LoDA "
+    "You are the DAS chatbot. You help department users with questions about the DAS "
     "document archive (CSP and Classic). Answer briefly and in plain language."
 )
 _AGENT_PROMPT = _BARE_PROMPT + (
