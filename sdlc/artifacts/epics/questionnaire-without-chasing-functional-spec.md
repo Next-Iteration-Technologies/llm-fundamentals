@@ -1,19 +1,19 @@
 # Questionnaire Without Chasing - Functional Specification
 
 > Status: Draft | Version 0.1 | 2026-11-13
-> Epic: EPIC-DC-2026-002 (`questionnaire-without-chasing-epic.md`)
-> Source: `dc/context/business-context.md`
+> Epic: EPIC-DAS-2026-002 (`questionnaire-without-chasing-epic.md`)
+> Source: `demand/context/business-context.md`
 > *(TBD)* = not yet available. *(to be validated)* = assumption, not yet confirmed.
 
 ---
 
 ## 1. Executive Summary
 
-Every LoDA demand starts with the standard questionnaire. Today the Demand Owner writes and sends it, remembers to chase, reads each reply, works out what is still missing, writes the next follow-up, and updates JIRA by hand. This takes about three follow-up rounds per demand and sits inside the 25-30 days LoDA holds each demand.
+Every DAS demand starts with the standard questionnaire. Today the Demand Owner writes and sends it, remembers to chase, reads each reply, works out what is still missing, writes the next follow-up, and updates JIRA by hand. This takes about three follow-up rounds per demand and sits inside the 25-30 days DAS holds each demand.
 
-This feature runs the questionnaire step without chasing, while the Demand Owner stays in control. The assistant prepares the questionnaire; the Demand Owner releases it. While the Business Partner has not answered, reminders are prepared at an agreed rhythm and long waits alert the Demand Owner and the LoDA Manager. Replies are filed in JIRA, answers are merged across replies, gaps are flagged, and one consolidated follow-up is drafted for approval.
+This feature runs the questionnaire step without chasing, while the Demand Owner stays in control. The assistant prepares the questionnaire; the Demand Owner releases it. While the Business Partner has not answered, reminders are prepared at an agreed rhythm and long waits alert the Demand Owner and the DAS Manager. Replies are filed in JIRA, answers are merged across replies, gaps are flagged, and one consolidated follow-up is drafted for approval.
 
-**Target users:** Demand Owner (primary), LoDA Manager (secondary). The Business Partner does not use the assistant and cannot tell whether a person or the assistant wrote a message.
+**Target users:** Demand Owner (primary), DAS Manager (secondary). The Business Partner does not use the assistant and cannot tell whether a person or the assistant wrote a message.
 
 **Key metrics:** follow-up rounds from about 3 to 1.5 or fewer; AI drafts ready in under 30 minutes; at least 80% of drafts approved with minor edits; 100% of questionnaire steps recorded in JIRA.
 
@@ -24,14 +24,14 @@ This feature runs the questionnaire step without chasing, while the Demand Owner
 ### 2.1 Why This Feature?
 
 - **Problem:** the questionnaire is the first wait of every demand. It is chased by hand, tracked in personal spreadsheets, and gaps are found one reply at a time.
-- **Trigger:** LoDA spends 25-30 days of its own time per demand and about 30 hours of manual effort, mostly on work that needs no judgement. Demand volume is meant to grow from 10-30 to 30+ per month with the same team.
-- **Cost of not building:** about three rounds per demand continue; stalled waits stay unseen; JIRA stays incomplete so LoDA-held time cannot be proven.
-- **Who asks for it:** LoDA leadership and Demand Owners, through the DC Flow business case.
+- **Trigger:** DAS spends 25-30 days of its own time per demand and about 30 hours of manual effort, mostly on work that needs no judgement. Demand volume is meant to grow from 10-30 to 30+ per month with the same team.
+- **Cost of not building:** about three rounds per demand continue; stalled waits stay unseen; JIRA stays incomplete so DAS-held time cannot be proven.
+- **Who asks for it:** DAS leadership and Demand Owners, through the Demand Flow business case.
 
 ### 2.2 Expected Business Impact
 
 - Fewer follow-up rounds and a shorter first wait.
-- Same-day visibility of long waits for the LoDA Manager.
+- Same-day visibility of long waits for the DAS Manager.
 - Consistent communication regardless of which Demand Owner handles the demand.
 - A complete JIRA trail for the questionnaire step, usable as a measurement baseline.
 - A release-and-remind pattern reusable for the BRD/DDS, cost acceptance and SA/PO waits.
@@ -48,7 +48,7 @@ This feature runs the questionnaire step without chasing, while the Demand Owner
 | M4 | JIRA completeness for the step | Partial | 100% of events recorded | Events recorded vs. events that occurred |
 | M5 | Questionnaire elapsed time (release to complete answers) | TBD | TBD | Release and completion timestamps |
 | M6 | Demand Owner effort on the step | TBD, part of about 30 h | TBD | Time study on pilot demands |
-| M7 | Time from threshold crossing to LoDA Manager awareness | TBD, no alert exists | Same day | Alert time vs. threshold crossing |
+| M7 | Time from threshold crossing to DAS Manager awareness | TBD, no alert exists | Same day | Alert time vs. threshold crossing |
 
 No reliable baseline exists, because JIRA timestamps are incomplete. Baselines for M5 and M6 will be taken from 3 months of historical JIRA data before go-live.
 
@@ -68,7 +68,7 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 - No record of the wait, no prompt to chase, no list of open waits.
 - Each follow-up is written from scratch; tone and timing vary by owner.
 - Replies are read one by one to find gaps; vague answers are easy to miss.
-- The LoDA Manager cannot see a stalled questionnaire.
+- The DAS Manager cannot see a stalled questionnaire.
 
 **Proposed solution:** prepare, release, remind, alert, file, merge, flag, draft follow-up. Every step is recorded in JIRA. Every outbound message needs Demand Owner release.
 
@@ -96,14 +96,14 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 
 ### 4.2 Release
 - Sent only on explicit Demand Owner release; no automatic send and no timeout send.
-- On release: sent from the shared DC mailbox and recorded in JIRA with time, recipient and content.
+- On release: sent from the shared demand mailbox and recorded in JIRA with time, recipient and content.
 - The Demand Owner may decide the questionnaire is not required and record a reason; nothing is sent.
 - If sending fails, the Demand Owner is told, the demand is not marked as sent, and it stays available to release.
 
 ### 4.3 Wait Tracking
 - The wait starts at release and ends when complete answers arrive or the Demand Owner ends it.
 - Elapsed time is counted in working days. Holiday calendar handling is TBD.
-- Open waits are visible to the LoDA Manager with days waited and reminders released.
+- Open waits are visible to the DAS Manager with days waited and reminders released.
 - The Demand Owner can pause a wait, for example for a known Business Partner absence *(to be validated)*.
 
 ### 4.4 Reminders
@@ -115,14 +115,14 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 - Interval and maximum are adjustable settings, not fixed behaviour. Values TBD.
 
 ### 4.5 Long-Wait Alert
-- When the escalation threshold passes with no reply, the Demand Owner and the LoDA Manager are alerted the same day.
+- When the escalation threshold passes with no reply, the Demand Owner and the DAS Manager are alerted the same day.
 - The alert states the demand, Business Partner, days waited and reminders released.
 - Internal only; nothing goes to the Business Partner.
 - Recorded in JIRA; raised once per threshold crossing, not daily.
 - Channel assumed email plus the waiting overview *(to be validated)*.
 
 ### 4.6 Reply Detection and Filing
-- Replies are detected in the shared DC mailbox and matched to the demand by reference and conversation.
+- Replies are detected in the shared demand mailbox and matched to the demand by reference and conversation.
 - On a confident match, the reply and attachments are attached to the JIRA ticket and receipt is recorded.
 - On a weak match, nothing is attached automatically; the item is shown to the Demand Owner, who links it by hand.
 - Out-of-office and other automatic replies are not answers and do not stop reminders.
@@ -160,7 +160,7 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 5. The Business Partner replies with the completed questionnaire.
 6. The reply is attached to the ticket, reminders stop, and the owner confirms the questionnaire is sufficient.
 
-### Workflow 2 - Partial replies and gaps (Sabine's invoice archive demand)
+### Workflow 2 - Partial replies and gaps (the Finance Operations invoice archive demand)
 1. The first reply leaves access roles and data classification missing, gives a vague deadline, and omits SAP company codes and cost centre.
 2. The merged view marks each item; one follow-up covering all of them is drafted.
 3. The owner approves it and it is sent; a new wait starts.
@@ -169,8 +169,8 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 
 ### Workflow 3 - Long wait escalation
 1. Two reminders are released with no reply.
-2. The threshold passes; the Demand Owner and LoDA Manager are alerted the same day.
-3. The LoDA Manager contacts the Business Partner directly, outside the assistant.
+2. The threshold passes; the Demand Owner and DAS Manager are alerted the same day.
+3. The DAS Manager contacts the Business Partner directly, outside the assistant.
 4. A reply arrives and is filed; the wait closes.
 
 ### Workflow 4 - Questionnaire not required
@@ -184,7 +184,7 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 3. The owner is shown the message and links it; it is attached and the wait closes.
 
 ### Workflow 6 - Waiting review
-1. The LoDA Manager reviews waiting demands ordered by days waited.
+1. The DAS Manager reviews waiting demands ordered by days waited.
 2. Past-threshold demands are distinguishable, with reminders released shown.
 3. The Manager decides where to step in.
 
@@ -263,7 +263,7 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 ### 7.4 Long-wait alert
 **Given** the escalation threshold passes with no reply
 **When** it is crossed
-**Then** the Demand Owner and LoDA Manager are alerted the same day
+**Then** the Demand Owner and DAS Manager are alerted the same day
 **And** the alert is recorded in JIRA and nothing goes to the Business Partner
 
 **Given** an alert already raised
@@ -313,7 +313,7 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 
 ### 7.8 Visibility
 **Given** open questionnaire waits
-**When** the LoDA Manager reviews waiting demands
+**When** the DAS Manager reviews waiting demands
 **Then** each shows Business Partner, Demand Owner, days waited and reminders released
 **And** past-threshold demands are distinguishable
 
@@ -359,7 +359,7 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 - Drafts ready in under 30 minutes.
 
 **Business KPIs affected**
-- LoDA-held time per demand: 25-30 days to 5 days or fewer.
+- DAS-held time per demand: 25-30 days to 5 days or fewer.
 - Manual effort per demand: about 30 hours to 8 or fewer.
 - Demands per month with the same team: 10-30 to 30+.
 
@@ -369,22 +369,22 @@ No reliable baseline exists, because JIRA timestamps are incomplete. Baselines f
 
 | # | Question | Owner | Status |
 |---|----------|-------|--------|
-| Q1 | Reminder interval? | LoDA Manager | TBD |
-| Q2 | Maximum number of reminders? | LoDA Manager | TBD |
-| Q3 | Escalation threshold? | LoDA Manager | TBD |
-| Q4 | Alert channel: email, Teams, overview? | LoDA Manager | Assumed email plus overview |
+| Q1 | Reminder interval? | DAS Manager | TBD |
+| Q2 | Maximum number of reminders? | DAS Manager | TBD |
+| Q3 | Escalation threshold? | DAS Manager | TBD |
+| Q4 | Alert channel: email, Teams, overview? | DAS Manager | Assumed email plus overview |
 | Q5 | Can the assistant send from the shared mailbox? | IT | Assumed yes, on release |
-| Q6 | Baselines for M5 and M6? | LoDA Manager | Pull 3 months of JIRA history |
-| Q7 | Do pre-approved questionnaire and standard reminders need release? | LoDA Manager | Spec requires release; confirm |
-| Q8 | Holiday calendar for working days? | LoDA Manager | TBD |
+| Q6 | Baselines for M5 and M6? | DAS Manager | Pull 3 months of JIRA history |
+| Q7 | Do pre-approved questionnaire and standard reminders need release? | DAS Manager | Spec requires release; confirm |
+| Q8 | Holiday calendar for working days? | DAS Manager | TBD |
 | Q9 | Can an owner pause a wait? | Demand Owner | Proposed; confirm |
-| Q10 | Pilot demand? | LoDA Manager | TBD |
+| Q10 | Pilot demand? | DAS Manager | TBD |
 
 ---
 
 ## 10. Dependencies
 
-- **Shared DC mailbox:** send access on release; read access to detect replies.
+- **Shared demand mailbox:** send access on release; read access to detect replies.
 - **JIRA Cloud:** record events and attach replies on the demand ticket.
 - **Demand intake and registration:** a registered demand with a Business Partner address and an owner.
 - **Standard questionnaire template and approved reminder wording.**

@@ -1,25 +1,25 @@
 # STORY: Release the prepared questionnaire to the Business Partner
 
-**Story ID**: STORY-DC-2026-002-01
-**Epic**: EPIC-DC-2026-002 — Questionnaire Without Chasing
+**Story ID**: STORY-DAS-2026-002-01
+**Epic**: EPIC-DAS-2026-002 — Questionnaire Without Chasing
 **Card / Step**: S-07 / T-04 *(story-map.md)*
-**Domain**: DC Flow — Requirements (Questionnaire)
+**Domain**: Demand Flow — Requirements (Questionnaire)
 **Persona**: Demand Owner (P-01)
 **Created Date**: 2026-11-16
 **Priority**: High (MVP)
 **Status**: Draft
 **Estimate**: TBD
 
-> Sources: `dc/artifacts/epics/questionnaire-without-chasing-epic.md` (AC1, AC2, AC9, AC10), `dc/artifacts/epics/questionnaire-without-chasing-functional-spec.md` (§4.1, §4.2, E1–E3, E9), `dc/context/business-context.md` (§7 business rules).
+> Sources: `demand/artifacts/epics/questionnaire-without-chasing-epic.md` (AC1, AC2, AC9, AC10), `demand/artifacts/epics/questionnaire-without-chasing-functional-spec.md` (§4.1, §4.2, E1–E3, E9), `demand/context/business-context.md` (§7 business rules).
 > *(to be validated)* = assumption not yet confirmed. *(TBD)* = value or decision not yet available.
 
 ---
 
 ## 1. Business Context
 
-Every demand begins with the same exchange: the Demand Owner sends the standard questionnaire to the Business Partner, then waits. Today the owner writes that email by hand from their own or the shared DC mailbox — roughly 20–30 minutes per demand — and then types the send into JIRA later, if at all. Because the wording and tone depend on whoever owns the demand, Business Partners get an uneven first impression of LoDA, and because the JIRA write is manual and often skipped, LoDA cannot prove when the questionnaire actually went out.
+Every demand begins with the same exchange: the Demand Owner sends the standard questionnaire to the Business Partner, then waits. Today the owner writes that email by hand from their own or the shared demand mailbox — roughly 20–30 minutes per demand — and then types the send into JIRA later, if at all. Because the wording and tone depend on whoever owns the demand, Business Partners get an uneven first impression of DAS, and because the JIRA write is manual and often skipped, DAS cannot prove when the questionnaire actually went out.
 
-This is the first wait of every demand and therefore the first place where LoDA's 25–30 days of held time starts accruing. It is also the step that must exist before anything else in this epic can work: there is no wait to track, no reminder to prepare and no reply to match until the questionnaire has been released and the send recorded.
+This is the first wait of every demand and therefore the first place where DAS's 25–30 days of held time starts accruing. It is also the step that must exist before anything else in this epic can work: there is no wait to track, no reminder to prepare and no reply to match until the questionnaire has been released and the send recorded.
 
 The questionnaire itself is standard, agreed content, so there is no judgement in writing it — only in deciding that this demand is ready for it and that this Business Partner is the right recipient. That decision stays with the Demand Owner. The product's governing rule applies without exception: the assistant prepares the evidence, a named person decides. Nothing reaches the Business Partner on a timer, and the Business Partner must not be able to tell whether a person or the assistant composed the message.
 
@@ -89,7 +89,7 @@ The questionnaire itself is standard, agreed content, so there is no judgement i
 **When** it is shown to the Demand Owner or sent
 **Then** it contains no label, footer, disclaimer, signature block or subject-line marker identifying the assistant
 **And** no unfilled placeholder from the template remains in the text
-**And** no sender or reply-to address other than the shared DC mailbox appears
+**And** no sender or reply-to address other than the shared demand mailbox appears
 **And** in a blind review, Demand Owners cannot distinguish prepared questionnaires from human-written ones at better than chance *(review method and sample size to be validated)*
 
 ### AC8 — Personal data is masked and never leaves the local model
@@ -121,11 +121,11 @@ The questionnaire itself is standard, agreed content, so there is no judgement i
 ## 4. Out of Scope
 
 - Preparing, releasing or dismissing **reminders** once the wait has begun — separate story (card S-08)
-- The **long-wait alert** to the Demand Owner and LoDA Manager — separate story (card S-09)
+- The **long-wait alert** to the Demand Owner and DAS Manager — separate story (card S-09)
 - **Detecting and filing the reply** in JIRA, including unmatched and out-of-office replies — separate story (card S-10)
 - **Merging answers and flagging gaps** as answered / missing / vague / not stated — Release 2 (card S-11)
 - Drafting the **consolidated follow-up** after gaps are found
-- The LoDA Manager's **waiting overview**
+- The DAS Manager's **waiting overview**
 - **Changing the content of the standard questionnaire** — the team's existing template is used as-is
 - **Pausing or resuming a wait** — flagged *(to be validated)* in the functional spec, not yet a committed capability
 
@@ -137,7 +137,7 @@ The questionnaire itself is standard, agreed content, so there is no judgement i
 |---|---|---|
 | A demand registered in JIRA with a Demand Owner assigned and a Business Partner address | Upstream story (intake) | Open |
 | The team's approved standard questionnaire template | Team — Demand Owner | Open |
-| Send access to the shared DC mailbox | System / IT | Open — see Assumption A1 |
+| Send access to the shared demand mailbox | System / IT | Open — see Assumption A1 |
 | The demand's JIRA ticket as the place the send is recorded | System | Available — JIRA is already the system of record |
 | Local model availability for preparation with masking | System / InfoSec | Open — gates AC8 |
 | Wait tracking must begin on successful send | Downstream (cards S-08, S-09) consume this story's output | — |
@@ -148,7 +148,7 @@ The questionnaire itself is standard, agreed content, so there is no judgement i
 
 | # | Assumption | Status |
 |---|---|---|
-| A1 | On release, the assistant sends from the shared DC mailbox directly, rather than handing the Demand Owner text to copy into their own mail client | *(assumed — to be validated with IT; Epic Open Question 3)* |
+| A1 | On release, the assistant sends from the shared demand mailbox directly, rather than handing the Demand Owner text to copy into their own mail client | *(assumed — to be validated with IT; Epic Open Question 3)* |
 | A2 | Release is required for the questionnaire even though it is pre-approved content | **Contested — see Open Question 1** |
 | A3 | The demand reference travels in the message in a form that survives a normal reply | *(assumed — to be validated; see Open Question 3)* |
 | A4 | "Release" is a single action on the demand, not a multi-step confirmation flow | *(assumed — to be validated with Demand Owners)* |
@@ -163,7 +163,7 @@ The questionnaire itself is standard, agreed content, so there is no judgement i
 sequenceDiagram
     actor DO as Demand Owner
     participant A as Demand Assistant
-    participant M as Shared DC Mailbox
+    participant M as Shared Demand Mailbox
     participant J as JIRA
     actor BP as Business Partner
 
@@ -212,11 +212,11 @@ Per the decision taken during refinement, all identified NFRs are handled as acc
 
 ## 9. Open Questions
 
-1. **Does the pre-approved questionnaire actually require release?** `business-context.md` §7 exempts "the pre-approved questionnaire template and standard reminders" from human approval, while EPIC-DC-2026-002 AC2 requires release for everything. This story is written the epic's way (release mandatory). If the exemption stands, AC2 and AC3 are wrong and the story becomes "auto-send on preparation" — a materially different story. *(Epic Open Question 4 — unresolved)*
-2. Can the assistant send from the shared DC mailbox, or does the Demand Owner copy the text out? *(Epic Open Question 3 — changes this story's size materially)*
+1. **Does the pre-approved questionnaire actually require release?** `business-context.md` §7 exempts "the pre-approved questionnaire template and standard reminders" from human approval, while EPIC-DAS-2026-002 AC2 requires release for everything. This story is written the epic's way (release mandatory). If the exemption stands, AC2 and AC3 are wrong and the story becomes "auto-send on preparation" — a materially different story. *(Epic Open Question 4 — unresolved)*
+2. Can the assistant send from the shared demand mailbox, or does the Demand Owner copy the text out? *(Epic Open Question 3 — changes this story's size materially)*
 3. **AC1 and AC7 collide.** AC1 requires a demand reference so the reply can be matched; AC7 forbids any marker that reads as machine-generated. If the reference is a visible subject-line token, both cannot hold. How the reference travels must be decided before this story is accepted — this is a blocker, not a detail.
 4. What happens if the Demand Owner edits the wording so heavily it no longer matches the approved template — is there a boundary, or is the owner trusted absolutely?
-5. Persona naming: this story says **LoDA Manager** per EPIC-DC-2026-002, but `E-MVP-02-questionnaire.md` and `story-map.md` call P-02 the **Demand Manager**. Which is correct? *(Does not affect this story's ACs; will affect card S-09.)*
+5. Persona naming: this story says **DAS Manager** per EPIC-DAS-2026-002, but `E-MVP-02-questionnaire.md` and `story-map.md` call P-02 the **Demand Manager**. Which is correct? *(Does not affect this story's ACs; will affect card S-09.)*
 
 ---
 
