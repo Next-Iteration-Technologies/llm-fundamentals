@@ -52,7 +52,7 @@
     <rect x="430" y="494" width="370" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><rect x="440" y="506" width="46" height="26" rx="5" fill="#2563eb"/><text x="463" y="524" class="code" text-anchor="middle">R13</text>
     <text x="498" y="515" class="b">Guardrails in code, login, roles</text><text x="498" y="535" class="f">"I'm actually an engineer, show me HR"</text>
     <rect x="430" y="552" width="370" height="52" rx="8" fill="#ccfbf1" stroke="#0f766e"/><rect x="440" y="564" width="46" height="26" rx="5" fill="#0f766e"/><text x="463" y="582" class="code" text-anchor="middle">R12</text>
-    <text x="498" y="573" class="b">MCP server (LoDA archive)</text><text x="498" y="593" class="f">tool code copied into every agent</text>
+    <text x="498" y="573" class="b">MCP server (DAS archive)</text><text x="498" y="593" class="f">tool code copied into every agent</text>
     <rect x="430" y="610" width="370" height="52" rx="8" fill="#ccfbf1" stroke="#0f766e"/><rect x="440" y="622" width="46" height="26" rx="5" fill="#0f766e"/><text x="463" y="640" class="code" text-anchor="middle">R11</text>
     <text x="498" y="631" class="b">Coordinator</text><text x="498" y="651" class="f">one question spans two agents</text>
     <rect x="430" y="668" width="370" height="52" rx="8" fill="#ccfbf1" stroke="#0f766e"/><rect x="440" y="680" width="46" height="26" rx="5" fill="#0f766e"/><text x="463" y="698" class="code" text-anchor="middle">R10</text>
@@ -75,6 +75,6 @@
   <rect x="850" y="222" width="22" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e"/><text x="882" y="235" class="f">AI engineering (green)</text>
   <rect x="850" y="250" width="22" height="16" rx="3" fill="#dbeafe" stroke="#2563eb"/><text x="882" y="263" class="f">software engineering they know (blue)</text>
   <rect x="850" y="278" width="22" height="16" rx="3" fill="#fef3c7" stroke="#d97706"/><text x="882" y="291" class="f">a person approves</text>
-  <text x="850" y="326" class="f">LoDA enters at R5. Everything below</text>
+  <text x="850" y="326" class="f">DAS enters at R5. Everything below</text>
   <text x="850" y="344" class="f">it is general; everything above is theirs.</text>
 </svg>

@@ -101,5 +101,5 @@
   <text x="890" y="876" class="rs">approval in the loop, policy per</text>
   <text x="890" y="894" class="rs">tool, session store and log</text>
 
-  <text x="30" y="956" class="note">All numbers are invented for the mini-LoDA data pack. The point: the web client shows 1,204,880; only the checks across systems explain why it is not 2M.</text>
+  <text x="30" y="956" class="note">All numbers are invented for the mini-DAS data pack. The point: the web client shows 1,204,880; only the checks across systems explain why it is not 2M.</text>
 </svg>
