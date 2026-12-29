@@ -104,7 +104,7 @@ _answers = {}
 
 
 def embed_answers(exp, row):
-    """A row whose embed block this laptop can't reach (no Ollama, no Nexus) is left out, with the reason.
+    """A row whose embed block this laptop can't reach (no Ollama, no gateway) is left out, with the reason.
     Named in --rows, it runs anyway and fails loudly."""
     embed = next((r.get("embed") for r in exp["rows"] if r["name"] == row), None)
     if not embed or embed == "hash":

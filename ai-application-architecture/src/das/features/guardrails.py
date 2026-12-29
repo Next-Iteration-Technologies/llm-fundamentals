@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable
 from dataclasses import replace
 
-from loda.core.tools import Tool
+from das.core.tools import Tool
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ BLOCKED_INPUT_ANSWER = (
 )
 BLOCKED_OUTPUT_ANSWER = (
     "I stopped this answer because it contained an address outside our company. "
-    "Please contact the LoDA developers if you need help."
+    "Please contact the DAS developers if you need help."
 )
 
 

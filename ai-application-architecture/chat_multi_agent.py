@@ -4,21 +4,21 @@ import argparse
 
 import llm_client
 from cli_utils import read_questions, run_safely
-from loda.adapters.sqlite_store import ConversationStore
-from loda.core.tools import Tool, arguments_schema, text_field
-from loda.features.retrieval import SYSTEM_PROMPT as RETRIEVAL_PROMPT
-from loda.features.retrieval import TOOLS
-from loda.pipeline.agent import answer_with_memory, run_agent_loop
+from das.adapters.sqlite_store import ConversationStore
+from das.core.tools import Tool, arguments_schema, text_field
+from das.features.retrieval import SYSTEM_PROMPT as RETRIEVAL_PROMPT
+from das.features.retrieval import TOOLS
+from das.pipeline.agent import answer_with_memory, run_agent_loop
 
 DEMO_LINES = ["Find invoices 1234 and 5678, and request access to any I can't open. I'm Priya."]
 COORDINATOR_PROMPT = (
-    "You are the LoDA chatbot. You help department users with questions about the LoDA document archive."
+    "You are the DAS chatbot. You help department users with questions about the DAS document archive."
     " You coordinate two specialists. Give each one a short brief: the goal, the document ids,"
     " and what to report back in at most three sentences. Combine their findings into one answer."
     " Hand anything they cannot solve to the developers."
 )
 SPECIALIST_PROMPT = (
-    "You are a specialist of the LoDA chatbot. Do only the task in the brief, using your tools."
+    "You are a specialist of the DAS chatbot. Do only the task in the brief, using your tools."
     " Report back in at most three sentences, with the facts the coordinator needs."
 )
 

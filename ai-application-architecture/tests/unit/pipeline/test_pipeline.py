@@ -1,4 +1,4 @@
-"""Unit tests for loda.pipeline — chatbot data class and agent loop."""
+"""Unit tests for das.pipeline — chatbot data class and agent loop."""
 
 import sys
 from dataclasses import replace
@@ -9,10 +9,10 @@ sys.path.insert(0, str(Path(__file__).parents[3] / "src"))
 import pytest
 
 from llm_client import Reply
-from loda.core.auth import Login, User
-from loda.core.tools import Tool, arguments_schema, text_field
-from loda.pipeline.agent import MAX_CALLS_PER_QUESTION, STEP_LIMIT_ANSWER, answer_with_memory, run_agent_loop
-from loda.pipeline.chatbot import Chatbot, IN_MEMORY_STORE
+from das.core.auth import Login, User
+from das.core.tools import Tool, arguments_schema, text_field
+from das.pipeline.agent import MAX_CALLS_PER_QUESTION, STEP_LIMIT_ANSWER, answer_with_memory, run_agent_loop
+from das.pipeline.chatbot import Chatbot, IN_MEMORY_STORE
 
 
 # ---------- fixtures ----------

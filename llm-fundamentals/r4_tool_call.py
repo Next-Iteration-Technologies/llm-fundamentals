@@ -8,7 +8,7 @@ description the model reads. The model never runs anything. It answers
 result back in the next call. One question, two calls to the model.
 
 Try it:
-    uv run r4_tool_call.py --demo                       # Nexus, the default
+    uv run r4_tool_call.py --demo                       # The gateway, the default
     uv run r4_tool_call.py --demo --provider anthropic
     uv run r4_tool_call.py --demo --provider ollama-chat
     uv run r4_tool_call.py --replay                     # the trainer's recorded run
@@ -107,7 +107,7 @@ def tools_wanted():
 
 def run_chat():
     tools = TOOLS if tools_wanted() else []
-    llm = llm_client.Session("r4_tool_call", DEMO_LINES, default_provider="nexus", replay_provider="anthropic")
+    llm = llm_client.Session("r4_tool_call", DEMO_LINES, default_provider="gateway", replay_provider="anthropic")
     offered = ", ".join(tool["name"] for tool in tools) or "none"
     print(f"Chat with tools ({offered}) on {llm.provider_name}. Type 'exit' to stop.\n")
 

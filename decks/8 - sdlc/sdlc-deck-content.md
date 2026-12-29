@@ -1,7 +1,7 @@
 # SDLC: From Idea to Done – Deck Content
 
 > Source content for building the presentation. Each slide has **On slide** (what the audience sees) and **Speaker notes** (what the trainer says).
-> Running example throughout: **LoDA Chatbot** – a chatbot for the LoDA archival platform (based on `LoDA_Chatbot_Architecture`).
+> Running example throughout: **DAS Chatbot** – a chatbot for the DAS archival platform (based on `DAS_Chatbot_Architecture`).
 > Estimation: **T-shirt sizes for epics**, **story points for stories**.
 
 ---
@@ -40,7 +40,7 @@ Concept timings:
 **On slide**
 - SDLC: From Idea to Done
 - Traditional foundations, Agile in practice, AI-enabled delivery
-- Running example: LoDA Chatbot
+- Running example: DAS Chatbot
 
 **Speaker notes**
 Today we walk one real product idea from a rough idea all the way to reviewed code. First we learn the classic SDLC vocabulary, then we do it hands-on with AI skills – but the thinking stays ours.
@@ -61,7 +61,7 @@ The first half gives you the language. The second half is four labs, each produc
 
 ### Slide 0.3 – The Running Example: The Problem
 **On slide**
-- LoDA archival platform – departments archive and retrieve business documents
+- DAS archival platform – departments archive and retrieve business documents
 - The web client answers easy questions. The rest still reaches engineers:
   - "Where is invoice 1234?"
   - "Find contract 7001"
@@ -124,9 +124,9 @@ Ask the room: who has worked on a project where nobody knew why a feature existe
 **Speaker notes**
 Every SDLC model has these phases. What changes between models is the order, how big each step is, and how often we loop.
 
-### Slide 1.4 – Phases Applied to LoDA Chatbot
+### Slide 1.4 – Phases Applied to DAS Chatbot
 **On slide**
-| Phase | LoDA Chatbot example | Artifact |
+| Phase | DAS Chatbot example | Artifact |
 |---|---|---|
 | Requirements | "Priya must find invoice 1234 without an engineer" | Vision / BRD |
 | Analysis | Which questions are frequent? Which data may the bot see? | Feasibility, risk list |
@@ -183,7 +183,7 @@ Requirements → Analysis → Design → Implementation → Testing → Deployme
 **Speaker notes**
 Waterfall assumes requirements are known and stable. It's like building a bridge: you don't change the design once concrete is poured.
 
-### Slide 2.3 – Waterfall: LoDA Chatbot Timeline
+### Slide 2.3 – Waterfall: DAS Chatbot Timeline
 **On slide**
 | Phase | Duration | Output |
 |---|---|---|
@@ -223,7 +223,7 @@ Waterfall is not "bad". It fits when requirements truly are fixed. An AI chatbot
 **Speaker notes**
 "Over" doesn't mean "instead of". We still document and plan – just enough, just in time.
 
-### Slide 2.6 – Agile: LoDA Chatbot Timeline
+### Slide 2.6 – Agile: DAS Chatbot Timeline
 **On slide**
 | When | Delivered | Feedback |
 |---|---|---|
@@ -250,7 +250,7 @@ Same product, same total effort roughly – but value and learning arrive early,
 | Best for | Stable, fixed scope | Uncertain, evolving scope |
 
 **Speaker notes**
-Ask: which fits the LoDA chatbot better and why? Expected answer: Agile – the questions users ask and the risks (like prompt injection) only show up when people use it.
+Ask: which fits the DAS chatbot better and why? Expected answer: Agile – the questions users ask and the risks (like prompt injection) only show up when people use it.
 
 ---
 
@@ -277,7 +277,7 @@ This is the map for the rest of the day. Inception sets direction, the epic map 
 **Speaker notes**
 A team that ships every output but changes no outcome has failed. Inception forces us to agree what success looks like before we write code.
 
-### Slide 3.3 – Inception: LoDA Chatbot Vision
+### Slide 3.3 – Inception: DAS Chatbot Vision
 **On slide**
 - **Vision:** Department users get checked, permitted, traceable answers from the archive – without waiting for an engineer.
 - **Target users:** department users (Finance, HR, Legal), support engineers
@@ -317,7 +317,7 @@ Every risk here becomes an epic. That is how inception feeds the epic map.
 **Speaker notes**
 Similar to a story map, but one level higher. Teams put sticky notes on a wall: capabilities across, releases down. Draw a horizontal line – everything above it is the MVP.
 
-### Slide 3.6 – LoDA Chatbot Epic Map
+### Slide 3.6 – DAS Chatbot Epic Map
 **On slide**
 | # | Epic | Capability area | Milestone |
 |---|---|---|---|
@@ -330,7 +330,7 @@ Similar to a story map, but one level higher. Teams put sticky notes on a wall: 
 | E7 | Authorization – checked on every call | Security | Pilot |
 | E8 | Guardrails – scope, injection, hand-off | Security | Pilot |
 | E9 | PII redaction – mask before model | Privacy | Pilot |
-| E10 | Model gateway – Nexus or local model | Platform | GA |
+| E10 | Model gateway – hosted or local model | Platform | GA |
 | E11 | Observability – logging, traces, evaluation, cost | Operations | GA |
 | E12 | Edge layer – WAF, rate limits | Operations | GA |
 
@@ -376,7 +376,7 @@ Story points measure **complexity + effort + uncertainty**, relative to a refere
 **Speaker notes**
 T-shirts are fast for a room full of people looking at 12 epics. Story points come later, when the team breaks an epic into stories. An XL epic is a signal to split, not a number to plan with.
 
-### Slide 3.9 – LoDA Chatbot: High-level Estimate
+### Slide 3.9 – DAS Chatbot: High-level Estimate
 **On slide**
 | Epic | Size | Sprints | Confidence |
 |---|---|---|---|
@@ -448,7 +448,7 @@ This is also the structure the `epic-creation` skill produces in Lab 2.
 **On slide**
 - **Title:** Archive tools & agent loop – answer archive questions with checked data
 - **Problem:** The bare model guesses ("invoice 1234 is in folder X") – it cannot see the archive.
-- **Outcome:** Users get answers that are verified against the LoDA platform, with a source/link.
+- **Outcome:** Users get answers that are verified against the DAS platform, with a source/link.
 - **Users:** Department users (Priya), support engineers
 - **In scope:** agent loop; tools `search_document`, `request_access`, `get_upload_status`, `get_retention`
 - **Out of scope:** editing/deleting documents, bulk export, authorization (E7)
@@ -457,7 +457,7 @@ This is also the structure the `epic-creation` skill produces in Lab 2.
   - Each answer includes a source (document location / link / status)
   - When no tool returns data, the bot says so explicitly
 - **NFRs:** p95 answer time < 5 s; tools are read-only except `request_access`; no PII in logs
-- **Dependencies:** LoDA platform APIs; E1 Chat foundation
+- **Dependencies:** DAS platform APIs; E1 Chat foundation
 - **Risks:** platform API latency; ambiguous user questions
 - **Size:** L | **Milestone:** MVP
 
@@ -530,7 +530,7 @@ Good acceptance criteria are the bridge between the PO and QA. In Lab 4 we will 
    When she asks the bot
    Then the bot explains the expected ID format
 5. **Platform unavailable**
-   Given the LoDA platform does not respond within 3 s
+   Given the DAS platform does not respond within 3 s
    When Priya asks for a document
    Then the bot apologises, says the archive is unreachable, and offers to retry
 
@@ -542,14 +542,14 @@ Notice criterion 2 – "does not guess". That's the whole reason this epic exist
 
 ### Slide 5.5 – Story Splitting Patterns
 **On slide**
-| Pattern | LoDA example |
+| Pattern | DAS example |
 |---|---|
 | By workflow step | Search → show result → request access |
 | By data / type | Invoice, contract, HR record |
 | By business rule | Found / not found / ambiguous |
 | By interface | Teams first, portal later |
 | Happy path first | Find by ID before fuzzy search |
-| Spike | "Investigate LoDA search API latency" |
+| Spike | "Investigate DAS search API latency" |
 
 **Speaker notes**
 If a story is 13 points or more, split it. Splitting by workflow step or by rule is usually the easiest.
@@ -698,7 +698,7 @@ Velocity is a planning tool for the team, not a performance metric for managers.
 **Speaker notes**
 A milestone is a business checkpoint with exit criteria – not a date on its own.
 
-### Slide 7.4 – LoDA Chatbot Release Plan
+### Slide 7.4 – DAS Chatbot Release Plan
 **On slide**
 | Sprint | Team A | Team B | Milestone |
 |---|---|---|---|
@@ -731,13 +731,13 @@ If an auditor asks "why does this code exist?", we can walk back to Priya's prob
 # Part B – Hands-on Labs
 
 > All outputs are written under `artifacts/`. Each lab's output is the next lab's input.
-> Teams: 5 teams of 4. Each team works on the LoDA Chatbot.
+> Teams: 5 teams of 4. Each team works on the DAS Chatbot.
 
 ## Lab 1 – Show & Tell: Idea → Epic Map (30 min)
 
 ### Slide L1.1 – Goal
 **On slide**
-- Watch the trainer turn the LoDA Chatbot idea into a vision and an epic map
+- Watch the trainer turn the DAS Chatbot idea into a vision and an epic map
 - Skill: `idea-to-vision`
 - Output: `artifacts/vision/product-vision.md`, epic map
 
@@ -747,7 +747,7 @@ This one is a live demo. The trainer drives, the room answers the skill's questi
 ### Slide L1.2 – Steps
 **On slide**
 1. Start the `idea-to-vision` skill with the one-line idea:
-   > "A chatbot that lets department users ask the LoDA archive in plain language and get checked, permitted, traceable answers."
+   > "A chatbot that lets department users ask the DAS archive in plain language and get checked, permitted, traceable answers."
 2. Choose source: **new product** (idea only)
 3. Answer the guided questions together (users, problem, outcomes, scope)
 4. Review the gap analysis – which lenses are missing?
@@ -849,7 +849,7 @@ Planning Poker: everyone shows a card at the same time. If the highest and lowes
    | Phase | Content |
    |---|---|
    | 1 | Tool contract: `search_document(document_id, document_type?)` → location, link, status |
-   | 2 | Archive client: call LoDA platform search API, 3 s timeout, map errors |
+   | 2 | Archive client: call DAS platform search API, 3 s timeout, map errors |
    | 3 | Input validation: ID format, length |
    | 4 | Agent wiring: register tool, answer with source, never guess |
    | 5 | Tests from acceptance criteria 1–5 |
@@ -951,7 +951,7 @@ Collect answers on a board. The "where did AI get it wrong" column is the most v
 ## A.2 Trainer Prep Checklist
 - [ ] Fill real hour figures on Slide 0.3
 - [ ] Confirm outcome targets on Slide 3.3 with the PO
-- [ ] Lab repo prepared with a stub LoDA platform client for Lab 4
-- [ ] `context/business-context.md` and `context/technical-context.md` filled for the LoDA Chatbot
+- [ ] Lab repo prepared with a stub DAS platform client for Lab 4
+- [ ] `context/business-context.md` and `context/technical-context.md` filled for the DAS Chatbot
 - [ ] All skills tested end to end once before the session
 - [ ] `artifacts/` folder empty at session start

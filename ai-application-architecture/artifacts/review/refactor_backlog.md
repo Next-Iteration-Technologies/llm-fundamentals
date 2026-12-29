@@ -13,7 +13,7 @@ Generated: 2026-10-26 | Reviewer: review-mode (NI) | Stack: Python
 **What:** `step14` and `step13` import directly from `step1`, `step4`, `step6`, `step8`, `step9`, `step12` — concrete modules, not abstractions.
 **Why:** Violates DIP (core-standards: "Depend on abstractions, not concretions"). Any change to a low-level step forces changes in every higher step.
 **Impact if ignored:** Cascade of edits across 9 files for any interface change. Impossible to swap implementations (e.g. replace SQLite store with Redis).
-**Fix:** Introduce `Protocol` ABCs (`LLMModel`, `ConversationStore`, `Tracer`) in `src/loda/core/`. All steps depend on those, not each other.
+**Fix:** Introduce `Protocol` ABCs (`LLMModel`, `ConversationStore`, `Tracer`) in `src/das/core/`. All steps depend on those, not each other.
 
 ---
 
@@ -65,7 +65,7 @@ Generated: 2026-10-26 | Reviewer: review-mode (NI) | Stack: Python
 **Severity:** High
 **What:** `Chatbot` holds `model`, `tools`, `store`, `login`, `system` — no behaviour, just data. All behaviour lives in free functions that reach into it.
 **Why:** Data Class smell (core-standards). Low cohesion.
-**Fix:** Move `Chatbot` to `src/loda/chatbot.py`; add `answer(question)` method so behaviour lives with data.
+**Fix:** Move `Chatbot` to `src/das/chatbot.py`; add `answer(question)` method so behaviour lives with data.
 
 ---
 
@@ -107,7 +107,7 @@ Generated: 2026-10-26 | Reviewer: review-mode (NI) | Stack: Python
 **Severity:** Medium
 **What:** The numbered file names encode execution order as a naming convention. `step14` must always import `step13`, never `step12` directly.
 **Why:** Implicit dependency / Logical Dependency smell (core-standards: "avoid logical dependency").
-**Fix:** New `src/loda/` package has no numbered files. Steps kept as isolated demos importing from `loda.*`.
+**Fix:** New `src/das/` package has no numbered files. Steps kept as isolated demos importing from `das.*`.
 
 ---
 

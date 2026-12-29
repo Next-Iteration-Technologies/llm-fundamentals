@@ -10,11 +10,11 @@ model = "claude-opus-5-5"
 api_key_env = "ANTHROPIC_API_KEY"
 input_price_per_million = 4.00 # USD, for the cost line in r2 --long
 
-[nexus]                        # the room's laptops
-kind = "openai"                # VERIFY: assumes Nexus speaks the OpenAI chat-completions format
-base_url = "https://nexus.example.internal/v1"   # VERIFY
+[gateway]                        # the room's laptops
+kind = "openai"                # VERIFY: assumes the gateway speaks the OpenAI chat-completions format
+base_url = "https://gateway.example.internal/v1"   # VERIFY
 model = "MODEL-NAME"           # VERIFY
-api_key_env = "NEXUS_API_KEY"
+api_key_env = "GATEWAY_API_KEY"
 input_price_per_million = 0
 
 [ollama]                       # R0 only: a base model, which continues text instead of chatting

@@ -3479,8 +3479,8 @@
  "retriever": "random",
  "setup": {
   "chunking": "structure",
-  "embed": "nexus-embed",
-  "embedder": "nexus-embed (text-embedding-3-large)",
+  "embed": "gateway-embed",
+  "embedder": "gateway-embed (text-embedding-3-large)",
   "filters": {},
   "k": 5,
   "rerank": false,

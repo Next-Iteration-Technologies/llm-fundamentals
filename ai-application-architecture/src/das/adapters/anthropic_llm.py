@@ -1,7 +1,7 @@
 """Wraps llm_client.Session so it satisfies the LLMModel protocol."""
 
 import llm_client
-from loda.core.model import LLMModel  # noqa: F401 — imported for re-export and type checking
+from das.core.model import LLMModel  # noqa: F401 — imported for re-export and type checking
 
 
 class AnthropicLLM:

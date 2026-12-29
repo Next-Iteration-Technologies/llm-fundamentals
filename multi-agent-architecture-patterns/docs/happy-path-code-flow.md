@@ -32,12 +32,12 @@ Run numbers (first request): 20 LLM calls, 15 tool calls, 6 agents/roles active,
 
 | File | Class / function | Role in the flow |
 |---|---|---|
-| `main.py` | `main()` | Parses args, installs `Tracer`, builds `offline_llm()` or `NexusClient`, creates `DASChatbot`, calls `bot.handle(text)` per message |
-| `das/config.py` | `LLMSettings`, `llm_settings()`, `scenario_today()` | Env-only settings (`LLM_FAST_*`); key never printed; scenario date `2026-10-30` |
+| `main.py` | `main()` | Parses args, installs `Tracer`, builds `offline_llm()` or `GatewayClient`, creates `DASChatbot`, calls `bot.handle(text)` per message |
+| `das/config.py` | `LLMSettings`, `llm_settings()`, `scenario_today()` | Env-only settings (`LLM_GATEWAY_*`); key never printed; scenario date `2026-10-30` |
 | `das/runtime.py` | `DASChatbot` | One session: `handle()` → `_input_guardrails()` → `COORDINATOR.run()` → `_deliver_checked()` → `_dispatch_handoffs()` |
 | `das/guardrails.py` | `detect_injection`, `redact_pii`, `check_topic`, `check_output`, `sanitize`, `collect_ids`, `extract_json` | Input checks, output checks, tool-result sanitising, id tracking |
 | `das/agent.py` | `Agent` (`run`, `resume`, `_loop`, `_execute`), `AgentError` | The LLM tool-calling loop every agent uses; parallel tool calls; output-schema validation with one repair |
-| `das/llm.py` | `LLMClient` (Protocol), `NexusClient`, `ScriptedLLM`, `LLMReply`, `ToolCall`, `reply()` | Model access; `ScriptedLLM` replays per-agent queues |
+| `das/llm.py` | `LLMClient` (Protocol), `GatewayClient`, `ScriptedLLM`, `LLMReply`, `ToolCall`, `reply()` | Model access; `ScriptedLLM` replays per-agent queues |
 | `das/offline.py` | `happy_path_script()`, `offline_llm()` | The scripted model decisions for this scenario |
 | `das/team.py` | `COORDINATOR`, `SEARCH`, `DEBUGGER`, `ACCESS`, `REUPLOAD`, `Baton`, `TEAM_TOOLS`, `ALLOWLISTS`, `build_gateway()` | Agent definitions, prompts, output schemas, M/H tools, preconditions, allowlists |
 | `das/gateway.py` | `Gateway`, `Tool`, `ToolContext`, `ToolError`, `auto_confirm` | The one door to tools: allowlist, arg schema, precondition, write confirm, sanitise, audit |
@@ -252,7 +252,7 @@ The analogy is only there to help you understand. The real names are in brackets
 | Compliance access officer (C) | Owns the access request and re-upload, and tells Priya the result | `ACCESS` (team.py) |
 | Compliance filing clerk (D) | Checks the file meets the rules, then files it | `REUPLOAD` (team.py) |
 | Security door | The one door into every office system: checks badge, form, order of steps, consent, and strips suspicious text | `Gateway` (gateway.py) |
-| The "thinking" | Each worker asks the language model what to do next. Offline, the answers are replayed from a script | `NexusClient` / `ScriptedLLM` (llm.py) |
+| The "thinking" | Each worker asks the language model what to do next. Offline, the answers are replayed from a script | `GatewayClient` / `ScriptedLLM` (llm.py) |
 | Office systems | Archive, upload logs, rulebook, access rights (IAM), ticketing (ITSM) | tools.py + `data/*.json` |
 
 ### 10.2 Glossary

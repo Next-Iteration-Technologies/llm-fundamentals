@@ -1,4 +1,4 @@
-/* AI security deck: the LoDA caveats deck style (benz-loda/media/slides/deck.css), dark exhibit, 1920×1080, one amber accent.
+/* AI security deck: the DAS caveats deck style (decks/3-caveats/caveats-deck.html), dark exhibit, 1920×1080, one amber accent.
    The base below is that file unchanged except for unused parts (photo frames, thumbnails, QR). New components start at "AI security". */
 :root {
   --bg: #17191d; --ink: #f3f1ea; --muted: #9aa0a8; --accent: #f2b544; --frame: #fbfaf7; --rule: #2c3036;

@@ -1,7 +1,7 @@
 """Authorization rules: which tools a user may call and which workspaces they may open."""
 
 import archive
-from loda.core.auth import User
+from das.core.auth import User
 
 DEPARTMENT_TOOLS = frozenset({
     "search_document",

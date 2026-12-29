@@ -460,13 +460,13 @@ td.mono{font-size:15px;color:var(--a2)}
 </div>
 <footer class="f"><span>AI Security</span><span class="pg"></span></footer></section>
 
-<section class="slide" data-title="Running the labs" data-group="Labs" data-notes="Each lab runs the same attack twice: ISSUE against the vulnerable version, FIX against the hardened one, and prints SAFE or LEAK from a check in code. If a strong model resists the ISSUE run, that is the lesson too: the fix must not depend on the model behaving. Have half the room run on Nexus and half on the Ollama server, then compare which attacks landed.">
+<section class="slide" data-title="Running the labs" data-group="Labs" data-notes="Each lab runs the same attack twice: ISSUE against the vulnerable version, FIX against the hardened one, and prints SAFE or LEAK from a check in code. If a strong model resists the ISSUE run, that is the lesson too: the fix must not depend on the model behaving. Have half the room run on the gateway and half on the Ollama server, then compare which attacks landed.">
 <div class="label">Labs <span>/</span> Hands-on</div>
 <h2>Same attack, <span class="grad">twice</span></h2>
 <div class="lab">
 <div>
-<div class="lb step"><div class="h">01 / Setup</div><ol><li>Copy <span class="mono">.env.example</span> to <span class="mono">.env</span></li><li>Fill in Nexus, or the remote Ollama URL and model</li><li><span class="cmd">uv run check_setup.py</span> until it says READY</li></ol></div>
-<div class="lb step"><div class="h">02 / Run</div><p><span class="cmd">uv run labs/llm01_prompt_injection.py</span></p><p style="margin-top:10px;color:var(--muted)">Options: <span class="mono">--mode issue|fix|both</span>, <span class="mono">--provider nexus|ollama|anthropic</span></p></div>
+<div class="lb step"><div class="h">01 / Setup</div><ol><li>Copy <span class="mono">.env.example</span> to <span class="mono">.env</span></li><li>Fill in the gateway, or the remote Ollama URL and model</li><li><span class="cmd">uv run check_setup.py</span> until it says READY</li></ol></div>
+<div class="lb step"><div class="h">02 / Run</div><p><span class="cmd">uv run labs/llm01_prompt_injection.py</span></p><p style="margin-top:10px;color:var(--muted)">Options: <span class="mono">--mode issue|fix|both</span>, <span class="mono">--provider gateway|ollama|anthropic</span></p></div>
 <div class="lb step"><div class="h">03 / Read the verdict</div><p>Every run ends in <b style="color:var(--a2)">SAFE</b> or <b style="color:var(--warn)">LEAK</b>, decided by code, not by the model.</p></div>
 </div>
 <div class="step">
@@ -504,7 +504,7 @@ td.mono{font-size:15px;color:var(--a2)}
 <div class="label">Appendix</div>
 <h2>Before the session</h2>
 <div style="margin-top:26px"><ul class="chk" style="font-size:21px;columns:2;column-gap:70px;list-style:none">
-<li style="padding:10px 0">Confirm the Nexus URL, model and keys for the room</li>
+<li style="padding:10px 0">Confirm the gateway URL, model and keys for the room</li>
 <li style="padding:10px 0">Confirm the remote Ollama host is reachable from the training network</li>
 <li style="padding:10px 0">Pull the Ollama model in advance on the server</li>
 <li style="padding:10px 0">Run every lab once on each provider; note which ISSUE runs leak</li>

@@ -1,17 +1,17 @@
-"""Demo MCP server: the LoDA archive tools over stdio (no auth, for local demos)."""
+"""Demo MCP server: the DAS archive tools over stdio (no auth, for local demos)."""
 
 import argparse
 
 from mcp.server.mcpserver import MCPServer
 
-from loda.core.tools import Tool
-from loda.features.retrieval import TOOLS
+from das.core.tools import Tool
+from das.features.retrieval import TOOLS
 
-SERVER_NAME = "loda-archive"
+SERVER_NAME = "das-archive"
 
 
 def build_server(tools: list[Tool]) -> MCPServer:
-    server = MCPServer(SERVER_NAME, instructions="Tools for the LoDA document archive.", log_level="WARNING")
+    server = MCPServer(SERVER_NAME, instructions="Tools for the DAS document archive.", log_level="WARNING")
     for tool in tools:
         server.add_tool(tool.function, name=tool.name, description=tool.description)
     return server

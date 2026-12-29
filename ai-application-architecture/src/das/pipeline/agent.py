@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 
 MAX_CALLS_PER_QUESTION = 6
 STEP_LIMIT_ANSWER = (
-    "I could not finish this within my step limit. Please contact the LoDA developers."
+    "I could not finish this within my step limit. Please contact the DAS developers."
 )
 
 

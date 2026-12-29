@@ -1,6 +1,6 @@
-# AI Application Architecture: the LoDA chatbot, one step at a time
+# AI Application Architecture: the DAS chatbot, one step at a time
 
-Small Python programs that build a chatbot for the LoDA archive. It answers the basic questions department users ask every day ("Where is invoice 1234?", "Did my upload get archived?") and hands everything else to the developer team.
+Small Python programs that build a chatbot for the DAS archive. It answers the basic questions department users ask every day ("Where is invoice 1234?", "Did my upload get archived?") and hands everything else to the developer team.
 
 Every step is one file. Each file imports the previous step and adds one thing, so you can open two neighbouring files and see exactly what changed. After every call to the model, the program prints **what was sent**, so you can see where the answer comes from.
 

@@ -1,7 +1,7 @@
 # Which model each step talks to. Copy this file to providers.toml and edit it there.
 # Pick a block with:  --provider NAME   (or set LLM_PROVIDER=NAME)
 
-default = "nexus"              # used when you run live and name no provider
+default = "gateway"              # used when you run live and name no provider
 replay_from = "anthropic"      # whose recordings --replay plays back
 
 [anthropic]                    # the trainer's machine; recordings come from here
@@ -10,12 +10,12 @@ model = "claude-opus-5-5"
 api_key_env = "ANTHROPIC_API_KEY"
 input_price_per_million = 4.00 # USD, for the cost line in the traces
 
-[nexus]                        # the room's laptops
-kind = "openai"                # Nexus speaks the Azure OpenAI format (api_version below)
-base_url = "https://nexus.example.internal"      # override with NEXUS_BASE_URL in .env
-model = "MODEL-NAME"           # the deployment name; override with NEXUS_MODEL in .env
+[gateway]                        # the room's laptops
+kind = "openai"                # The gateway speaks the Azure OpenAI format (api_version below)
+base_url = "https://gateway.example.internal"      # override with GATEWAY_BASE_URL in .env
+model = "MODEL-NAME"           # the deployment name; override with GATEWAY_MODEL in .env
 api_version = "2024-02-01"     # remove this line for a plain OpenAI-style /v1 endpoint
-api_key_env = "NEXUS_API_KEY"
+api_key_env = "GATEWAY_API_KEY"
 input_price_per_million = 0
 
 [ollama-chat]                  # a local chat model that can call tools

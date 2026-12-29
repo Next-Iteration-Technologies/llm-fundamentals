@@ -5,9 +5,9 @@ import json
 
 import llm_client
 from cli_utils import read_questions, run_safely
-from loda.adapters.sqlite_store import DEFAULT_DATABASE, ConversationStore
-from loda.features.retrieval import SYSTEM_PROMPT, TOOLS
-from loda.pipeline.agent import answer_with_memory, run_agent_loop
+from das.adapters.sqlite_store import DEFAULT_DATABASE, ConversationStore
+from das.features.retrieval import SYSTEM_PROMPT, TOOLS
+from das.pipeline.agent import answer_with_memory, run_agent_loop
 
 DEMO_LINES = [
     "Hi, I'm Priya. I can't find my invoice 1234.",
@@ -17,14 +17,14 @@ DEMO_LINES = [
 
 def chat_with_memory(llm: llm_client.Session, store: ConversationStore, session_id: str):
     stored = len(store.load(session_id))
-    print(f"LoDA chatbot with {len(TOOLS)} tools on {llm.provider_name}. "
+    print(f"DAS chatbot with {len(TOOLS)} tools on {llm.provider_name}. "
           f"Session '{session_id}' has {stored} stored messages. Type 'exit' to stop.\n")
     for question in read_questions(llm):
         print(f"LLM: {answer_with_memory(llm, store, session_id, question, tools=TOOLS, system=SYSTEM_PROMPT)}\n")
 
 
 def chat_without_memory(llm: llm_client.Session):
-    print(f"LoDA chatbot with {len(TOOLS)} tools, no history: every question is sent alone.\n")
+    print(f"DAS chatbot with {len(TOOLS)} tools, no history: every question is sent alone.\n")
     for question in read_questions(llm):
         print(f"LLM: {run_agent_loop(llm, [{'role': 'user', 'content': question}], TOOLS, SYSTEM_PROMPT)}\n")
 

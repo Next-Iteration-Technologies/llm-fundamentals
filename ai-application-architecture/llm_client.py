@@ -2,7 +2,7 @@
 The plumbing behind every round: which model we talk to, and replay.
 
 The round files stay short because this file holds three things:
-  - which provider (Anthropic, Nexus, Ollama) comes from providers.toml
+  - which provider (Anthropic, the gateway, Ollama) comes from providers.toml
   - --record saves every answer to recordings/<provider>.json
   - --replay answers from those recordings, so nobody needs a key or a network
 
@@ -74,7 +74,7 @@ def load_providers():
     config_file = own_file if own_file.exists() else HERE / "providers.example.toml"
     with open(config_file, "rb") as file:
         providers = tomllib.load(file)
-    for name, provider in providers.items():       # NEXUS_BASE_URL, NEXUS_MODEL, ... override providers.toml
+    for name, provider in providers.items():       # GATEWAY_BASE_URL, GATEWAY_MODEL, ... override providers.toml
         if isinstance(provider, dict):
             prefix = name.upper().replace("-", "_")
             for setting in ("base_url", "model"):

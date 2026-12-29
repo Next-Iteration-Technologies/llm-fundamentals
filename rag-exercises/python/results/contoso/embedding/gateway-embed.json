@@ -2,7 +2,7 @@
  "chunks": 469,
  "dataset": "contoso",
  "date": "2026-10-15 10:37",
- "name": "nexus-embed",
+ "name": "gateway-embed",
  "order": 4,
  "phase": "embedding",
  "questions": [
@@ -3480,8 +3480,8 @@
  "retriever": "pipeline",
  "setup": {
   "chunking": "structure",
-  "embed": "nexus-embed",
-  "embedder": "nexus-embed (text-embedding-3-large)",
+  "embed": "gateway-embed",
+  "embedder": "gateway-embed (text-embedding-3-large)",
   "filters": {},
   "k": 5,
   "rerank": false,

@@ -381,7 +381,7 @@ li { margin:.2em 0; }
   <table>
     <tr><th></th><th>Rule</th><th>In the DAS bot</th></tr>
     <tr><td>Caps</td><td>max agents, max tool calls per worker, token budget, timeout</td><td><code>max_steps</code> per agent; a 120 s timeout per LLM call. There&rsquo;s no token budget yet.</td></tr>
-    <tr><td>Retries</td><td>retry the call first</td><td><code>NexusClient</code> retries once on 429/5xx or network errors, with backoff</td></tr>
+    <tr><td>Retries</td><td>retry the call first</td><td><code>GatewayClient</code> retries once on 429/5xx or network errors, with backoff</td></tr>
     <tr><td>Failure</td><td>continue and say what&rsquo;s missing</td><td><code>AgentError</code>/<code>LLMError</code> &rarr; <code>FALLBACK</code>; a failed handoff tells Priya the owning team was informed; an LLM outage at the topic check is reported as &ldquo;unavailable&rdquo;, not &ldquo;off-topic&rdquo;</td></tr>
     <tr><td>Human</td><td>before anything leaves the team, before actions in live systems, when sources still disagree</td><td>write tools go through <code>Gateway.confirmer</code> (<code>--confirm-writes</code>); the data owner approves the ITSM request (simulated); system faults go to the platform team</td></tr>
   </table>
@@ -408,7 +408,7 @@ li { margin:.2em 0; }
   <table>
     <tr><th>A framework adds</th><th>The DAS bot today</th></tr>
     <tr><td>state that persists (resume after a crash)</td><td><code>RuntimeState</code> and <code>SessionMemory</code> are in memory and lost on restart</td></tr>
-    <tr><td>retries</td><td>hand-written in <code>NexusClient</code></td></tr>
+    <tr><td>retries</td><td>hand-written in <code>GatewayClient</code></td></tr>
     <tr><td>tracing</td><td>hand-written in <code>Tracer</code></td></tr>
     <tr><td>a UI to watch runs</td><td>the console trace only</td></tr>
   </table>

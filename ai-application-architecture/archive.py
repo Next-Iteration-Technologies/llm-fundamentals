@@ -1,5 +1,5 @@
 """
-The mock LoDA archive: CSP, Classic and ServiceNow, played by the files in data/.
+The mock DAS archive: CSP, Classic and ServiceNow, played by the files in data/.
 
 Nothing here is AI. These are the systems the chatbot's tools talk to. In the
 training they read data/ instead of production, so every laptop gets the same
@@ -13,7 +13,7 @@ from pathlib import Path
 DATA_FOLDER = Path(__file__).parent / "data"
 ARCHIVE_URL = "https://archive.example.internal/documents"
 WORKSPACE_GROUP = {"Finance": "Finance-Records", "HR": "HR-Records"}   # who may open each workspace
-ADMIN_GROUP = "LoDA-Developers"                                        # may open every workspace
+ADMIN_GROUP = "DAS-Developers"                                        # may open every workspace
 
 
 @cache
@@ -112,11 +112,11 @@ def get_retention_info(doc_id: str) -> dict:
 
 
 def handoff_to_developers(summary: str, urgency: str = "normal", raised_by: str = "") -> dict:
-    """Open a ticket for the LoDA developer team."""
+    """Open a ticket for the DAS developer team."""
     ticket = SERVICENOW.create(
         "INC",
         kind="incident",
-        assignment_group="LoDA developers",
+        assignment_group="DAS developers",
         summary=summary,
         urgency=urgency,
         raised_by=raised_by,

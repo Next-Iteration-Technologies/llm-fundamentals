@@ -18,7 +18,7 @@
   <rect width="1200" height="620" fill="#ffffff"/>
 
   <text x="30" y="44" class="h1">Where the assistant fits: where the web client stops</text>
-  <text x="30" y="70" class="sub">Departments already self-serve simple questions in the CSP and Classic web clients (Told). The rest still reaches LoDA.</text>
+  <text x="30" y="70" class="sub">Departments already self-serve simple questions in the CSP and Classic web clients (Told). The rest still reaches DAS.</text>
 
   <!-- requester -->
   <rect x="30" y="230" width="190" height="120" rx="12" fill="#f3f4f6" stroke="#9ca3af"/>
@@ -63,7 +63,7 @@
   <path d="M888,380 L946,380" class="hot"/>
 
   <rect x="948" y="270" width="222" height="250" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-  <text x="966" y="300" class="t">LoDA engineer</text>
+  <text x="966" y="300" class="t">DAS engineer</text>
   <text x="966" y="322" class="t" fill="#0f766e">+ Archive Assistant</text>
   <text x="966" y="352" class="s">1 reads the request</text>
   <text x="966" y="376" class="s">2 runs the checks (tools)</text>
@@ -76,5 +76,5 @@
   <!-- footer -->
   <rect x="30" y="540" width="1140" height="60" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
   <text x="48" y="566" class="s">Still reaching engineers (Sure, CSV): reports on request 2,016 h · issues 1,200 h · export reruns 1,040 h · migration 450 h a year.</text>
-  <text x="48" y="586" class="note">Why the web client isn't enough for these is our Inference: to be confirmed with the LoDA team in Fundamentals slot 4.</text>
+  <text x="48" y="586" class="note">Why the web client isn't enough for these is our Inference: to be confirmed with the DAS team in Fundamentals slot 4.</text>
 </svg>

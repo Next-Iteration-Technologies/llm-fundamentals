@@ -4,19 +4,19 @@ import logging
 from dataclasses import replace
 
 import llm_client
-from loda.adapters.authorization import allowed_tools as _allowed_tools, is_developer as _is_developer
-from loda.adapters.entra_auth import IDENTITY_PARAMETERS, IdentityProvider
-from loda.adapters.mcp_tools import DEFAULT_SERVER, McpConnection, tools_from_server
-from loda.adapters.sqlite_store import ConversationStore
-from loda.core.auth import Login, User
-from loda.core.tools import Tool
-from loda.features.gateway import ModelGateway, private_model
-from loda.features.guardrails import SCOPE_RULES, check_input, check_output, wrap_as_outside_data
-from loda.features.pii import Redactor, RedactingModel, personal_data_visible_to
-from loda.features.retrieval import SYSTEM_PROMPT as BASE_SYSTEM_PROMPT
-from loda.features.tracing import Tracer, TracingModel, traced
-from loda.pipeline.agent import answer_with_memory
-from loda.pipeline.chatbot import Chatbot
+from das.adapters.authorization import allowed_tools as _allowed_tools, is_developer as _is_developer
+from das.adapters.entra_auth import IDENTITY_PARAMETERS, IdentityProvider
+from das.adapters.mcp_tools import DEFAULT_SERVER, McpConnection, tools_from_server
+from das.adapters.sqlite_store import ConversationStore
+from das.core.auth import Login, User
+from das.core.tools import Tool
+from das.features.gateway import ModelGateway, private_model
+from das.features.guardrails import SCOPE_RULES, check_input, check_output, wrap_as_outside_data
+from das.features.pii import Redactor, RedactingModel, personal_data_visible_to
+from das.features.retrieval import SYSTEM_PROMPT as BASE_SYSTEM_PROMPT
+from das.features.tracing import Tracer, TracingModel, traced
+from das.pipeline.agent import answer_with_memory
+from das.pipeline.chatbot import Chatbot
 
 logger = logging.getLogger(__name__)
 

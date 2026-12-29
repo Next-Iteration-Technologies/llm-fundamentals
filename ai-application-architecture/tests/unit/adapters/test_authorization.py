@@ -1,12 +1,12 @@
-"""Unit tests for loda.adapters.authorization."""
+"""Unit tests for das.adapters.authorization."""
 
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[3] / "src"))
 
-from loda.adapters.authorization import DEPARTMENT_TOOLS, DEVELOPER_TOOLS, allowed_tools, is_developer
-from loda.core.auth import User
+from das.adapters.authorization import DEPARTMENT_TOOLS, DEVELOPER_TOOLS, allowed_tools, is_developer
+from das.core.auth import User
 
 
 def _user(groups):

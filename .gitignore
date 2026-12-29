@@ -4,3 +4,4 @@
 .mcp.json
 .ni-mcp.json
 .devin/
+__pycache__/

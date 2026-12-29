@@ -2,7 +2,7 @@
 The plumbing behind every round: which model we talk to, and replay.
 
 The round files stay short because this file holds three things:
-  - which provider (Anthropic, Nexus, Ollama) comes from providers.toml
+  - which provider (Anthropic, the gateway, Ollama) comes from providers.toml
   - --record saves every answer to recordings/<provider>.json
   - --replay answers from those recordings, so nobody needs a key or a network
 

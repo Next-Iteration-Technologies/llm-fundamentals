@@ -1,7 +1,7 @@
 """
 LLM clients.
 
-NexusClient talks to the MB Nexus portal. With LLM_FAST_API_VERSION set, Nexus
+GatewayClient talks to the enterprise gateway. With LLM_GATEWAY_API_VERSION set, the gateway
 speaks the Azure OpenAI format (deployment in the path, api-version in the
 query), the same convention as ../ai-application-architecture/llm_client.py.
 
@@ -56,7 +56,7 @@ def parse_tool_calls(raw_calls: list[dict] | None) -> list[ToolCall]:
     return calls
 
 
-class NexusClient:
+class GatewayClient:
     def __init__(self, settings: LLMSettings, timeout: float = 120, retries: int = 1):
         self.settings = settings
         self.timeout = timeout
@@ -85,10 +85,10 @@ class NexusClient:
                 break
             except httpx.TransportError as error:
                 if attempt >= self.retries:
-                    raise LLMError(f"Cannot reach Nexus ({type(error).__name__}). Check LLM_FAST_API_URL / network.")
+                    raise LLMError(f"Cannot reach the gateway ({type(error).__name__}). Check LLM_GATEWAY_API_URL / network.")
                 time.sleep(2 * (attempt + 1))
             except httpx.HTTPStatusError as error:
-                raise LLMError(f"Nexus answered HTTP {error.response.status_code} for {agent}: "
+                raise LLMError(f"The gateway answered HTTP {error.response.status_code} for {agent}: "
                                f"{error.response.text[:300]}")
         body = response.json()
         message = body["choices"][0]["message"]

@@ -147,7 +147,7 @@
     "model": "EMBED-MODEL-NAME",
     "options": {}
    },
-   "name": "Embeddings (Nexus)",
+   "name": "Embeddings (Gateway)",
    "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
    "typeVersion": 1.2,
    "position": [
@@ -157,10 +157,10 @@
    "credentials": {
     "openAiApi": {
      "id": "REPLACE",
-     "name": "Nexus"
+     "name": "Gateway"
     }
    },
-   "notes": "OpenAI credential with Base URL = Nexus. VERIFY: the model list comes from GET {base}/models; if Nexus has none, type the model name. Swap for Embeddings Ollama on the all-local path."
+   "notes": "OpenAI credential with Base URL = the gateway. VERIFY: the model list comes from GET {base}/models; if the gateway has none, type the model name. Swap for Embeddings Ollama on the all-local path."
   },
   {
    "parameters": {
@@ -244,7 +244,7 @@
      "temperature": 0.1
     }
    },
-   "name": "Chat model (Nexus)",
+   "name": "Chat model (Gateway)",
    "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
    "typeVersion": 1.2,
    "position": [
@@ -254,10 +254,10 @@
    "credentials": {
     "openAiApi": {
      "id": "REPLACE",
-     "name": "Nexus"
+     "name": "Gateway"
     }
    },
-   "notes": "Same Nexus credential. Swap this node for Anthropic Chat Model (claude-opus-5-5) or Ollama Chat Model; the rest stays."
+   "notes": "Same Gateway credential. Swap this node for Anthropic Chat Model (claude-opus-5-5) or Ollama Chat Model; the rest stays."
   },
   {
    "parameters": {
@@ -294,7 +294,7 @@
     "model": "EMBED-MODEL-NAME",
     "options": {}
    },
-   "name": "Embeddings for search (Nexus)",
+   "name": "Embeddings for search (Gateway)",
    "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
    "typeVersion": 1.2,
    "position": [
@@ -304,7 +304,7 @@
    "credentials": {
     "openAiApi": {
      "id": "REPLACE",
-     "name": "Nexus"
+     "name": "Gateway"
     }
    }
   },
@@ -432,7 +432,7 @@
     ]
    ]
   },
-  "Embeddings (Nexus)": {
+  "Embeddings (Gateway)": {
    "ai_embedding": [
     [
      {
@@ -476,7 +476,7 @@
     ]
    ]
   },
-  "Chat model (Nexus)": {
+  "Chat model (Gateway)": {
    "ai_languageModel": [
     [
      {
@@ -509,7 +509,7 @@
     ]
    ]
   },
-  "Embeddings for search (Nexus)": {
+  "Embeddings for search (Gateway)": {
    "ai_embedding": [
     [
      {
@@ -536,6 +536,6 @@
   "executionOrder": "v1"
  },
  "meta": {
-  "note": "Ingest and chat in one workflow because the in-memory store is scoped per workflow. Credential: one OpenAI credential named Nexus (base URL = the gateway). Set PACK_URL in Settings; pick the jira-mock workflow in jira_search. Fictional Contoso data."
+  "note": "Ingest and chat in one workflow because the in-memory store is scoped per workflow. Credential: one OpenAI credential named Gateway (base URL = the gateway). Set PACK_URL in Settings; pick the jira-mock workflow in jira_search. Fictional Contoso data."
  }
 }

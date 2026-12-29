@@ -5,7 +5,7 @@
 chat = "sonnet"           # default chat block: answers, contextual prefixes, query rewrites, agent
 judge = "opus"            # default judge for the lab's answer scores (LAB.md chapters 7 and 9); LLM_JUDGE or --judge override
 embed = "bge-small"       # default embed block: what the chunks and questions are turned into (setup.py asks)
-# rerank = "nexus"        # a chat block that reranks the candidates (reads only what its `where` allows); LLM_RERANK overrides.
+# rerank = "gateway"        # a chat block that reranks the candidates (reads only what its `where` allows); LLM_RERANK overrides.
                           # Left out (or LLM_RERANK=cross-encoder): the local cross-encoder BAAI/bge-reranker-base.
 
 # ---------- chat blocks ----------
@@ -15,13 +15,13 @@ embed = "bge-small"       # default embed block: what the chunks and questions a
 #   external -> Public
 # CHAT_MODEL_WHERE=... overrides it.
 
-[nexus]                   # the room's laptops: the company gateway
-kind = "openai"           # Nexus speaks the Azure OpenAI format (api_version below)
-base_url = "https://nexus.example.internal"      # the host only, no /v1
-base_url_env = "NEXUS_BASE_URL"                  # set in .env (e.g. the test gateway): wins over base_url
+[gateway]                   # the room's laptops: the company gateway
+kind = "openai"           # The gateway speaks the Azure OpenAI format (api_version below)
+base_url = "https://gateway.example.internal"      # the host only, no /v1
+base_url_env = "GATEWAY_BASE_URL"                  # set in .env (e.g. the test gateway): wins over base_url
 model = "MODEL-NAME"      # the deployment name; `agent` needs a model that calls tools
 api_version = "2024-02-01"  # remove this line for a plain OpenAI-style /v1 endpoint
-api_key_env = "NEXUS_API_KEY"
+api_key_env = "GATEWAY_API_KEY"
 where = "tenant"
 
 [anthropic]               # the trainer's machine
@@ -50,15 +50,15 @@ where = "local"
 num_ctx = 8192            # the window sent to Ollama; a longer prompt stops with a clear message instead of being cut
 
 # ---------- embed blocks ----------
-# Anthropic has no embeddings endpoint: pair `--chat anthropic` with nexus-embed, ollama-embed, bge-small or hash.
+# Anthropic has no embeddings endpoint: pair `--chat anthropic` with gateway-embed, ollama-embed, bge-small or hash.
 
-[nexus-embed]
+[gateway-embed]
 kind = "openai"
-base_url = "https://nexus.example.internal"      # the host only, no /v1
-base_url_env = "NEXUS_BASE_URL"
+base_url = "https://gateway.example.internal"      # the host only, no /v1
+base_url_env = "GATEWAY_BASE_URL"
 model = "EMBED-MODEL-NAME"                       # the embedding deployment name
 api_version = "2024-02-01"
-api_key_env = "NEXUS_API_KEY"
+api_key_env = "GATEWAY_API_KEY"
 
 [ollama-embed]            # only where Ollama is allowed
 kind = "ollama"

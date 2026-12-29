@@ -11,7 +11,7 @@ Outputs:
     ../owasp-llm-top10-deck.pdf    printed from it by headless Edge or Chrome, one 1920x1080 page per slide
     png/<slide>.png                each slide rendered at 1920x1080, to check the layout
 
-Same approach as benz-loda/media/slides/build-deck.sh (the caveats deck), in Python so it runs on Windows too.
+Same approach as the build script of the caveats deck (decks/3-caveats/), in Python so it runs on Windows too.
 Speaker notes are not in the deck: they are in ../trainer-notes.md, one section per slide in this order.
 """
 import os

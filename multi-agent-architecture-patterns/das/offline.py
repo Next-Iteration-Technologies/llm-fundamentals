@@ -1,8 +1,8 @@
 """
-Scripted LLM replies for Priya's scenario, so the full flow runs without Nexus (--offline, and the tests).
+Scripted LLM replies for Priya's scenario, so the full flow runs without the gateway (--offline, and the tests).
 
 The agents, gateway, guardrails, data and handoffs are all real; only the model's
-decisions are replayed. A live run (Nexus) makes these decisions itself.
+decisions are replayed. A live run (gateway) makes these decisions itself.
 """
 
 from das.llm import ScriptedLLM, reply

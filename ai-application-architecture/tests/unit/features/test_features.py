@@ -1,4 +1,4 @@
-"""Unit tests for loda.features — each feature tested in isolation."""
+"""Unit tests for das.features — each feature tested in isolation."""
 
 import sys
 from dataclasses import replace
@@ -9,9 +9,9 @@ sys.path.insert(0, str(Path(__file__).parents[3] / "src"))
 import pytest
 
 from llm_client import Reply
-from loda.core.auth import User
-from loda.core.tools import Tool, arguments_schema, text_field
-from loda.features.guardrails import (
+from das.core.auth import User
+from das.core.tools import Tool, arguments_schema, text_field
+from das.features.guardrails import (
     BLOCKED_INPUT_ANSWER,
     BLOCKED_OUTPUT_ANSWER,
     check_input,
@@ -20,8 +20,8 @@ from loda.features.guardrails import (
     outside_addresses,
     wrap_as_outside_data,
 )
-from loda.features.pii import Redactor, RedactingModel, map_text_values, personal_data_visible_to
-from loda.features.retrieval import significant_words, search_known_issues, TOOLS, KNOWLEDGE_TOOL
+from das.features.pii import Redactor, RedactingModel, map_text_values, personal_data_visible_to
+from das.features.retrieval import significant_words, search_known_issues, TOOLS, KNOWLEDGE_TOOL
 
 
 # ---------- retrieval ----------
@@ -180,6 +180,6 @@ def test_redacting_model_sends_placeholders_to_inner_model():
     model = RedactingModel(CapturingModel(), redactor)
     model.chat(
         [{"role": "user", "content": "Hi, I'm priya@corp.example"}],
-        system="You are LoDA.",
+        system="You are DAS.",
     )
     assert "priya@corp.example" not in str(received["messages"])

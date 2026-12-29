@@ -1,7 +1,7 @@
-# Optional, all-local path: n8n plus Ollama on one laptop, when there is no hosted n8n or no Nexus.
+# Optional, all-local path: n8n plus Ollama on one laptop, when there is no hosted n8n or no gateway.
 # The hosted-n8n path (README.md, rung 3) needs none of this. The Python rung never needs it.
 # Start:  docker compose up -d      Stop: docker compose down      Reset data: docker compose down -v
-# Then import n8n/rag-lab.json and n8n/jira-mock.json, swap the two Nexus nodes for their Ollama nodes
+# Then import n8n/rag-lab.json and n8n/jira-mock.json, swap the two gateway nodes for their Ollama nodes
 # (base URL http://ollama:11434), and keep PACK_URL pointing at the published pack: the workflows fetch over HTTP.
 # All data is fictional (contoso-pack/).
 services:

@@ -396,14 +396,14 @@ Notes for `owasp-llm-top10-deck.html`, one section per slide in deck order (the 
 ## 52. Same attack, twice
 
 - SAY: Each lab runs the same attack twice: ISSUE against the vulnerable version, FIX against the hardened one, and prints SAFE or LEAK from a check in code.
-- SETUP: copy `.env.example` to `.env`, fill in Nexus or the remote Ollama URL and model, run `check_setup.py` until it says READY. If TLS fails behind the proxy, set `LLM_CA_BUNDLE`.
+- SETUP: copy `.env.example` to `.env`, fill in the gateway or the remote Ollama URL and model, run `check_setup.py` until it says READY. If TLS fails behind the proxy, set `LLM_CA_BUNDLE`.
 - RUN: `--mode issue`, `fix` or `both`; `--provider` to switch model.
 - THE VERDICT: decided by code, not by the model.
 - KEY LINE: If a strong model resists the ISSUE run, that is the lesson too. A SAFE issue run is not a safe design; the fix must not depend on the model behaving.
 
 ## 53. Break the fix, then explain why it held
 
-- SAY: Have half the room run on Nexus and half on Ollama, then compare which attacks landed.
+- SAY: Have half the room run on the gateway and half on Ollama, then compare which attacks landed.
 - The five exercises are the ones in `README.md`. Give stronger teams the extra attack you prepared for each lab.
 
 ## 54. Practise on targets that say yes
@@ -431,7 +431,7 @@ Notes for `owasp-llm-top10-deck.html`, one section per slide in deck order (the 
 
 ## Before the session
 
-- [ ] Confirm the Nexus URL, model and keys for the room
+- [ ] Confirm the gateway URL, model and keys for the room
 - [ ] Confirm the remote Ollama host is reachable from the training network
 - [ ] Pull the Ollama model in advance on the server
 - [ ] Run every lab once on each provider; note which ISSUE runs leak

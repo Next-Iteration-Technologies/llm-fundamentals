@@ -7,10 +7,10 @@ from mcp import StdioServerParameters
 
 import llm_client
 from cli_utils import read_questions, run_safely
-from loda.adapters.mcp_tools import McpConnection, tools_from_server
-from loda.adapters.sqlite_store import ConversationStore
-from loda.features.retrieval import SYSTEM_PROMPT
-from loda.pipeline.agent import answer_with_memory
+from das.adapters.mcp_tools import McpConnection, tools_from_server
+from das.adapters.sqlite_store import ConversationStore
+from das.features.retrieval import SYSTEM_PROMPT
+from das.pipeline.agent import answer_with_memory
 
 DEMO_SERVER = StdioServerParameters(
     command=sys.executable,

@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent / "labs"))
 import llm
 
 parser = argparse.ArgumentParser(description="Ping the configured model provider once.")
-parser.add_argument("--provider", choices=["nexus", "ollama", "anthropic"], default=None)
+parser.add_argument("--provider", choices=["gateway", "ollama", "anthropic"], default=None)
 args = parser.parse_args()
 
 try:

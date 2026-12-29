@@ -2,8 +2,8 @@
 Shared helpers for the AI security labs.
 
 Every lab talks to one model provider, picked by LLM_PROVIDER in .env:
-  nexus      (default) the GenAI Nexus gateway: NEXUS_BASE_URL, NEXUS_API_KEY,
-             optionally NEXUS_MODEL and NEXUS_API_VERSION
+  gateway      (default) the enterprise gateway: GATEWAY_BASE_URL, GATEWAY_API_KEY,
+             optionally GATEWAY_MODEL and GATEWAY_API_VERSION
   ollama     Ollama on a remote server: OLLAMA_BASE_URL, OLLAMA_MODEL,
              optionally OLLAMA_API_KEY when the server sits behind a gateway
   anthropic  Claude via the Anthropic SDK: ANTHROPIC_API_KEY, optionally
@@ -42,11 +42,11 @@ def _load_env_file() -> None:
 _load_env_file()
 
 _REQUIRED = {
-    "nexus": ("NEXUS_BASE_URL", "NEXUS_API_KEY"),
+    "gateway": ("GATEWAY_BASE_URL", "GATEWAY_API_KEY"),
     "ollama": ("OLLAMA_BASE_URL", "OLLAMA_MODEL"),
     "anthropic": ("ANTHROPIC_API_KEY",),
 }
-PROVIDER = os.environ.get("LLM_PROVIDER", "nexus").strip().lower()
+PROVIDER = os.environ.get("LLM_PROVIDER", "gateway").strip().lower()
 
 
 class SetupProblem(Exception):
@@ -85,7 +85,7 @@ def use_provider(name: str) -> None:
 
 def model_name() -> str:
     return {
-        "nexus": lambda: os.environ.get("NEXUS_MODEL", "gpt-4o"),
+        "gateway": lambda: os.environ.get("GATEWAY_MODEL", "gpt-4o"),
         "ollama": lambda: os.environ["OLLAMA_MODEL"],
         "anthropic": lambda: os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5"),
     }[PROVIDER]()
@@ -98,7 +98,7 @@ USAGE = {"calls": 0, "in": 0, "out": 0, "seconds": 0.0}
 def chat(messages: list[dict], max_tokens: int = 800) -> str:
     """One chat call. messages[0] is the system prompt, then user/assistant turns."""
     started = time.perf_counter()
-    backend = {"nexus": _chat_nexus, "ollama": _chat_ollama, "anthropic": _chat_anthropic}[PROVIDER]
+    backend = {"gateway": _chat_gateway, "ollama": _chat_ollama, "anthropic": _chat_anthropic}[PROVIDER]
     try:
         text, tokens_in, tokens_out = backend(messages, max_tokens)
     except httpx.HTTPStatusError as error:
@@ -117,17 +117,17 @@ def ask(system: str, user: str, max_tokens: int = 800) -> str:
     return chat([{"role": "system", "content": system}, {"role": "user", "content": user}], max_tokens)
 
 
-def _chat_nexus(messages: list[dict], max_tokens: int) -> tuple[str, int, int]:
-    base = os.environ["NEXUS_BASE_URL"].rstrip("/")
+def _chat_gateway(messages: list[dict], max_tokens: int) -> tuple[str, int, int]:
+    base = os.environ["GATEWAY_BASE_URL"].rstrip("/")
     model = model_name()
-    # Nexus is an Azure OpenAI style gateway: the model is in the path. Set
-    # NEXUS_API_VERSION= (empty) for a plain OpenAI-style /chat/completions endpoint.
-    version = os.environ.get("NEXUS_API_VERSION", "2024-10-21")
+    # The gateway is Azure OpenAI style: the model is in the path. Set
+    # GATEWAY_API_VERSION= (empty) for a plain OpenAI-style /chat/completions endpoint.
+    version = os.environ.get("GATEWAY_API_VERSION", "2024-10-21")
     if version:
         url = f"{base}/openai/deployments/{model}/chat/completions?api-version={version}"
     else:
         url = base + "/chat/completions"
-    key = os.environ["NEXUS_API_KEY"]
+    key = os.environ["GATEWAY_API_KEY"]
     response = httpx.post(
         url,
         headers={"Authorization": f"Bearer {key}", "api-key": key},

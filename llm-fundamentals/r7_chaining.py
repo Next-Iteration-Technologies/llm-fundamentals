@@ -8,7 +8,7 @@ never sees the original ticket. Our code sits between the two calls: it checks
 that call 1 gave valid JSON before anything goes further.
 
 Try it:
-    uv run r7_chaining.py --demo                       # Nexus, the default
+    uv run r7_chaining.py --demo                       # The gateway, the default
     uv run r7_chaining.py --demo --provider anthropic
     uv run r7_chaining.py --replay                     # the trainer's recorded run
 
@@ -72,7 +72,7 @@ def json_from(text):
 
 
 def run_chain():
-    llm = llm_client.Session("r7_chaining", DEMO_LINES, default_provider="nexus", replay_provider="anthropic")
+    llm = llm_client.Session("r7_chaining", DEMO_LINES, default_provider="gateway", replay_provider="anthropic")
     print(f"Prompt chaining on {llm.provider_name}: ticket -> call 1 (extract JSON) -> call 2 (draft reply).")
     print("Type 'exit' to stop.\n")
 

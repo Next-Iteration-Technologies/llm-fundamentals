@@ -9,15 +9,15 @@ from pathlib import Path
 from mcp import Client, StdioServerParameters
 
 import llm_client
-from loda.core.tools import Tool
+from das.core.tools import Tool
 
 CONNECT_TIMEOUT_SECONDS = 30
 CALL_TIMEOUT_SECONDS = 60
 
-_LODA_PKG = Path(__file__).parent.parent  # src/loda/
+_DAS_PKG = Path(__file__).parent.parent  # src/das/
 DEFAULT_SERVER = StdioServerParameters(
     command=sys.executable,
-    args=[str(_LODA_PKG / "server" / "mcp.py")],
+    args=[str(_DAS_PKG / "server" / "mcp.py")],
 )
 
 

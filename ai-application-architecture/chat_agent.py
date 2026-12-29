@@ -2,8 +2,8 @@
 
 import llm_client
 from cli_utils import read_questions, run_safely
-from loda.features.retrieval import SYSTEM_PROMPT, TOOLS
-from loda.pipeline.agent import run_agent_loop
+from das.features.retrieval import SYSTEM_PROMPT, TOOLS
+from das.pipeline.agent import run_agent_loop
 
 DEMO_LINES = [
     "Hi, I'm Priya. I can't find my invoice 1234.",
@@ -15,7 +15,7 @@ DEMO_LINES = [
 
 def run_chat():
     llm = llm_client.Session("demo_agent", DEMO_LINES)
-    print(f"LoDA chatbot with {len(TOOLS)} tools on {llm.provider_name}. Type 'exit' to stop.\n")
+    print(f"DAS chatbot with {len(TOOLS)} tools on {llm.provider_name}. Type 'exit' to stop.\n")
     history = []
     for question in read_questions(llm):
         history.append({"role": "user", "content": question})

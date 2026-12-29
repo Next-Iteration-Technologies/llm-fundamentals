@@ -1,4 +1,4 @@
-"""Unit tests for the concrete adapter implementations in loda.adapters."""
+"""Unit tests for the concrete adapter implementations in das.adapters."""
 
 import sys
 from pathlib import Path
@@ -7,10 +7,10 @@ sys.path.insert(0, str(Path(__file__).parents[3] / "src"))
 
 import pytest
 
-from loda.adapters.entra_auth import ALREADY_EXPIRED, IdentityProvider
-from loda.adapters.sqlite_store import ConversationStore, IN_MEMORY_STORE
-from loda.core.auth import Identity, NotSignedIn
-from loda.core.store import ConversationStore as ConversationStoreProtocol
+from das.adapters.entra_auth import ALREADY_EXPIRED, IdentityProvider
+from das.adapters.sqlite_store import ConversationStore, IN_MEMORY_STORE
+from das.core.auth import Identity, NotSignedIn
+from das.core.store import ConversationStore as ConversationStoreProtocol
 
 
 # ---------- sqlite_store ----------

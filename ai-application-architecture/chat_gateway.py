@@ -2,16 +2,16 @@
 
 import llm_client
 from cli_utils import run_safely, run_signed_in_chat
-from loda.adapters.entra_auth import IdentityProvider
-from loda.adapters.mcp_tools import DEFAULT_SERVER, McpConnection, tools_from_server
-from loda.adapters.sqlite_store import ConversationStore
-from loda.core.auth import Login
-from loda.features.gateway import ModelGateway, private_model
-from loda.features.guardrails import BLOCKED_INPUT_ANSWER, SCOPE_RULES, check_output, looks_like_injection, wrap_as_outside_data
-from loda.features.retrieval import SYSTEM_PROMPT
-from loda.pipeline.agent import answer_with_memory
-from loda.pipeline.builder import acting_as, offered_tools, with_token
-from loda.pipeline.chatbot import Chatbot
+from das.adapters.entra_auth import IdentityProvider
+from das.adapters.mcp_tools import DEFAULT_SERVER, McpConnection, tools_from_server
+from das.adapters.sqlite_store import ConversationStore
+from das.core.auth import Login
+from das.features.gateway import ModelGateway, private_model
+from das.features.guardrails import BLOCKED_INPUT_ANSWER, SCOPE_RULES, check_output, looks_like_injection, wrap_as_outside_data
+from das.features.retrieval import SYSTEM_PROMPT
+from das.pipeline.agent import answer_with_memory
+from das.pipeline.builder import acting_as, offered_tools, with_token
+from das.pipeline.chatbot import Chatbot
 
 DEMO_LINES = [
     "Where is invoice 1234?",

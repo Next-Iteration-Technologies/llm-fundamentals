@@ -7,7 +7,7 @@ from pathlib import Path
 from mcp import StdioServerParameters
 
 from cli_utils import run_safely
-from loda.adapters.mcp_tools import McpConnection
+from das.adapters.mcp_tools import McpConnection
 
 DEMO_SERVER = StdioServerParameters(
     command=sys.executable,
@@ -20,7 +20,7 @@ def first_sentence(text: str) -> str:
 
 
 def show_server(connection: McpConnection):
-    print("Tools on the LoDA MCP server:")
+    print("Tools on the DAS MCP server:")
     for tool in connection.list_tools():
         print(f"  {tool.name:<22} {first_sentence(tool.description or '')}")
     print("\nsearch_document(doc_id='1234') returned:")

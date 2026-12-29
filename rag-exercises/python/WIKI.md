@@ -55,9 +55,9 @@ Models come from `providers.toml` (fallback `providers.example.toml`), keys from
 
 | Key | Where | Meaning |
 |---|---|---|
-| `chat = "nexus"` | top of the file | the chat block when no `--chat` / `LLM_CHAT` is given: answers, contextual prefixes, query rewrites, the judge, the agent |
-| `embed = "nexus-embed"` | top of the file | the embed block when no `--embed` / `LLM_EMBED` is given |
-| `kind` | every block | `anthropic` (official SDK), `openai` (any OpenAI-compatible endpoint: Nexus), `ollama`, or `hash` (no model, embed only) |
+| `chat = "gateway"` | top of the file | the chat block when no `--chat` / `LLM_CHAT` is given: answers, contextual prefixes, query rewrites, the judge, the agent |
+| `embed = "gateway-embed"` | top of the file | the embed block when no `--embed` / `LLM_EMBED` is given |
+| `kind` | every block | `anthropic` (official SDK), `openai` (any OpenAI-compatible endpoint: the gateway), `ollama`, or `hash` (no model, embed only) |
 | `base_url`, `model`, `api_key_env` | openai, ollama | the endpoint, the model name, the environment variable that holds the key |
 | `where` | chat blocks | `local`, `tenant` or `external`: where the model runs, hence `MAY_READ` (flow 9.4). `CHAT_MODEL_WHERE` overrides it; a block without `where` counts as `external`. |
 | `timeout`, `temperature`, `think`, `effort` | optional | per block; `LLM_TIMEOUT` is the env fallback for the timeout |
@@ -283,7 +283,7 @@ Deleting `.store/` is a clean reset. The reranker model is cached by Hugging Fac
 - **Embedder mismatch.** The sidecar records which embed block built the index. `retrieve` exits if the current `--embed` block differs (query and document vectors would not match); pass the matching block or re-ingest. A store built with a hashed embedding is queried with `hash` automatically, so `--dry` indexes work offline.
 - **BM25 is rebuilt on every retrieve** from the sidecar. Fine for a few hundred chunks; the first thing to cache if the corpus grows.
 - **The reranker download** (~1.1 GB, pulls in torch) happens on the first `ask` without `--no-rerank`. If it fails, retrieval still returns the RRF order and says so.
-- **Naive chunks have no class.** `MAY_READ` includes `""` only for `local`, so with a `tenant` or `external` chat block (the default `nexus` block is `tenant`) every naive chunk is withheld. That is correct by the policy (unknown class is not Public) and surprising in the room. The same applies to logs and config (Confidential) in E2 and E9.
+- **Naive chunks have no class.** `MAY_READ` includes `""` only for `local`, so with a `tenant` or `external` chat block (the default `gateway` block is `tenant`) every naive chunk is withheld. That is correct by the policy (unknown class is not Public) and surprising in the room. The same applies to logs and config (Confidential) in E2 and E9.
 - **`jql_for` is deliberately dumb.** Two content words, no understanding. It exists so the fixed workflow has something to compare against the agent's own JQL.
 - **The Jira mock ignores `OR`.** A model that writes `OR` gets every issue back; this shows up in E7.
 - **`tag_corpus_ids` is a substring match** on `lab_match` within the chunk text. A chunk that is split differently (naive, children) may lose its `cid` and therefore disappear from the eval metrics. Children inherit their parent's `cid` through `dict(c, ...)`, and the parent swap returns the section, so `--children` keeps eval working.

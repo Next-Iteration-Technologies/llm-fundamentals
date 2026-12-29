@@ -3,10 +3,10 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from loda.core.auth import Login
-from loda.core.model import LLMModel
-from loda.core.store import ConversationStore
-from loda.core.tools import Tool
+from das.core.auth import Login
+from das.core.model import LLMModel
+from das.core.store import ConversationStore
+from das.core.tools import Tool
 
 IN_MEMORY_STORE = ":memory:"
 

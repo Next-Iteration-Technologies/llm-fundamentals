@@ -1,20 +1,20 @@
 """Set up the Contoso RAG lab, or switch the models it uses. Same commands on Windows and macOS.
 
   python setup.py                          first time: virtual environment, packages, config files, pick the models, check
-  python setup.py nexus                    the same, with the chat provider chosen up front (students)
+  python setup.py gateway                    the same, with the chat provider chosen up front (students)
   python setup.py anthropic ollama-embed   the same, with the chat provider and the embedding chosen up front (trainer)
   python setup.py provider                 switch later (asks which)
-  python setup.py provider nexus bge-small switch without asking
+  python setup.py provider gateway bge-small switch without asking
 
 Chat providers (they answer, and judge the answers in LAB chapters 7 and 9):
-  nexus      the company gateway (students); needs NEXUS_API_KEY
+  gateway      the company gateway (students); needs GATEWAY_API_KEY
   anthropic  Claude: Sonnet answers, Opus judges; needs ANTHROPIC_API_KEY
   ollama     a local model in Ollama, no key; only where Ollama is allowed
   offline    no model at all; run every command with --dry
 
 Embeddings (what the chunks and questions are turned into); only the ones this laptop can use are offered:
   ollama-embed   nomic-embed-text in Ollama, where Ollama is allowed
-  nexus-embed    the gateway's embedding model, if Nexus serves one
+  gateway-embed    the gateway's embedding model, if the gateway serves one
   bge-small      inside Python, ~130 MB from Hugging Face once; works everywhere
   hash           no model: a lexical stand-in
 
@@ -30,14 +30,14 @@ TOML, ENV, EXAMPLE = HERE / "providers.toml", HERE / ".env", HERE / "providers.e
 OLLAMA = "http://localhost:11434"
 
 PROVIDERS = {  # name: (what it is, chat block, judge block, key variable)
-    "nexus": ("the company gateway (students)", "nexus", "nexus", "NEXUS_API_KEY"),
+    "gateway": ("the company gateway (students)", "gateway", "gateway", "GATEWAY_API_KEY"),
     "anthropic": ("Claude: Sonnet answers, Opus judges (the trainer)", "sonnet", "opus", "ANTHROPIC_API_KEY"),
     "ollama": ("a local model in Ollama, no key", "ollama", "ollama", None),
     "offline": ("no model: retrieval only, every command with --dry", None, None, None),
 }
 EMBEDS = {  # in order of preference: the first one this laptop can use is the default
     "ollama-embed": "nomic-embed-text in Ollama, on this laptop",
-    "nexus-embed": "the gateway's embedding model",
+    "gateway-embed": "the gateway's embedding model",
     "bge-small": "inside Python, ~130 MB from Hugging Face once",
     "hash": "no model: a lexical stand-in, weak on meaning",
 }
@@ -201,7 +201,7 @@ def ask_key(var):
         say(f"  No key yet: the check below will fail until {var} is in .env.")
 
 
-def nexus_models(base, key):
+def gateway_models(base, key):
     """The model names the gateway lists (GET {base}/models, OpenAI format), or None if it doesn't serve that."""
     try:
         req = urllib.request.Request(base.rstrip("/") + "/models", headers={"Authorization": f"Bearer {key}"})
@@ -231,27 +231,27 @@ def pick_model(label, options, current, none=False):
         say(f"  Type {'0' if none else '1'} to {len(options)}, or a model name.")
 
 
-def ask_nexus(text):
-    say("\nNexus details (ask the trainer). Press Enter to keep what is shown.")
-    base = ask("  Base URL", get_in_block(text, "nexus", "base_url"))
-    chat_now, embed_now = get_in_block(text, "nexus", "model"), get_in_block(text, "nexus-embed", "model")
-    models = nexus_models(base, env_value("NEXUS_API_KEY"))
+def ask_gateway(text):
+    say("\nGateway details (ask the trainer). Press Enter to keep what is shown.")
+    base = ask("  Base URL", get_in_block(text, "gateway", "base_url"))
+    chat_now, embed_now = get_in_block(text, "gateway", "model"), get_in_block(text, "gateway-embed", "model")
+    models = gateway_models(base, env_value("GATEWAY_API_KEY"))
     if models:
         embeds = [m for m in models if "embed" in m.lower()]
         chats = [m for m in models if m not in embeds] or models
-        say(f"  Nexus lists {len(models)} models.")
+        say(f"  The gateway lists {len(models)} models.")
         chat_model = pick_model("Chat model (it answers, and judges the answers)", chats, chat_now)
         if not embeds:
             say("\n  None of them looks like an embedding model: pick 0 unless you know one.")
         embed_model = pick_model("Embedding model", embeds or models, embed_now if embeds else None, none=True)
     else:
-        say("  Nexus doesn't list its models here (GET /models): type the names.")
+        say("  The gateway doesn't list its models here (GET /models): type the names.")
         chat_model = ask("  Chat model", chat_now)
-        embed_model = ask("  Embedding model (type - if Nexus has none)", embed_now)
-    text = set_in_block(text, "nexus", "base_url", base)
-    text = set_in_block(text, "nexus", "model", chat_model)
-    text = set_in_block(text, "nexus-embed", "base_url", base)
-    return set_in_block(text, "nexus-embed", "model", embed_model)
+        embed_model = ask("  Embedding model (type - if the gateway has none)", embed_now)
+    text = set_in_block(text, "gateway", "base_url", base)
+    text = set_in_block(text, "gateway", "model", chat_model)
+    text = set_in_block(text, "gateway-embed", "base_url", base)
+    return set_in_block(text, "gateway-embed", "model", embed_model)
 
 
 def embed_options(name, text, given=None):
@@ -267,15 +267,15 @@ def embed_options(name, text, given=None):
         out["ollama-embed"] = None
     else:
         out["ollama-embed"] = f"Ollama hasn't got {model} (ollama pull {model})"
-    nexus_model = get_in_block(text, "nexus-embed", "model")
-    if name != "nexus":
-        out["nexus-embed"] = "only with the nexus provider"
-    elif nexus_model in ("", "-", "EMBED-MODEL-NAME"):
-        out["nexus-embed"] = "no Nexus embedding model given"
+    gateway_model = get_in_block(text, "gateway-embed", "model")
+    if name != "gateway":
+        out["gateway-embed"] = "only with the gateway provider"
+    elif gateway_model in ("", "-", "EMBED-MODEL-NAME"):
+        out["gateway-embed"] = "no gateway embedding model given"
     else:
-        out["nexus-embed"] = None
+        out["gateway-embed"] = None
     out["bge-small"] = out["hash"] = None
-    first = ["nexus-embed"] if name == "nexus" else []  # the gateway's own model is the students' default
+    first = ["gateway-embed"] if name == "gateway" else []  # the gateway's own model is the students' default
     return {e: out[e] for e in first + [e for e in out if e not in first]}
 
 
@@ -315,11 +315,11 @@ def choose(name=None, embed=None):
         say(f"\nproviders.toml was older than the lab: added {', '.join(added)}.")
     old_embed = current_default(text, "embed")
 
-    if key_var:  # first, so the Nexus questions can list the gateway's models
+    if key_var:  # first, so the gateway questions can list the gateway's models
         say("")
         ask_key(key_var)
-    if name == "nexus":
-        text = ask_nexus(text)
+    if name == "gateway":
+        text = ask_gateway(text)
     if name == "ollama":
         have = ollama_models()
         model = get_in_block(text, "ollama", "model")

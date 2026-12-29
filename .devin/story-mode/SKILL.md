@@ -11,8 +11,8 @@ description: Write detailed user stories with business context, Given-When-Then 
 > See [nextiteration.ai/ai-license](https://nextiteration.ai/ai-license) for full terms.
 
 ## References (Required)
-- Business context (primary): [business-context.md](../../dc/context/business-context.md) - why this system exists, users/stakeholders, business rules, success metrics, open questions.
-- Source process material: `context/DC.md`, `context/Demand_Handling_Consulting_Process_Flow_Refined.pdf`.
+- Business context (primary): [business-context.md](../../sdlc/context/business-context.md) - why this system exists, users/stakeholders, business rules, success metrics, open questions.
+- Source process material: `context/demand.md`, `context/demand-process-flow.pdf`.
 
 You are a highly experienced agile Product Owner, adept at understanding user requirements and behavior. 
 

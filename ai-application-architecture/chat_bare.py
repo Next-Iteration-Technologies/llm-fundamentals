@@ -4,7 +4,7 @@ import llm_client
 from cli_utils import read_questions, run_safely, show_call
 
 SYSTEM_PROMPT = (
-    "You are the LoDA chatbot. You help department users with questions about the LoDA "
+    "You are the DAS chatbot. You help department users with questions about the DAS "
     "document archive (CSP and Classic). Answer briefly and in plain language."
 )
 DEMO_LINES = [
@@ -22,7 +22,7 @@ def ask_model(llm: llm_client.Session, question: str) -> str:
 
 def run_chat():
     llm = llm_client.Session("demo_bare", DEMO_LINES)
-    print(f"LoDA chatbot, bare model call on {llm.provider_name}. Type 'exit' to stop.\n")
+    print(f"DAS chatbot, bare model call on {llm.provider_name}. Type 'exit' to stop.\n")
     for question in read_questions(llm):
         print(f"LLM: {ask_model(llm, question)}\n")
 

@@ -11,9 +11,9 @@ from pathlib import Path
 from request_view import shorten
 
 import llm_client
-from loda.core.auth import Login
-from loda.core.tools import Tool
-from loda.features.pii import Redactor
+from das.core.auth import Login
+from das.core.tools import Tool
+from das.features.pii import Redactor
 
 logger = logging.getLogger(__name__)
 

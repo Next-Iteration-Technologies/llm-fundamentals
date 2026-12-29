@@ -81,11 +81,11 @@ Quick path: `bash setup.sh` installs `uv` if missing, creates `.env` and syncs d
 Copy `.env.example` to `.env`, pick a provider and fill in its settings:
 
 ```
-LLM_PROVIDER=nexus            # or: anthropic
+LLM_PROVIDER=gateway            # or: anthropic
 
-NEXUS_BASE_URL=https://nexus.example.internal/v1
-NEXUS_API_KEY=...
-NEXUS_MODEL=MODEL-NAME
+GATEWAY_BASE_URL=https://gateway.example.internal/v1
+GATEWAY_API_KEY=...
+GATEWAY_MODEL=MODEL-NAME
 
 ANTHROPIC_API_KEY=...         # only for LLM_PROVIDER=anthropic
 ```
@@ -114,14 +114,14 @@ Manager vs Handoff semantics, routing preconditions, schemas and guardrails.
 
 ### Setup
 
-Copy `.env.example` to `.env` and fill in the MB Nexus values:
+Copy `.env.example` to `.env` and fill in the enterprise gateway values:
 
 ```
-LLM_FAST_PROVIDER=nexus
-LLM_FAST_MODEL=gpt-4o
-LLM_FAST_API_URL=https://genai-nexus.int.api.corpinter.net
-LLM_FAST_API_KEY=...
-LLM_FAST_API_VERSION=2023-12-01-preview
+LLM_GATEWAY_PROVIDER=gateway
+LLM_GATEWAY_MODEL=gpt-4o
+LLM_GATEWAY_API_URL=https://gateway.example.internal
+LLM_GATEWAY_API_KEY=...
+LLM_GATEWAY_API_VERSION=2023-12-01-preview
 ```
 
 Check that the deployment supports tool calling (the agents depend on it):
@@ -135,7 +135,7 @@ Check that the deployment supports tool calling (the agents depend on it):
 ```
 .venv\Scripts\uv run main.py                  # live: prompts "Priya>" for your question (Enter = sample request), then follow-ups
 uv run main.py --once           # live: one question, no follow-up prompt
-.venv\Scripts\uv run main.py --offline        # same flow with replayed model decisions, no Nexus needed
+.venv\Scripts\uv run main.py --offline        # same flow with replayed model decisions, no gateway needed
 .venv\Scripts\uv run main.py --full           # never truncate payloads in the trace
 .venv\Scripts\uv run main.py --show-prompts   # also print system prompts and full LLM message lists
 .venv\Scripts\uv run main.py --trace-file trace.jsonl --confirm-writes
@@ -178,7 +178,7 @@ per agent) and **WHAT PRIYA SEES IN THE CHAT UI**.
 | Agent loop | `das/agent.py` |
 | Tool gateway | `das/gateway.py`, tools in `das/tools.py` |
 | Enterprise systems | `data/*.json` (read-only) + `RuntimeState` in `das/store.py` (in memory) |
-| LLM | `das/llm.py` (`NexusClient`, and `ScriptedLLM` for `--offline` and tests) |
+| LLM | `das/llm.py` (`GatewayClient`, and `ScriptedLLM` for `--offline` and tests) |
 
 The scenario uses invoice **1240**. `data/documents.json` is unchanged: 1234 really is archived in Finance.
 

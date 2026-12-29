@@ -1,5 +1,5 @@
 """
-Check that the Nexus deployment supports OpenAI-style tool calling (the agents depend on it).
+Check that the gateway deployment supports OpenAI-style tool calling (the agents depend on it).
 
     uv run scripts/probe_tools.py
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from das.config import ConfigError, llm_settings  # noqa: E402
-from das.llm import LLMError, NexusClient  # noqa: E402
+from das.llm import LLMError, GatewayClient  # noqa: E402
 
 TOOL = {"type": "function", "function": {
     "name": "get_record", "description": "Fetch an archived record by id.",
@@ -19,7 +19,7 @@ TOOL = {"type": "function", "function": {
 
 def main() -> int:
     try:
-        client = NexusClient(llm_settings(), timeout=60)
+        client = GatewayClient(llm_settings(), timeout=60)
         result = client.chat("probe", [{"role": "user", "content": "Fetch archived record 1234 using the tool."}], [TOOL])
     except (ConfigError, LLMError) as error:
         print(f"FAILED: {error}")
